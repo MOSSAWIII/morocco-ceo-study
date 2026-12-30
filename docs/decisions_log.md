@@ -118,5 +118,28 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
   - **Transitions annoncées au 01/01/2027** : les titulaires effectifs au **30/12/2026** sont conservés dans `mandates.csv` (`saham_bank` : Ahmed El Yacoubi ; `eqdom` : Amine Lahrichi ; `stellantis_maroc` & `sopriam` : Yves Peyrot des Gachons), avec documentation de la succession annoncée dans `notes` et `signals.jsonl`.
 - **Justification** : Exactitude factuelle au 30 décembre 2026 et cohérence stricte entre `has_autonomous_ceo` et `mandates.csv`.
 
+---
+
+## 2026-12-30 — Purge Git `data/raw/`, rattrapage ciblé et panel longitudinal 2000–2025 (Task Packet 3)
+
+### D-20 : Purge définitive de `data/raw/` de l'historique Git public
+- **Décision** : Sauvegarde locale hors dépôt puis réécriture complète de l'historique Git via `git filter-branch --index-filter "git rm -rf --cached --ignore-unmatch data/raw"` (suivi de la suppression de `refs/original/`, `git reflog expire --expire=now --all`, `git gc --prune=now --aggressive` et `git push --force origin main`). Restauration locale des 15 fichiers bruts (ignorés par `.gitignore`).
+- **Justification** : Garantir qu'aucun dump HTML, classement tiers ou PDF complet ne subsiste dans l'historique public GitHub (`git log --all --stat -- data/raw` strictement vide), avec contrôle automatisé permanent dans `scripts/validate_data.py`.
+
+### D-21 : Règles chronologiques du panel longitudinal 2000–2025 (`n = 146` entités)
+- **Décision** :
+  - Inclure tout dirigeant exécutif numéro 1 (`role_type = CEO`, `is_current_2026 = false`) ayant exercé **au moins 6 mois** entre le 01/01/2000 et le 30/12/2026 (en conservant la vraie `start_date` si antérieure à 2000).
+  - Exclure les intérims de moins de 6 mois non pérennisés de `mandates.csv` et les documenter en `notes` / `signals.jsonl` (ex. Saâd Bendidi à Attijariwafa bank mai–sept. 2007 et CNIA Saada déc. 2013–avr. 2014 ; Ali Harraj à CIH avr.–oct. 2009 ; Amine Louali à Cosumar oct. 2021–avr. 2022 ; Larbi Belarbi à 2M janv.–avr. 2000 ; Ahmed Bensaid à CMR janv.–juin 2017).
+  - Entités créées après 2000 (TMSA, MASEN, Al Omrane, ANP, Al Barid Bank, FM6I, Ithmar Capital, AMDL, AMEE, Marchica Med, Bouregreg, SONARGES, 7 SRM 2024–2025) : remontée jusqu'à la création effective.
+  - Sociétés introduites en bourse après 2000 : remontée au minimum à l'IPO, et jusqu'en 2000 lorsque la continuité fondateur/héritier est documentée.
+  - Entités historiques (`merged` / `delisted`, `n = 20`) : couverture de 2000 jusqu'à la fusion, absorption, liquidation ou transfert effectif (ex. `branoma` corrigée au 20/06/2014 selon visa AMMC `VI/EM/013/2014` ; `lydec` au 04/09/2024 transfert SRM Casablanca-Settat).
+  - Dissociations et tandems exécutifs historiques : `auto_hall` (`abdellatif_guerraoui` borné à `2019-03` lors de la dissociation PCA/DG) ; `cnia_saada` (`[CO_DG]` documenté entre `moulay_hafid_elalamy` PDG et `mehdi_tazi` DG opérationnel sur 2011–2013).
+- **Justification** : Reconstituer sans biais de survie ni double compte artificiel la rotation des dirigeants sur 27 ans.
+
+### D-22 : Déduplication inter-entreprises et circulation des élites
+- **Décision** : Fusion stricte sous un unique `individual_id` ASCII de toute variante orthographique ou nom inversé vérifié (ex. `mohamed_abdeljalil` fusionné dans `mohammed_abdeljalil`, `mohammed_benchaaboun` → `mohamed_benchaaboun`, `mustapha_bakkoury` → `mostafa_bakkoury`). Intégration dans `scripts/validate_data.py` d'un contrôle bloquant sur les permutations de jetons et d'un avertissement sur les distances d'édition ≤ 2. Les 5 paires de proximité restantes (`adil_boutaleb`/`aziz_boutaleb`, `mohamed_amimi`/`mohamed_amine`, `mohamed_chaibi`/`mohamed_chami`/`mohamed_chaoui`) ont été vérifiées individuellement comme distinctes (avec note de vigilance sur `adil_boutaleb` vs `aziz_boutaleb` à Maroc Leasing).
+- **Justification** : Mesurer fidèlement la circulation inter-entreprises (`revolving door`, 40 dirigeants ≥ 2 entreprises distinctes) et l'effet des grands incubateurs nationaux.
+
+
 
 
