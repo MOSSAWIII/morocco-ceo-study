@@ -443,6 +443,29 @@ def validate_mandates(
         if cnt > 1:
             errors.append(f"[mandates.csv] mandate_id dupliqué : '{d}'")
 
+    # Check no (company_id, individual_id) is simultaneously current CEO and current COMEX_N1
+    cur_ceo_pairs: set[tuple[str, str]] = set()
+    cur_n1_pairs: set[tuple[str, str]] = set()
+    for m in rows:
+        if m["is_current_2026"] != "true":
+            continue
+        pair = (m["company_id"].strip(), m["individual_id"].strip())
+        if m["role_type"] == "CEO":
+            cur_ceo_pairs.add(pair)
+        elif m["role_type"] == "COMEX_N1":
+            cur_n1_pairs.add(pair)
+    both = cur_ceo_pairs & cur_n1_pairs
+    for cid, iid in sorted(both):
+        errors.append(f"[SYMÉTRIE N-1] ({cid}) {iid} présent simultanément en CEO courant et COMEX_N1 courant")
+
+    # Check all 25 in_n1_control_sample=true companies have COMEX_N1 mandates (and none outside)
+    for cid, crow in companies_by_id.items():
+        n1_cnt = sum(1 for m in by_comp.get(cid, []) if m["role_type"] == "COMEX_N1" and m["is_current_2026"] == "true")
+        if crow["in_n1_control_sample"] == "true" and n1_cnt == 0:
+            errors.append(f"[COUVERTURE N-1] ({cid}) in_n1_control_sample=true mais aucun mandat COMEX_N1 courant")
+        elif crow["in_n1_control_sample"] == "false" and n1_cnt > 0:
+            warnings.append(f"[COUVERTURE N-1] ({cid}) comporte {n1_cnt} mandat(s) COMEX_N1 hors in_n1_control_sample")
+
     # Active CEO coverage check
     for cid, crow in companies_by_id.items():
         if crow["has_autonomous_ceo"] != "true":
@@ -559,13 +582,14 @@ def main() -> int:
     sig_count = validate_signals(set(companies_by_id.keys()), errors, warnings)
     validate_git_hygiene(errors)
 
-    hist_m = sum(1 for m in mand_rows if m["is_current_2026"] == "false")
-    cur_m = sum(1 for m in mand_rows if m["is_current_2026"] == "true")
+    hist_m = sum(1 for m in mand_rows if m["role_type"] == "CEO" and m["is_current_2026"] == "false")
+    cur_m = sum(1 for m in mand_rows if m["role_type"] == "CEO" and m["is_current_2026"] == "true")
+    n1_m = sum(1 for m in mand_rows if m["role_type"] == "COMEX_N1" and m["is_current_2026"] == "true")
 
     print("=== VALIDATION MOROCCO-CEO-STUDY ===")
-    print(f"companies.csv   : {len(comp_rows)} lignes (panel 2000-2026 : {sum(1 for r in comp_rows if r['in_longitudinal_panel_2000_2026']=='true')})")
+    print(f"companies.csv   : {len(comp_rows)} lignes (panel 2000-2026 : {sum(1 for r in comp_rows if r['in_longitudinal_panel_2000_2026']=='true')}, échantillon N-1 : {sum(1 for r in comp_rows if r['in_n1_control_sample']=='true')})")
     print(f"individuals.csv : {len(ind_rows)} dirigeants uniques")
-    print(f"mandates.csv    : {len(mand_rows)} mandats ({cur_m} courants 2026 + {hist_m} historiques 2000-2025)")
+    print(f"mandates.csv    : {len(mand_rows)} mandats ({cur_m} CEO courants 2026 + {hist_m} CEO historiques 2000-2025 + {n1_m} COMEX_N1 courants)")
     print(f"signals.jsonl   : {sig_count} signaux")
 
     if warnings:

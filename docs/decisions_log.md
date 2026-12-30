@@ -140,6 +140,23 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
 - **Décision** : Fusion stricte sous un unique `individual_id` ASCII de toute variante orthographique ou nom inversé vérifié (ex. `mohamed_abdeljalil` fusionné dans `mohammed_abdeljalil`, `mohammed_benchaaboun` → `mohamed_benchaaboun`, `mustapha_bakkoury` → `mostafa_bakkoury`). Intégration dans `scripts/validate_data.py` d'un contrôle bloquant sur les permutations de jetons et d'un avertissement sur les distances d'édition ≤ 2. Les 5 paires de proximité restantes (`adil_boutaleb`/`aziz_boutaleb`, `mohamed_amimi`/`mohamed_amine`, `mohamed_chaibi`/`mohamed_chami`/`mohamed_chaoui`) ont été vérifiées individuellement comme distinctes (avec note de vigilance sur `adil_boutaleb` vs `aziz_boutaleb` à Maroc Leasing).
 - **Justification** : Mesurer fidèlement la circulation inter-entreprises (`revolving door`, 40 dirigeants ≥ 2 entreprises distinctes) et l'effet des grands incubateurs nationaux.
 
+---
+
+## 2026-12-30 — Groupe de contrôle COMEX N-1 sur le Top 25 MASI (Task Packet 4)
+
+### D-23 : Périmètre et règles de symétrie du groupe de contrôle N-1 (`COMEX_N1`)
+- **Décision** :
+  - Collecte de tous les membres actuels (au 30/12/2026) du COMEX, Comité de Direction Générale, CODIR, Directoire (hors Président) ou DGD sur les **25 entreprises** avec `in_n1_control_sample = true` → **159 mandats `COMEX_N1`** (`155` nouveaux individus + `4` passerelles réutilisées avec des CEO existants).
+  - Exclusion stricte de tout doublon `(company_id, individual_id)` simultanément `CEO` courant et `COMEX_N1` courant sur la même entreprise (contrôle bloquant dans `scripts/validate_data.py`).
+  - Désambiguïsation explicite des homonymes : `mohamed_lahlou_alliances` (CFO Alliances) conservé distinct de `mohamed_lahlou` (ex-PDG Agma 1999–2017).
+  - Cartographie fonctionnelle `dominant_function_pre_ceo` alignée sur la fonction exécutive actuelle au COMEX (`finance_audit`, `legal_hr`, `operations_engineering`, `commercial_marketing`, `strategy_consulting`, `general_management`).
+- **Justification** : Garantir un groupe de contrôle intra-entreprise strictement symétrique pour identifier les filtres de sélection entre N-1 et numéro 1 (genre, diplôme, fonction, passages conseil/banque d'affaires).
+
+### D-24 : Asymétrie d'observabilité N-1 vs CEO et limite des catégories d'écoles MENA
+- **Décision** : Documenter explicitement le différentiel de complétude entre `CEO Top 25` (`0,97` sur 10 critères ; `0,96` sur 8 champs biographiques) et `COMEX_N1` (`0,75` sur 10 critères ; `0,77` sur 8 champs biographiques), concentré sur 3 sociétés (`sonasid`, `cosumar`, `alliances`), sans jamais interpoler de diplôme ou de date. Les rares diplômes d'universités MENA hors Maroc (Le Caire, Monastir) sont codés `other_or_self_taught` / `intl_europe_other` avec précision explicite en `notes` afin de ne pas modifier les 10 catégories du codebook en cours de packet.
+- **Justification** : Transparence méthodologique totale sur les biais d'observabilité avant la modélisation économétrique et la rédaction du working paper.
+
+
 
 
 
