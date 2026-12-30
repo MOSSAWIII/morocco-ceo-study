@@ -6,10 +6,20 @@ Ce document définit le schéma, le format et les valeurs autorisées de chaque 
 
 - **Encodage** : UTF-8 (sans BOM), fins de ligne LF (`\n`).
 - **Séparateur CSV** : virgule (`,`), guillemets standard (`"`) selon la RFC 4180.
-- **Valeurs manquantes** : chaîne vide (`""`). Ne jamais utiliser `N/A`, `null`, `-`, `TODO` ou de valeur inventée/interpolée.
+- **Valeurs manquantes** : chaîne vide (`""`) pour les champs libres/numériques/dates, ou `unknown` pour les énumérations qui l'autorisent. Ne jamais utiliser `N/A`, `null`, `-`, `TODO` ni inventer/interpoler une donnée.
 - **Booléens** : chaînes minuscules `true` ou `false`.
 - **Identifiants** : slugs uniques en minuscules ASCII (`^[a-z0-9_]+$`), sans accents ni espaces.
-- **Sources** : URL canonique vérifiable (ex. `https://www.casablanca-bourse.com/...`, `https://www.ammc.ma/...`, `https://www.finances.gov.ma/...`, site officiel de l'entreprise) ou référence documentaire précise (ex. `Loi organique n° 02-12, Annexe 1`). Aucune URL de redirection temporaire.
+- **Sources** : URL canonique vérifiable (AMMC, Bourse de Casablanca, Bulletin Officiel, site officiel, presse économique établie) ou référence documentaire précise. Aucune URL de redirection temporaire.
+
+## Conformité loi 09-08 / RGPD et hygiène du dépôt public
+
+Le dépôt GitHub `MOSSAWIII/morocco-ceo-study` est **public**. En conséquence :
+- `data/raw/` est strictement ignoré par `.gitignore` et ne contient aucun fichier suivi dans Git (ni images de classements, ni PDF complets, ni dumps HTML tiers).
+- Les fichiers `data/individuals.csv`, `data/mandates.csv`, `notes` et `data/signals.jsonl` respectent strictement la **loi marocaine n° 09-08** et les principes du **RGPD** :
+  - **Sources exclusivement publiques et vérifiables** (rapports annuels AMMC, communiqués officiels, Bulletin Officiel, sites institutionnels, presse économique établie).
+  - **Zéro donnée personnelle privée** (coordonnées, adresse, vie privée, état de santé, convictions).
+  - **Zéro spéculation non sourcée** (parenté supposée, proximité politique non publique, rumeurs).
+  - **Formulation strictement factuelle et neutre**.
 
 ---
 
@@ -19,55 +29,87 @@ Un enregistrement par entité économique suivie (groupe consolidant, filiale co
 
 | Colonne | Type / Format | Valeurs autorisées / Règle | Obligatoire | Description |
 |---|---|---|---|---|
-| `company_id` | slug (`^[a-z0-9_]+$`) | Unique | Oui | Identifiant interne stable en minuscules (ex. `attijariwafa_bank`, `ocp_group`). |
-| `company_name` | texte | Nom officiel usuel | Oui | Raison sociale ou dénomination usuelle officielle (sans sigle ambigu non expliqué). |
-| `parent_group_id` | slug ou `""` | Doit exister dans `company_id` (si non vide) ; pas de cycle ni d'auto-référence | Non | `company_id` du groupe consolidant marocain si l'entité est une filiale suivie séparément. |
-| `is_consolidated_top_level` | booléen | `true`, `false` | Oui | `true` pour les têtes de groupe actives au Maroc (évite les doubles comptes holding/filiale). `false` pour les filiales liées à un `parent_group_id` présent dans le CSV et pour les entités `merged`/`delisted`. |
+| `company_id` | slug (`^[a-z0-9_]+$`) | Unique | Oui | Identifiant interne stable en minuscules. |
+| `company_name` | texte | Nom officiel usuel | Oui | Raison sociale ou dénomination usuelle officielle. |
+| `parent_group_id` | slug ou `""` | Existe dans `company_id` (si non vide) ; sans cycle ni auto-référence | Non | `company_id` du groupe consolidant marocain si filiale suivie séparément. |
+| `is_consolidated_top_level` | booléen | `true`, `false` | Oui | `true` pour les têtes de groupe actives au Maroc (évite les doubles comptes). `false` pour les filiales liées à un `parent_group_id` et les entités `merged`/`delisted`. |
 | `sector` | énumération | `Banque`, `Assurance`, `Télécoms`, `Énergie & Mines`, `Industrie & Auto`, `BTP & Immobilier`, `Distribution & Agroalimentaire`, `Transport & Logistique`, `Santé`, `Tech & Services`, `Holding diversifié` | Oui | Secteur d'activité principal standardisé. |
-| `ownership_regime` | énumération | `listed_private`, `eep_public`, `unlisted_family`, `foreign_subsidiary`, `mixed_state_private` | Oui | Régime de propriété dominant en 2026 (ou à la date de disparition pour les entités historiques). |
-| `is_masi_2026` | booléen | `true`, `false` | Oui | `true` uniquement si la société est cotée et active à la Bourse de Casablanca (indice MASI) à fin 2026. |
-| `in_longitudinal_panel_2000_2026` | booléen | `true`, `false` | Oui | `true` pour toutes les sociétés MASI 2026, les EEP stratégiques retenus, et les grandes sociétés/EEP historiques disparus ou fusionnés depuis 2000. |
-| `in_n1_control_sample` | booléen | `true`, `false` | Oui | `true` pour les 25 à 30 plus grandes sociétés cotées MASI retenues pour le groupe de contrôle COMEX/DGD (N-1). Implique `is_masi_2026 = true`. |
-| `revenue_mad_millions` | nombre positif ou `""` | Décimal `.` (ex. `34520.5`), > 0 | Non | Dernier chiffre d'affaires consolidé (ou PNB pour banques / primes émises pour assurances) vérifié en millions de MAD. |
+| `ownership_regime` | énumération | `listed_private`, `eep_public`, `unlisted_family`, `foreign_subsidiary`, `mixed_state_private`, `mutual_or_cooperative` | Oui | Régime de propriété dominant en 2026 (arbitrages A1 & A4). |
+| `is_joint_venture` | booléen | `true`, `false` | Oui | `true` pour les coentreprises industrielles ou commerciales (ex. 50/50) comme `holcim_maroc`, `sonasid`, `jesa`, `safi_energy_company`, `salam_gaz` (arbitrage A2). |
+| `is_holding_head` | booléen | `true`, `false` | Oui | `true` pour les grands holdings têtes de groupe conservés dans l'univers CEO même sans CA consolidé public (arbitrage A3). |
+| `is_public_agency` | booléen | `true`, `false` | Oui | `true` pour les agences de développement/promotion et caisses sociales (CNSS, CMR, Bouregreg, Marchica Med, AMEE, AMDL, SONARGES) ; `false` pour les EEP marchands/financiers et les SRM opérationnelles (arbitrage A5). |
+| `has_autonomous_ceo` | booléen | `true`, `false` | Oui | `true` pour toute entité active disposant d'une direction générale opérationnelle propre (y compris filiales cotées autonomes) ; `false` pour les entités disparues ou purement juridiques sans dirigeant distinct (arbitrage A6). |
+| `is_masi_2026` | booléen | `true`, `false` | Oui | `true` si cotée et active à la Bourse de Casablanca (indice MASI) à fin 2026. |
+| `in_longitudinal_panel_2000_2026` | booléen | `true`, `false` | Oui | `true` pour toutes les sociétés MASI 2026, EEP stratégiques, ex-cotées/OPR et entités disparues depuis 2000. |
+| `in_n1_control_sample` | booléen | `true`, `false` | Oui | `true` pour les 25–30 grandes sociétés cotées MASI retenues pour le groupe de contrôle COMEX/DGD (Packet 4). Implique `is_masi_2026 = true`. |
+| `revenue_mad_millions` | nombre positif ou `""` | Décimal `.` > 0 | Non | Dernier CA consolidé (ou PNB / primes émises / actifs) vérifié en millions de MAD. |
 | `revenue_metric_type` | énumération ou `""` | `CA`, `PNB`, `Primes`, `Actifs`, `""` | Conditionnel | Obligatoire si `revenue_mad_millions` est renseigné. |
 | `revenue_year` | entier ou `""` | `1995` à `2026`, `""` | Conditionnel | Exercice fiscal de la métrique publiée. Obligatoire si `revenue_mad_millions` est renseigné. |
-| `governance_structure` | énumération ou `""` | `moniste_cumule`, `moniste_dissocie`, `dualiste`, `eep_conseil_admin`, `autre`, `""` | Non | Architecture de gouvernance (CA avec PDG cumulé, CA avec Président/DG dissociés, Directoire/CS, Conseil d'administration d'EEP). |
+| `governance_structure` | énumération ou `""` | `moniste_cumule`, `moniste_dissocie`, `dualiste`, `eep_conseil_admin`, `autre`, `""` | Non | Architecture de gouvernance effective au 30/12/2026. |
 | `board_control_type` | énumération ou `""` | `family`, `state`, `institutional_private`, `foreign_parent`, `dispersed`, `""` | Non | Nature du contrôle exercé au conseil d'administration ou de surveillance. |
-| `comex_n1_public_available` | énumération ou `""` | `true`, `false`, `unknown`, `""` | Non | Disponibilité publique nominative du COMEX / Comité de direction / DGD (renseigné pour les 30 grandes sociétés MASI évaluées pour le groupe de contrôle N-1). |
-| `status_2026` | énumération | `active`, `merged`, `delisted` | Oui | Statut juridique/opérationnel à fin 2026. `merged` = absorbée/fusionnée ; `delisted` = radiée/liquidée ou activité cessée. |
-| `source_url` | URL ou réf. précise | Non vide | Oui | Source principale vérifiable appuyant l'enregistrement (URL canonique ou texte officiel précis). |
-| `notes` | texte | Libre | Non | Remarques concises : ticker BVC, date d'IPO/OPR/fusion, changement de nom, nuance actionnariale ou périmètre de CA. |
+| `comex_n1_public_available` | énumération ou `""` | `true`, `false`, `unknown`, `""` | Non | Disponibilité publique nominative du COMEX/CODIR/DGD (évaluée sur le Top 30 MASI). |
+| `status_2026` | énumération | `active`, `merged`, `delisted` | Oui | `active` (inclut les OPR actives), `merged` (fusionnée/absorbée), `delisted` (liquidée/radiée/transférée). |
+| `source_url` | URL ou réf. précise | Non vide | Oui | Source principale vérifiable. |
+| `notes` | texte | Libre, factuel et neutre | Non | Ticker BVC, dates d'IPO/OPR/fusion, nuances actionnariales ou de gouvernance. |
 
 ### Détail des valeurs de `ownership_regime`
-- `listed_private` : société cotée à la Bourse de Casablanca sous contrôle majoritaire privé marocain, familial, institutionnel privé ou flottant dispersé (hors contrôle étranger direct majoritaire et hors contrôle étatique significatif).
-- `eep_public` : établissement public ou société anonyme détenue majoritairement/exclusivement par l'État (ou bras financier souverain comme CDG / Fonds Mohammed VI).
-- `unlisted_family` : groupe ou entreprise non coté(e) sous contrôle familial ou entrepreneurial privé marocain (incluant holdings royaux/privés et coopératives agricoles privées majeures, documentées en notes).
-- `foreign_subsidiary` : filiale marocaine (cotée ou non) contrôlée majoritairement par une multinationale ou un groupe étranger.
-- `mixed_state_private` : entité à contrôle ou actionnariat stratégique mixte État/privé (ou État/étranger), ex. sociétés cotées à participation publique structurante (Maroc Telecom, BCP, Marsa Maroc, etc.) ou coentreprises publiques-privées.
+- `listed_private` : société cotée BVC sous contrôle privé marocain, familial, institutionnel privé ou flottant dispersé.
+- `eep_public` : établissement public ou société à contrôle public/parapublic **> 50 %** (État, CDG, Tanger Med, Fonds Mohammed VI, etc.).
+- `unlisted_family` : groupe ou entreprise non coté(e) sous contrôle familial ou entrepreneurial privé marocain.
+- `foreign_subsidiary` : filiale marocaine (cotée ou non) contrôlée majoritairement par une multinationale ou un groupe étranger (inclut les JV dont l'opérateur étranger assure le contrôle majoritaire/opérationnel).
+- `mixed_state_private` : participation publique ou parapublique comprise entre **20 % et 50 %** sans contrôle majoritaire unique.
+- `mutual_or_cooperative` : mutuelle d'assurance, caisse privée de retraite complémentaire ou coopérative (ex. COPAG, CIMR, MAMDA, MCMA).
 
 ---
 
-## 2. `data/individuals.csv` (initialisé vide — en-têtes uniquement dans ce packet)
+## 2. `data/individuals.csv`
 
-Colonnes prévues pour le Task Packet 2 :
-`individual_id,full_name,gender,birth_year,nationality,primary_degree_level,primary_school_name,primary_school_category,primary_study_country,secondary_degree_or_mba,high_school_type,public_sector_stint,consulting_or_ib_stint,international_career,dominant_function_pre_ceo,prior_key_employers,data_completeness_score,source_urls,notes`
+Un enregistrement par dirigeant exécutif unique (une même personne dirigeant plusieurs entités de la base n'apparaît qu'une seule fois).
+
+| Colonne | Type / Format | Valeurs autorisées | Description |
+|---|---|---|---|
+| `individual_id` | slug (`^[a-z0-9_]+$`) | Unique (`prenom_nom`, ASCII sans accents) | Identifiant unique de la personne. |
+| `full_name` | texte | Nom usuel officiel | Prénom et nom du dirigeant. |
+| `gender` | énumération | `M`, `F`, `unknown` | Genre tel que publié dans les sources officielles. |
+| `birth_year` | entier ou `""` | `1920`–`2005` ou `""` | Année de naissance uniquement si sourcée publiquement. |
+| `nationality` | texte | Code ISO-2 (ou codes séparés par `;` si binationalité sourcée) ou `unknown` | Nationalité(s) publiquement documentée(s). |
+| `primary_degree_level` | texte | ex. `bac_plus_5`, `ingenieur`, `master`, `doctorat`, `mba`, `licence`, `bac_plus_4`, `bac_plus_3`, `self_taught`, `unknown` | Niveau du diplôme principal de formation initiale. |
+| `primary_school_name` | texte | Nom normalisé ou `""` | Établissement principal de formation initiale. |
+| `primary_school_category` | énumération | `fr_grande_ecole_ing`, `fr_grande_ecole_com`, `fr_university`, `ma_grande_ecole_ing`, `ma_grande_ecole_com`, `ma_university`, `intl_north_america`, `intl_europe_other`, `other_or_self_taught`, `unknown` | Catégorie standardisée d'établissement supérieur principal. |
+| `primary_study_country` | code ISO-2 ou `unknown` | `MA`, `FR`, `US`, `CA`, `GB`, `CH`, `ES`, `DE`, etc., ou `unknown` | Pays de la formation supérieure principale. |
+| `secondary_degree_or_mba` | texte | Libre ou `""` | MBA, Executive Education, second diplôme ou doctorat complémentaire sourcé. |
+| `high_school_type` | énumération | `mission_fr`, `public_ma`, `private_ma`, `foreign`, `unknown` | Type de lycée (uniquement si sourcé publiquement). |
+| `public_sector_stint` | trivalent | `true`, `false`, `unknown` | Passage documenté dans la haute fonction publique, un cabinet ministériel ou un EEP. |
+| `consulting_or_ib_stint` | trivalent | `true`, `false`, `unknown` | Passage documenté en conseil en stratégie, audit Big 4 ou banque d'affaires. |
+| `international_career` | trivalent | `true`, `false`, `unknown` | Expérience professionnelle significative documentée hors du Maroc. |
+| `dominant_function_pre_ceo` | énumération | `finance_audit`, `operations_engineering`, `commercial_marketing`, `strategy_consulting`, `general_management`, `public_administration`, `legal_hr`, `entrepreneur_founder`, `unknown` | Filière fonctionnelle dominante avant l'accès au poste de numéro 1. |
+| `prior_key_employers` | texte | Liste séparée par `;` (normalisée) ou `""` | Principaux employeurs antérieurs documentés (incubateurs). |
+| `data_completeness_score` | décimal `0.00`–`1.00` | Calculé automatiquement sur 10 critères | Score de complétude : 8 champs individuels (`gender`, `primary_school_name`, `primary_school_category`, `primary_study_country`, `dominant_function_pre_ceo`, `public_sector_stint`, `consulting_or_ib_stint`, `international_career`) + 2 champs du mandat principal courant (`start_date` renseigné, `accession_mode` ≠ `unknown`). |
+| `source_urls` | texte | URL(s) canonique(s) séparées par `;` | Sources publiques vérifiables de la notice biographique (non vide). |
+| `notes` | texte | Factuel et neutre | Précisions utiles ou lacunes documentées. |
 
 ---
 
-## 3. `data/mandates.csv` (initialisé vide — en-têtes uniquement dans ce packet)
+## 3. `data/mandates.csv`
 
-Colonnes prévues pour le Task Packet 2 :
-`mandate_id,company_id,individual_id,role_type,exact_title,start_date,end_date,is_current_2026,accession_mode,source_url,notes`
+Un enregistrement par couple `(company_id, individual_id, rôle/période)`. Dans le Task Packet 2, seuls les mandats actifs au 30 décembre 2026 (`role_type = CEO`, `is_current_2026 = true`) sont collectés.
+
+| Colonne | Type / Format | Valeurs autorisées | Description |
+|---|---|---|---|
+| `mandate_id` | slug (`^[a-z0-9_]+$`) | Unique (ex. `attijariwafa_bank_mohamed_el_kettani_ceo`) | Identifiant unique du mandat. |
+| `company_id` | slug | Présent dans `data/companies.csv` | Entreprise dirigée. |
+| `individual_id` | slug | Présent dans `data/individuals.csv` | Dirigeant titulaire. |
+| `role_type` | énumération | `CEO` (Packet 2) ; `COMEX_N1` réservé au Packet 4 | Catégorie de fonction exécutive. |
+| `exact_title` | texte | Intitulé exact officiel | ex. `Président-Directeur Général`, `Directeur Général`, `Président du Directoire`. |
+| `start_date` | date partielle ou `""` | `YYYY-MM-DD`, `YYYY-MM`, `YYYY`, ou `""` | Date de prise de poste selon la précision vérifiée (ne jamais inventer jour/mois). |
+| `end_date` | date partielle ou `""` | Vide si `is_current_2026 = true` | Date de fin de mandat (réservé à l'historique Packet 3). |
+| `is_current_2026` | booléen | `true`, `false` | `true` pour le titulaire effectif au 30 décembre 2026. |
+| `accession_mode` | énumération | `founder`, `family_heir`, `internal_promotion`, `external_private_hire`, `state_appointment`, `foreign_parent_transfer`, `unknown` | Mode d'accession au poste de numéro 1. |
+| `source_url` | URL ou réf. précise | Non vide | Source officielle vérifiant la nomination et le mandat en cours. |
+| `notes` | texte | Factuel et neutre | Transition annoncée début 2027, intérim, co-DG, cumul, etc. |
 
 ---
 
 ## 4. `data/signals.jsonl`
 
-Fichier JSON Lines (un objet JSON valide par ligne) consignant les signaux faibles, mutations structurelles et cas non prévus au schéma initial observés sur le terrain.
-
-Clés obligatoires par ligne :
-- `date` : date d'observation au format ISO `YYYY-MM-DD`.
-- `entity_id` : `company_id` concerné ou identifiant thématique (ex. `sector_eep`, `masi_market`) lorsque le signal est transversal.
-- `signal_type` : catégorie courte en snake_case (ex. `governance_shift`, `ownership_transition`, `data_gap`, `regulatory_reform`, `double_counting_risk`, `ipo_wave`, `delisting_trend`, `n1_disclosure_pattern`).
-- `detail` : description factuelle et concise de l'observation.
-- `source` : URL canonique ou référence documentaire précise.
+Un objet JSON valide par ligne consignant les signaux faibles, mutations structurelles et cas limites observés sur le terrain. Clés obligatoires : `date` (`YYYY-MM-DD`), `entity_id`, `signal_type`, `detail`, `source`.

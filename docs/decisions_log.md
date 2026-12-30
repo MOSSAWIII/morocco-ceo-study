@@ -66,3 +66,57 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
   - `copag` (coopérative agricole), `cimr` (retraite complémentaire privée), `mutuelle_taamine_chaabi` et `mcma` (mutuelles) en `unlisted_family` (avec mention explicite du statut juridique réel en `notes`).
 - **Justification** : Respect strict de la nomenclature du Task Packet 1 tout en signalant explicitement ces cas ambigus à l'utilisateur dans `reports/packet1_calibration.md` avant le Task Packet 2.
 
+---
+
+## 2026-12-30 — Arbitrages finaux et lancement de la collecte CEO (Task Packet 2)
+
+### D-11 : Seuil d'inclusion de l'univers (1,5 Md MAD / Top 100 *Les 500 Global 2026*)
+- **Décision** : Retenir les 81 sociétés actives du MASI, les EEP stratégiques (voir `D-16`), les grands holdings familiaux têtes de groupe (voir `D-14`), les 20 entités historiques (`merged`/`delisted`) pour le Packet 3, et les entreprises non cotées / filiales étrangères dont le CA consolidé atteint **au moins 1,5 Md MAD** (ou figurant dans le Top 100 *Les 500 Global 2026*). Retrait des 3 entités non-MASI / non-EEP / hors Top 100 situées sous 1,5 Md MAD (`gromic` 1 409,4 M, `savola_morocco` 1 456,95 M, `lc_waikiki_maroc` 1 403,3 M).
+- **Justification** : Cohérence avec la cassure naturelle identifiée dans `reports/packet1_calibration.md` (~rang 150 OMPIC/Maroc1000).
+
+### D-12 : Arbitrage A1 — Clarification de `mixed_state_private` vs `eep_public`
+- **Décision** : Réserver `mixed_state_private` aux entités présentant une participation publique/parapublique (État, CDG, FMD, etc.) comprise entre **20 % et 50 %** sans contrôle majoritaire unique. Au-delà de 50 % de contrôle public, classer en `eep_public`. Application empirique vérifiée fin 2026 :
+  - `marsa_maroc` (Tanger Med Dev Log 50 % + 1 action + État ~10 % = 60 % public) → `eep_public`, `parent_group_id = tanger_med_group`.
+  - `cih_bank` (Massira Capital/CDG 50,05 % + RCAR 5,47 % + CDG directe ~5,1 %) → `eep_public`, `parent_group_id = cdg_group`.
+  - `sofac` (CIH Bank 66,31 % + Barid Al-Maghrib 33,56 %) → `eep_public`.
+  - `ctm` : correction factuelle suite à vérification AMMC — la CDG n'est pas actionnaire de référence ; RMA (~49,52 %) et Othman Benjelloun (~28,84 %) contrôlent ~79,8 % → reclassée `listed_private`, `parent_group_id = o_capital_group`, `board_control_type = family`.
+  - `maroc_telecom` (e& 53 %, État 22 %, RCAR 5,32 %) → `foreign_subsidiary` (majoritaire unique e& 53 %, avec note explicite sur la participation stratégique de l'État à 22 % et la présidence du CA).
+  - `safi_energy_company` (JV privée Nareva/Engie/Mitsui, sans participation publique directe > 20 %) → `foreign_subsidiary` (`is_joint_venture = true`).
+  - `salam_gaz` (JV privée Afriquia Gaz/Vivo/TotalEnergies/Petrom) → `unlisted_family` (`is_joint_venture = true`).
+  - `bcp` et `maroc_leasing` (filiale BCP) : maintenues en `mixed_state_private` ; `jesa` (JV 50/50 OCP/Worley) : maintenue en `mixed_state_private` (`is_joint_venture = true`).
+- **Justification** : Éliminer les zones grises capitalistiques en appliquant un seuil chiffré auditable (20–50 % vs > 50 %).
+
+### D-13 : Arbitrage A2 — Ajout de `is_joint_venture`
+- **Décision** : Ajout de la colonne booléenne `is_joint_venture` dans `data/companies.csv` (`true` pour `holcim_maroc`, `sonasid`, `jesa`, `safi_energy_company`, `salam_gaz`). `ownership_regime` reflète l'opérateur assurant le pilotage opérationnel.
+- **Justification** : Permettre l'analyse économétrique de l'effet JV (ex. nomination d'expatriés vs dirigeants nationaux) sans multiplier les modalités de `ownership_regime`.
+
+### D-14 : Arbitrage A3 — Ajout de `is_holding_head`
+- **Décision** : Ajout de la colonne booléenne `is_holding_head` (`true` pour `al_mada`, `akwa_group`, `holmarcom`, `o_capital_group`, `ynna_holding`, `saham_group`, `diana_holding`, `sanam_holding`, `anouar_invest`, `zalar_holding`, `safari_group`, `best_financiere`, `cdg_group`, `barid_al_maghrib`, `al_omrane`, `delta_holding`, `zellidja`, `tanger_med_group`, `fonds_mohammed_vi`, `ithmar_capital`). Ces entités restent dans l'univers CEO même si leur CA consolidé n'est pas publié.
+- **Justification** : Identifier les têtes de groupe holding et permettre un filtrage analytique propre entre holdings et filiales opérationnelles.
+
+### D-15 : Arbitrage A4 — Ajout de `mutual_or_cooperative` à `ownership_regime`
+- **Décision** : Création de la 6e modalité `mutual_or_cooperative` et reclassement de `copag`, `cimr`, `mcma` et `mutuelle_taamine_chaabi`.
+- **Justification** : Ne pas assimiler artificiellement une coopérative agricole, une caisse de retraite par répartition/capitalisation privée ou des mutuelles à des holdings familiaux.
+
+### D-16 : Arbitrage A5 — Ajout de `is_public_agency`
+- **Décision** : Ajout de la colonne booléenne `is_public_agency` (`true` pour `cnss`, `cmr`, `agence_bouregreg`, `marchica_med`, `amee`, `amdl`, `sonarges` ; `false` pour tous les EEP marchands/financiers et les SRM opérationnelles).
+- **Justification** : Isoler proprement les agences de développement/aménagement et caisses sociales du cœur des EEP commerciaux et financiers lors des analyses.
+
+### D-17 : Arbitrages A6 & A7 — `has_autonomous_ceo` et `status_2026`
+- **Décision** : Ajout de `has_autonomous_ceo` (`true` pour toute entité active disposant d'une direction générale opérationnelle propre, y compris filiales cotées autonomes ; `false` pour les entités historiques `merged`/`delisted` ou structures purement juridiques sans dirigeant distinct). Maintien de la distinction `active` (retrait boursier volontaire, ex. `centrale_danone`, `nexans_maroc`, `timar`) vs `merged`/`delisted` (`lydec`, `bcm`, `wafabank`, etc.).
+- **Justification** : Aligner exactement le périmètre de collecte `mandates.csv` (Packet 2) et préparer l'analyse multi-niveaux holding/filiale.
+
+### D-18 : Formule de calcul de `data_completeness_score` et hygiène GitHub publique
+- **Décision** : Calcul automatique de `data_completeness_score` (`0.00` à `1.00`) sur 10 critères : `gender != unknown`, `primary_school_name != ""`, `primary_school_category != unknown`, `primary_study_country != unknown`, `dominant_function_pre_ceo != unknown`, `public_sector_stint != unknown`, `consulting_or_ib_stint != unknown`, `international_career != unknown`, plus `start_date != ""` et `accession_mode != unknown` sur le mandat courant. Retrait immédiat de `data/raw/` de l'index Git (`git rm -r --cached data/raw/`) et ajout dans `.gitignore` pour conformité du dépôt public.
+- **Justification** : Mesure objective et reproductible de la transparence biographique par régime de propriété, et respect strict de la loi 09-08 / RGPD et des droits tiers sur un dépôt public.
+
+### D-19 : Corrections factuelles de référentiel, déduplication et cas limites CEO (fin 2026)
+- **Décision** :
+  - **Corrections capitalistiques et libellés** dans `data/companies.csv` issues de la vérification terrain : `sopriam` (acquise à 100 % par Stellantis début 2025 → `foreign_subsidiary`, `parent_group_id = ""`, `top_level = true`) ; `stam` (acquise à 60 % par TGCC le 30/05/2025 → `parent_group_id = tgcc`, `top_level = false`) ; `bgn_energy_maroc` et `global_engines` → `foreign_subsidiary` ; `laprophan` (famille Bennis et non Lahlou) ; `alf_sahel` (groupe indépendant Mohemmane et non Zalar) ; `winxo` (Hogespar / Hassan Agzenai et non Benjelloun/Rif) ; `mutuelle_taamine_chaabi` (libellé dissocié de MAMDA, adossée à MCMA).
+  - **Déduplication nominative** : fusion de `saida_lamrani_karim` (`safari_group`) et `saida_karim_lamrani` (`smeia`) sous un seul `individual_id = saida_karim_lamrani`, et normalisation `Attijariwafa Bank (ex-BCM)` → `Attijariwafa Bank` dans `prior_key_employers`.
+  - **Entités sans mandat CEO autonome en `mandates.csv`** : `fujikura_kenitra` (`has_autonomous_ceo = false`, `[DIRIGEANT_NON_PUBLIC]`) et `nexteer_automotive_morocco` (`has_autonomous_ceo = false`, représentation légale régionale EMEASA) ; `agence_bouregreg` conservée `has_autonomous_ceo = true` avec `[VACANCE_DOCUMENTEE]`.
+  - **Transitions annoncées au 01/01/2027** : les titulaires effectifs au **30/12/2026** sont conservés dans `mandates.csv` (`saham_bank` : Ahmed El Yacoubi ; `eqdom` : Amine Lahrichi ; `stellantis_maroc` & `sopriam` : Yves Peyrot des Gachons), avec documentation de la succession annoncée dans `notes` et `signals.jsonl`.
+- **Justification** : Exactitude factuelle au 30 décembre 2026 et cohérence stricte entre `has_autonomous_ceo` et `mandates.csv`.
+
+
+
