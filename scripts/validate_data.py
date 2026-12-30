@@ -15,6 +15,7 @@ Contrôles :
 11. Traçabilité des sources (zéro URL de redirection ni placeholder).
 12. Validité syntaxique et structurelle de data/signals.jsonl.
 13. Hygiène publique Git : data/raw/ absent de l'index ET de tout l'historique Git.
+14. Nettoyage prior_key_employers : aucun employeur courant (ou dernier mandat si historique-only) ne doit figurer dans prior_key_employers ([EMPLOYEUR_COURANT_DANS_PRIOR]).
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ import json
 import re
 import subprocess
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -563,6 +565,184 @@ def validate_git_hygiene(errors: list[str]) -> None:
         errors.append("[HYGIENE GIT] Commande git introuvable")
 
 
+EXACT_SELF_ALIASES: dict[str, set[str]] = {
+    "bcp": {"bcp", "banque centrale populaire", "groupe banque populaire", "gbp"},
+    "attijariwafa_bank": {"attijariwafa bank", "attijariwafa", "awb", "atw"},
+    "bank_of_africa": {"bank of africa", "bmce bank", "bmce", "boa", "bmce bank of africa"},
+    "maroc_telecom": {"maroc telecom", "iam", "ittissalat al maghrib"},
+    "ocp_group": {"ocp", "ocp group", "groupe ocp", "office cherifien des phosphates"},
+    "royal_air_maroc": {"royal air maroc", "ram"},
+    "cih_bank": {"cih", "cih bank", "credit immobilier et hotelier"},
+    "credit_du_maroc": {"credit du maroc", "cdm"},
+    "cfg_bank": {"cfg bank", "cfg group", "cfg"},
+    "cdg": {"cdg", "caisse de depot et de gestion"},
+    "holcim_maroc": {"holcim maroc", "lafargeholcim maroc", "lafarge maroc", "lafarge ciments", "lafarge ciments maroc", "lafargeholcim"},
+    "holcim_maroc_legacy": {"holcim maroc", "lafargeholcim maroc", "lafarge maroc", "lafarge ciments", "lafarge ciments maroc", "lafargeholcim"},
+    "lafarge_ciments": {"lafarge ciments", "lafarge maroc", "lafargeholcim maroc", "holcim maroc", "lafargeholcim"},
+    "totalenergies_marketing_maroc": {"totalenergies marketing maroc", "totalenergies maroc", "total maroc", "totalenergies"},
+    "sni": {"sni", "sni al mada", "societe nationale d investissement"},
+    "la_marocaine_vie": {"la marocaine vie"},
+    "rma_assurance": {"rma", "rma assurance", "royale marocaine d assurance"},
+    "samsung_electronics_maghreb": {"samsung electronics maghreb", "samsung electronics", "samsung"},
+    "ciments_du_maroc": {"ciments du maroc", "cimar"},
+    "saham_bank": {"saham bank", "sgmb", "societe generale maroc", "societe generale marocaine de banques"},
+    "sbm": {"sbm", "societe des boissons du maroc", "brasseries du maroc", "sbm brasseries du maroc"},
+    "marsa_maroc": {"marsa maroc", "sodep"},
+    "taqa_morocco": {"taqa morocco", "jlec", "jorf lasfar energy company"},
+    "addoha": {"addoha", "groupe addoha", "douja promotion", "douja promotion groupe addoha"},
+    "alliances": {"alliances", "groupe alliances", "alliances developpement immobilier", "adi"},
+    "adm": {"adm", "autoroutes du maroc", "societe nationale des autoroutes du maroc"},
+    "aircelle_maroc": {"aircelle maroc", "safran nacelles morocco"},
+    "lesieur_cristal": {"lesieur cristal", "lesieur"},
+    "cmgp_group": {"cmgp", "cmgp group", "cmgp cas"},
+    "akdital": {"akdital", "groupe akdital"},
+    "al_mada": {"al mada"},
+    "cooper_pharma": {"cooper pharma"},
+    "azura_group": {"azura", "azura group"},
+    "aptiv_morocco": {"aptiv", "aptiv morocco"},
+    "coficab_maroc": {"coficab", "coficab maroc"},
+    "cegelec_maroc": {"cegelec maroc", "cegelec"},
+    "centrale_danone": {"centrale danone", "centrale laitiere", "centrale laitiere danone"},
+    "ola_energy_maroc": {"ola energy", "ola energy maroc", "libya oil maroc"},
+    "te_connectivity_morocco": {"te connectivity", "te connectivity morocco", "te connectivity maroc"},
+    "leoni_morocco": {"leoni", "leoni moroc", "leoni maroc", "leoni morocco"},
+    "bgn_energy_maroc": {"bgn group", "bgn energy", "bgn energy maroc"},
+    "petromin_oils_du_maroc": {"petromin oils", "petromin oils du maroc"},
+    "ennakl_automobiles": {"ennakl", "ennakl automobiles"},
+    "nexans_maroc": {"nexans maroc", "nexans"},
+    "snrt": {"snrt", "rtm"},
+    "soread_2m": {"2m", "soread 2m", "soread"},
+    "scr": {"scr", "atlantic re", "societe centrale de reassurance"},
+    "smi": {"smi", "societe metallurgique d'imiter"},
+    "residences_dar_saada": {"residences dar saada", "rds", "alliance darna"},
+    "disty_technologies": {"disty technologies", "disty"},
+    "stokvis_nord_afrique": {"stokvis nord afrique", "stokvis"},
+    "label_vie": {"label vie", "label'vie", "labelvie"},
+    "safari_group": {"safari", "safari group", "groupe safari"},
+    "ynna_holding": {"ynna", "ynna holding"},
+    "holmarcom": {"holmarcom", "groupe holmarcom"},
+    "akwa_group": {"akwa", "akwa group", "groupe akwa"},
+    "o_capital_group": {"o capital group", "o capital"},
+    "saham_group": {"saham group", "groupe saham"},
+    "sanam_holding": {"sanam", "sanam holding"},
+    "al_omrane": {"al omrane", "holding al omrane"},
+    "holding_al_omrane": {"holding al omrane", "al omrane"},
+    "barid_al_maghrib": {"barid al maghrib", "poste maroc"},
+    "agence_bouregreg": {"agence du bouregreg", "agence pour l'amenagement de la vallee du bouregreg"},
+    "tanger_med_group": {"tanger med", "tanger med group", "tmsa"},
+    "sgln": {"sgln", "loterie nationale"},
+    "safi_energy_company": {"safi energy company", "safec", "safico"},
+    "cmt": {"cmt", "compagnie miniere de touissit"},
+    "delattre_levivier_maroc": {"delattre levivier maroc", "dlm"},
+    "aradei_capital": {"aradei capital", "aradei"},
+    "immorente_invest": {"immorente invest", "immorente"},
+    "sanlam_maroc": {"sanlam maroc", "saham assurance", "cnia saada"},
+    "atlanta_sanad": {"atlanta sanad", "atlantasanad"},
+    "stroc_industrie": {"stroc industrie", "stroc"},
+    "realisations_mecaniques": {"realisations mecaniques", "srm"},
+    "total_maroc": {"total maroc", "totalenergies marketing maroc"},
+    "smm_socodam_davum": {"smm socodam davum", "socodam davum"},
+    "mutuelle_taamine_chaabi": {"mutuelle taamine chaabi", "mutuelle attamine chaabi"},
+    "richbond_group": {"richbond", "richbond group", "groupe richbond"},
+    "palmeraie_group": {"palmeraie", "palmeraie group", "groupe palmeraie", "palmeraie industries et services"},
+    "koutoubia_holding": {"koutoubia", "koutoubia holding", "sapak"},
+    "tractafric_motors_maroc": {"tractafric motors maroc", "tractafric motors"},
+    "cac_centrale_automobile": {"cac", "centrale automobile cherifienne"},
+    "nestle_maroc": {"nestle maroc", "nestle"},
+    "smt_tabacs": {"smt", "societe marocaine des tabacs"},
+    "safran_nacelles_morocco": {"safran nacelles morocco", "aircelle maroc"},
+    "varun_beverages_morocco": {"varun beverages morocco", "varun beverages"},
+    "newrest_maroc_services": {"newrest maroc services", "newrest maroc"},
+    "natc_tobacco": {"natc", "natc tobacco"},
+}
+
+
+def _norm_alias(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode("ascii").lower()
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def _strip_legal_suffix(n: str) -> str:
+    changed = True
+    while changed:
+        changed = False
+        for suf in (" sa", " sarl", " maroc", " morocco", " group", " groupe", " holding", " international"):
+            if n.endswith(suf) and len(n) - len(suf) >= 4:
+                n = n[: -len(suf)].strip()
+                changed = True
+        for pre in ("groupe ", "holding ", "societe "):
+            if n.startswith(pre) and len(n) - len(pre) >= 4:
+                n = n[len(pre) :].strip()
+                changed = True
+    return n
+
+
+def company_self_aliases(cid: str, cname: str) -> set[str]:
+    aliases: set[str] = set()
+    cn = _norm_alias(cname)
+    cs = _norm_alias(cid.replace("_", " "))
+    if cn:
+        aliases.add(cn)
+        aliases.add(_strip_legal_suffix(cn))
+    if cs:
+        aliases.add(cs)
+        aliases.add(_strip_legal_suffix(cs))
+    for a in EXACT_SELF_ALIASES.get(cid, set()):
+        aliases.add(_norm_alias(a))
+    return {a for a in aliases if len(a) >= 2}
+
+
+def validate_prior_key_employers(
+    individuals_by_id: dict[str, dict[str, str]],
+    mandates_by_ind: dict[str, list[dict[str, str]]],
+    companies_by_id: dict[str, dict[str, str]],
+    errors: list[str],
+) -> None:
+    """Contrôle #14 : aucun employeur courant (ou dernier mandat historique) dans prior_key_employers."""
+    protected_pre_merger = {"bcm", "wafabank", "one", "onep"}
+    for iid, ind in sorted(individuals_by_id.items()):
+        raw_pke = ind.get("prior_key_employers", "").strip()
+        if not raw_pke:
+            continue
+        ml = mandates_by_ind.get(iid, [])
+        if not ml:
+            continue
+        cur_ml = [m for m in ml if m["is_current_2026"] == "true"]
+        if cur_ml:
+            ref_ml = cur_ml
+        else:
+            sorted_ml = sorted(ml, key=lambda x: (x["end_date"] or "0000", x["start_date"] or "0000"), reverse=True)
+            max_end = sorted_ml[0]["end_date"]
+            ref_ml = [m for m in sorted_ml if m["end_date"] == max_end] if max_end else [sorted_ml[0]]
+
+        ref_cids = {m["company_id"] for m in ref_ml if m["company_id"] in companies_by_id}
+        ref_aliases: set[str] = set()
+        for cid in ref_cids:
+            ref_aliases |= company_self_aliases(cid, companies_by_id[cid]["company_name"])
+
+        prior_mandate_aliases: set[str] = set()
+        for m in ml:
+            cid = m["company_id"]
+            if cid not in ref_cids and cid in companies_by_id:
+                prior_mandate_aliases |= company_self_aliases(cid, companies_by_id[cid]["company_name"])
+
+        for tok in raw_pke.split(";"):
+            t = tok.strip()
+            if not t:
+                continue
+            t_no_paren = re.sub(r"\([^)]*\)?", "", t).strip()
+            tn = _norm_alias(t_no_paren)
+            tfull = _norm_alias(t)
+            tn_stripped = _strip_legal_suffix(tn)
+            is_self = tn in ref_aliases or tfull in ref_aliases or (len(tn_stripped) >= 3 and tn_stripped in ref_aliases)
+            if t_no_paren.lower().startswith("la marocaine vie") and "la_marocaine_vie" in ref_cids:
+                is_self = True
+            if is_self and tn not in protected_pre_merger and tn not in prior_mandate_aliases:
+                errors.append(
+                    f"[EMPLOYEUR_COURANT_DANS_PRIOR] ({iid}) '{t}' correspond à son mandat courant/final {sorted(ref_cids)}"
+                )
+
+
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -579,6 +759,7 @@ def main() -> int:
 
     individuals_by_id = validate_individuals(ind_rows, mandates_by_ind, errors, warnings)
     validate_mandates(mand_rows, companies_by_id, individuals_by_id, errors, warnings)
+    validate_prior_key_employers(individuals_by_id, mandates_by_ind, companies_by_id, errors)
     sig_count = validate_signals(set(companies_by_id.keys()), errors, warnings)
     validate_git_hygiene(errors)
 

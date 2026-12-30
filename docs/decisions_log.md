@@ -156,6 +156,26 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
 - **Décision** : Documenter explicitement le différentiel de complétude entre `CEO Top 25` (`0,97` sur 10 critères ; `0,96` sur 8 champs biographiques) et `COMEX_N1` (`0,75` sur 10 critères ; `0,77` sur 8 champs biographiques), concentré sur 3 sociétés (`sonasid`, `cosumar`, `alliances`), sans jamais interpoler de diplôme ou de date. Les rares diplômes d'universités MENA hors Maroc (Le Caire, Monastir) sont codés `other_or_self_taught` / `intl_europe_other` avec précision explicite en `notes` afin de ne pas modifier les 10 catégories du codebook en cours de packet.
 - **Justification** : Transparence méthodologique totale sur les biais d'observabilité avant la modélisation économétrique et la rédaction du working paper.
 
+---
+
+## 2026-12-30 — Nettoyage `prior_key_employers` et enrichissement `/allint` (Task Packet 4B)
+
+### D-25 : Nettoyage global de `prior_key_employers` et contrôle bloquant `[EMPLOYEUR_COURANT_DANS_PRIOR]`
+- **Décision** : Retirer systématiquement de `prior_key_employers` l'employeur courant 2026 (ou le dernier mandat historique pour les individus historiques-only) ainsi que ses alias directs (table `EXACT_SELF_ALIASES`, normalisation ASCII et suppression des parenthèses et suffixes juridiques). Les entités pré-fusion juridiquement distinctes (`BCM`, `Wafabank`, `ONE`, `ONEP`), les filiales étrangères distinctes (`Total Tunisie`, `LafargeHolcim Grèce`, `Attijariwafa bank Egypt`, `Danone France`, etc.), les groupes parents distincts (`Vinci Energies`, `Bouygues Bâtiment International`, `CITIC Dicastal`, etc.) et les mandats antérieurs d'un dirigeant multi-mandats sont conservés. Règle verrouillée dans `scripts/validate_data.py` par le contrôle bloquant #14 (`[EMPLOYEUR_COURANT_DANS_PRIOR]`).
+- **Justification** : Éliminer le biais de recopie d'employeur courant détecté sur `COMEX_N1` (`cosumar`, `sonasid`, `alliances`, `totalenergies_marketing_maroc`, etc.) et `CEO` (**359 individus / 362 jetons nettoyés**) avant toute analyse des incubateurs de dirigeants.
+
+### D-26 : Protocole d'enrichissement `/allint` strictement public et marqueur d'opacité
+- **Décision** : Conduire la recherche ciblée sur les **239 individus** sans école (ou `CEO MASI 2026 < 0,70`) selon 2 vagues parallèles (9 lots disjoints) en mode `/allint` strictement public (Tracks A public, B dépôts AMMC/URD/BO, D archives/Maghress/Wayback, F vérification et anti-collision). Seuls les faits de grade **A** ou **B** liés explicitement à l'entreprise cible et sourcés par URL canonique (zéro redirection Google, zéro donnée privée/fuite) entrent dans `individuals.csv` et `mandates.csv`. Chaque fiche fouillée sans école publique fiable reçoit le marqueur `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]` dans `notes` (**157 fiches**).
+- **Justification** : Maximiser le taux de couverture tout en préservant intégralement la conformité loi 09-08 / RGPD et en mesurant de façon transparente l'opacité biographique par régime de propriété.
+
+### D-27 : Corrections structurelles issues de l'audit Track F
+- **Décision** :
+  1. **Scission de `mohamed_al_alami`** en deux personnes distinctes : `sidi_mohamed_el_alami` (Sidi Mohamed El Alami, PDG d'`aluminium_du_maroc` de juin 2020 jusqu'à son décès le `2024-06-30`) et `mohamed_al_alami` (Mohamed Al Alami, DG de `promopharm` / Hikma Maroc depuis le `2024-07-11`).
+  2. **Fusion de `claude_damnon` dans `pierre_damnon`** : `holcim_maroc_claude_damnon_2010_ceo` renommé `holcim_maroc_pierre_damnon_2010_ceo` (`end_date = 2012-03-06`), l'article d'`aujourdhui.ma` (mars 2012) comportant une erreur typographique de prénom.
+  3. **Remplacement de `onda_dalil_guendouz_1999_ceo`** par `onda_ahmed_el_biaz_1990_ceo` (`ahmed_el_biaz`, ENAC Paris, DG de l'ONDA jusqu'au `2003-09-15`) ; `dalil_guendouz` n'a exercé qu'un mandat unique à l'ONDA (`2010-02` à `2014-01-20`).
+- **Justification** : Corriger trois erreurs factuelles héritées des Packets 2–3 découvertes lors de la vérification croisée multi-sources Track F (également documentées dans `data/signals.jsonl`).
+
+
 
 
 

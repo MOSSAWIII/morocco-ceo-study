@@ -83,16 +83,16 @@ Un enregistrement par dirigeant exécutif unique (une même personne dirigeant p
 | `consulting_or_ib_stint` | trivalent | `true`, `false`, `unknown` | Passage documenté en conseil en stratégie, audit Big 4 ou banque d'affaires. |
 | `international_career` | trivalent | `true`, `false`, `unknown` | Expérience professionnelle significative documentée hors du Maroc. |
 | `dominant_function_pre_ceo` | énumération | `finance_audit`, `operations_engineering`, `commercial_marketing`, `strategy_consulting`, `general_management`, `public_administration`, `legal_hr`, `entrepreneur_founder`, `unknown` | Filière fonctionnelle dominante avant l'accès au poste de numéro 1. |
-| `prior_key_employers` | texte | Liste séparée par `;` (normalisée) ou `""` | Principaux employeurs antérieurs documentés (incubateurs). |
+| `prior_key_employers` | texte | Liste séparée par `;` (normalisée) ou `""` | Principaux employeurs **antérieurs** documentés (incubateurs). Ne jamais y faire figurer l'employeur courant 2026 ni le dernier mandat historique (contrôle bloquant `[EMPLOYEUR_COURANT_DANS_PRIOR]` dans `scripts/validate_data.py`). |
 | `data_completeness_score` | décimal `0.00`–`1.00` | Calculé automatiquement sur 10 critères | Score de complétude : 8 champs individuels (`gender`, `primary_school_name`, `primary_school_category`, `primary_study_country`, `dominant_function_pre_ceo`, `public_sector_stint`, `consulting_or_ib_stint`, `international_career`) + 2 champs du mandat principal courant (`start_date` renseigné, `accession_mode` ≠ `unknown`). |
 | `source_urls` | texte | URL(s) canonique(s) séparées par `;` | Sources publiques vérifiables de la notice biographique (non vide). |
-| `notes` | texte | Factuel et neutre | Précisions utiles ou lacunes documentées. |
+| `notes` | texte | Factuel et neutre | Précisions utiles ou lacunes documentées. Le marqueur `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]` signale une fiche fouillée sérieusement (protocole `/allint` public) sans trace publique fiable d'établissement de formation initiale. |
 
 ---
 
 ## 3. `data/mandates.csv`
 
-Un enregistrement par couple `(company_id, individual_id, rôle/période)`. Dans le Task Packet 2, seuls les mandats actifs au 30 décembre 2026 (`role_type = CEO`, `is_current_2026 = true`) sont collectés.
+Un enregistrement par couple `(company_id, individual_id, rôle/période)`. Couvre les mandats `CEO` courants 2026 (Packet 2), les mandats `CEO` historiques 2000–2025 du panel longitudinal (Packet 3) et les membres `COMEX_N1` courants du Top 25 MASI (Packet 4).
 
 | Colonne | Type / Format | Valeurs autorisées | Description |
 |---|---|---|---|
