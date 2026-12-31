@@ -1,59 +1,62 @@
 company_id,company_name,ownership_regime,degree,weighted_degree,degree_centrality,betweenness,community_id
-lesieur_cristal,Lesieur Cristal,foreign_subsidiary,8,8,0.1404,0.0363,1
-managem,Managem,listed_private,5,8,0.0877,0.0075,1
-smi,Société Métallurgique d'Imiter,listed_private,5,8,0.0877,0.0075,1
-ocp_group,OCP Group,eep_public,5,5,0.0877,0.0276,1
-cnia_saada,CNIA Saada Assurance,listed_private,3,4,0.0526,0.0019,2
-sanlam_maroc,Sanlam Maroc,foreign_subsidiary,3,4,0.0526,0.0019,2
-holcim_maroc,Holcim Maroc (LafargeHolcim Maroc),foreign_subsidiary,1,4,0.0175,0.0,14
-lafarge_ciments,Lafarge Ciments,foreign_subsidiary,1,4,0.0175,0.0,14
-ona,Omnium Nord Africain (ONA),listed_private,4,4,0.0702,0.0,1
-one,Office National de l'Électricité (ONE),eep_public,3,3,0.0526,0.0163,3
-cosumar,Cosumar,listed_private,3,3,0.0526,0.0088,1
-royal_air_maroc,Royal Air Maroc,eep_public,2,2,0.0351,0.0226,3
-sbm,Société des Boissons du Maroc,foreign_subsidiary,2,2,0.0351,0.0088,12
-cdg_group,Caisse de Dépôt et de Gestion (CDG),eep_public,2,2,0.0351,0.0013,4
-masen,MASEN (Moroccan Agency for Sustainable Energy),eep_public,2,2,0.0351,0.0013,4
-agence_bouregreg,Agence pour l'Aménagement de la Vallée du Bouregreg,eep_public,2,2,0.0351,0.0006,7
-attijariwafa_bank,Attijariwafa bank,listed_private,1,2,0.0175,0.0,8
-bcm,Banque Commerciale du Maroc (BCM),listed_private,1,2,0.0175,0.0,8
-zellidja,Zellidja,listed_private,1,2,0.0175,0.0,9
-fenie_brossette,Fenie Brossette,listed_private,1,2,0.0175,0.0,9
-onep,Office National de l'Eau Potable (ONEP),eep_public,2,2,0.0351,0.0,3
-onee,ONEE (Office National de l'Électricité et de l'Eau Potable),eep_public,2,2,0.0351,0.0,3
-centrale_danone,Centrale Danone,foreign_subsidiary,2,2,0.0351,0.0,1
-wafa_assurance,Wafa Assurance,listed_private,2,2,0.0351,0.0,1
-bcp,Banque Centrale Populaire,mixed_state_private,2,2,0.0351,0.0,5
-fonds_mohammed_vi,Fonds Mohammed VI pour l'Investissement,eep_public,2,2,0.0351,0.0,5
-maroc_telecom,Itissalat Al-Maghrib (Maroc Telecom),foreign_subsidiary,2,2,0.0351,0.0,5
-holmarcom,Holmarcom,unlisted_family,2,2,0.0351,0.0,6
-les_eaux_minerales_d_oulmes,Les Eaux Minérales d'Oulmès,listed_private,2,2,0.0351,0.0,6
-atlantasanad,AtlantaSanad,listed_private,2,2,0.0351,0.0,6
-saham_group,Saham Group,unlisted_family,2,2,0.0351,0.0,2
-vicenne,Vicenne,listed_private,1,1,0.0175,0.0,10
-auto_nejma,Auto Nejma,listed_private,1,1,0.0175,0.0,10
-cih_bank,CIH Bank,eep_public,1,1,0.0175,0.0,1
-barid_al_maghrib,Groupe Barid Al-Maghrib,eep_public,1,1,0.0175,0.0,4
-maghrebail,Maghrebail,listed_private,1,1,0.0175,0.0,11
-risma,Risma,foreign_subsidiary,1,1,0.0175,0.0,11
-al_omrane,Holding Al Omrane,eep_public,1,1,0.0175,0.0,7
-longometal_afrique,Longométal Afrique,unlisted_family,1,1,0.0175,0.0,13
-sonasid,Sonasid,foreign_subsidiary,1,1,0.0175,0.0,13
-branoma,Branoma,foreign_subsidiary,1,1,0.0175,0.0,12
-marsa_maroc,Marsa Maroc (SODEP),eep_public,1,1,0.0175,0.0,15
-odep,Office d'Exploitation des Ports (ODEP),eep_public,1,1,0.0175,0.0,15
-credit_agricole_du_maroc,Crédit Agricole du Maroc,eep_public,1,1,0.0175,0.0,1
-bank_of_africa,Bank of Africa,listed_private,1,1,0.0175,0.0,16
-o_capital_group,O Capital Group,unlisted_family,1,1,0.0175,0.0,16
-cnss,CNSS (Caisse Nationale de Sécurité Sociale),eep_public,1,1,0.0175,0.0,2
-sanam_holding,Sanam Holding,unlisted_family,1,1,0.0175,0.0,17
-unimer,Unimer,listed_private,1,1,0.0175,0.0,17
-marchica_med,Marchica Med,eep_public,1,1,0.0175,0.0,7
-safari_group,Safari Group,unlisted_family,1,1,0.0175,0.0,18
-smeia,SMEIA,unlisted_family,1,1,0.0175,0.0,18
-totalenergies_marketing_maroc,TotalEnergies Marketing Maroc,foreign_subsidiary,1,1,0.0175,0.0,4
-allianz_maroc,Allianz Maroc,foreign_subsidiary,1,1,0.0175,0.0,2
-stellantis_maroc,Stellantis Maroc (PCAM),foreign_subsidiary,1,1,0.0175,0.0,19
-sopriam,Sopriam,foreign_subsidiary,1,1,0.0175,0.0,19
-best_financiere,Best Financière,unlisted_family,1,1,0.0175,0.0,20
-label_vie,Label'Vie Groupe,listed_private,1,1,0.0175,0.0,20
+lesieur_cristal,Lesieur Cristal,foreign_subsidiary,8,8,0.1333,0.0475,1
+managem,Managem,listed_private,5,8,0.0833,0.0079,1
+smi,Société Métallurgique d'Imiter,listed_private,5,8,0.0833,0.0079,1
+ocp_group,OCP Group,eep_public,5,5,0.0833,0.0294,1
+cnia_saada,CNIA Saada Assurance,listed_private,3,4,0.05,0.0017,2
+sanlam_maroc,Sanlam Maroc,foreign_subsidiary,3,4,0.05,0.0017,2
+holcim_maroc,Holcim Maroc (LafargeHolcim Maroc),foreign_subsidiary,1,4,0.0167,0.0,14
+lafarge_ciments,Lafarge Ciments,foreign_subsidiary,1,4,0.0167,0.0,14
+ona,Omnium Nord Africain (ONA),listed_private,4,4,0.0667,0.0,1
+one,Office National de l'Électricité (ONE),eep_public,3,3,0.05,0.0169,4
+cosumar,Cosumar,listed_private,3,3,0.05,0.009,1
+wafa_assurance,Wafa Assurance,listed_private,3,3,0.05,0.009,3
+centrale_danone,Centrale Danone,foreign_subsidiary,3,3,0.05,0.009,3
+royal_air_maroc,Royal Air Maroc,eep_public,2,2,0.0333,0.0237,4
+sbm,Société des Boissons du Maroc,foreign_subsidiary,2,2,0.0333,0.009,1
+cdg_group,Caisse de Dépôt et de Gestion (CDG),eep_public,2,2,0.0333,0.0011,5
+masen,MASEN (Moroccan Agency for Sustainable Energy),eep_public,2,2,0.0333,0.0011,5
+agence_bouregreg,Agence pour l'Aménagement de la Vallée du Bouregreg,eep_public,2,2,0.0333,0.0006,9
+sonasid,Sonasid,foreign_subsidiary,2,2,0.0333,0.0006,8
+attijariwafa_bank,Attijariwafa bank,listed_private,1,2,0.0167,0.0,10
+bcm,Banque Commerciale du Maroc (BCM),listed_private,1,2,0.0167,0.0,10
+zellidja,Zellidja,listed_private,1,2,0.0167,0.0,11
+fenie_brossette,Fenie Brossette,listed_private,1,2,0.0167,0.0,11
+onep,Office National de l'Eau Potable (ONEP),eep_public,2,2,0.0333,0.0,4
+onee,ONEE (Office National de l'Électricité et de l'Eau Potable),eep_public,2,2,0.0333,0.0,4
+bcp,Banque Centrale Populaire,mixed_state_private,2,2,0.0333,0.0,6
+fonds_mohammed_vi,Fonds Mohammed VI pour l'Investissement,eep_public,2,2,0.0333,0.0,6
+maroc_telecom,Itissalat Al-Maghrib (Maroc Telecom),foreign_subsidiary,2,2,0.0333,0.0,6
+holmarcom,Holmarcom,unlisted_family,2,2,0.0333,0.0,7
+les_eaux_minerales_d_oulmes,Les Eaux Minérales d'Oulmès,listed_private,2,2,0.0333,0.0,7
+atlantasanad,AtlantaSanad,listed_private,2,2,0.0333,0.0,7
+saham_group,Saham Group,unlisted_family,2,2,0.0333,0.0,2
+vicenne,Vicenne,listed_private,1,1,0.0167,0.0,12
+auto_nejma,Auto Nejma,listed_private,1,1,0.0167,0.0,12
+cih_bank,CIH Bank,eep_public,1,1,0.0167,0.0,1
+maroc_leasing,Maroc Leasing,mixed_state_private,1,1,0.0167,0.0,3
+barid_al_maghrib,Groupe Barid Al-Maghrib,eep_public,1,1,0.0167,0.0,5
+maghrebail,Maghrebail,listed_private,1,1,0.0167,0.0,13
+risma,Risma,foreign_subsidiary,1,1,0.0167,0.0,13
+cmt,Compagnie Minière de Touissit,listed_private,1,1,0.0167,0.0,3
+al_omrane,Holding Al Omrane,eep_public,1,1,0.0167,0.0,9
+longometal_afrique,Longométal Afrique,unlisted_family,1,1,0.0167,0.0,8
+branoma,Branoma,foreign_subsidiary,1,1,0.0167,0.0,1
+marsa_maroc,Marsa Maroc (SODEP),eep_public,1,1,0.0167,0.0,15
+odep,Office d'Exploitation des Ports (ODEP),eep_public,1,1,0.0167,0.0,15
+credit_agricole_du_maroc,Crédit Agricole du Maroc,eep_public,1,1,0.0167,0.0,1
+bank_of_africa,Bank of Africa,listed_private,1,1,0.0167,0.0,16
+o_capital_group,O Capital Group,unlisted_family,1,1,0.0167,0.0,16
+cnss,CNSS (Caisse Nationale de Sécurité Sociale),eep_public,1,1,0.0167,0.0,2
+sanam_holding,Sanam Holding,unlisted_family,1,1,0.0167,0.0,17
+unimer,Unimer,listed_private,1,1,0.0167,0.0,17
+tanger_med_group,Groupe Tanger Med (TMSA),eep_public,1,1,0.0167,0.0,8
+marchica_med,Marchica Med,eep_public,1,1,0.0167,0.0,9
+safari_group,Safari Group,unlisted_family,1,1,0.0167,0.0,18
+smeia,SMEIA,unlisted_family,1,1,0.0167,0.0,18
+totalenergies_marketing_maroc,TotalEnergies Marketing Maroc,foreign_subsidiary,1,1,0.0167,0.0,5
+allianz_maroc,Allianz Maroc,foreign_subsidiary,1,1,0.0167,0.0,2
+stellantis_maroc,Stellantis Maroc (PCAM),foreign_subsidiary,1,1,0.0167,0.0,19
+sopriam,Sopriam,foreign_subsidiary,1,1,0.0167,0.0,19
+best_financiere,Best Financière,unlisted_family,1,1,0.0167,0.0,20
+label_vie,Label'Vie Groupe,listed_private,1,1,0.0167,0.0,20

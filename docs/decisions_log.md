@@ -204,6 +204,23 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
 - **Décision** : Construire deux graphes distincts avec `networkx` (`3.6.1`) : (1) le graphe de circulation inter-entreprises des **40 dirigeants multi-mandats** (2000–2026) — projection non orientée pondérée, graphe orienté des transitions chronologiques, assortativité par régime et détection de communautés par modularité gloutonne — et (2) le graphe biparti des employeurs antérieurs nettoyés (`prior_key_employers`, `441` individus, `753` employeurs normalisés à la marge pour l'analyse réseau) avec projection sur les incubateurs de degré ≥ 3.
 - **Justification** : Mesurer de façon reproductible le degré d'intégration vs de cloisonnement (public/EEP, holdings/banques privées, multinationales) sans contamination par les auto-références corrigées au Packet 4B.
 
+---
+
+## 2026-12-31 — Audit forensique profond et durcissement qualité (Task Packet 5B)
+
+### D-32 : Traçabilité par liens profonds et vérification HTTP automatisée
+- **Décision** : Remplacer systématiquement les URLs génériques de pages d'accueil par des URLs profondes canoniques et vérifiées (`companies.csv` : `55,2 % → 94,4 %`, `individuals.csv` : `39,6 % → 99,8 %`, `mandates.csv` : `24,4 % → 84,2 %`), en supprimant les pages d'accueil redondantes dès qu'un lien profond est présent. Contrôle HTTP parallèle sur **590 nouvelles URLs** (`544` HTTP 200 OK, `30` WAF/auth, `9` timeouts, `2` 406, `0` erreur DNS) avec remplacement immédiat des **5 URLs `404`**.
+- **Justification** : Rendre chaque observation directement auditable par les pairs et prévenir tout lien mort ou URL générique.
+
+### D-33 : Cohérence école/catégorie/pays, unification orthographique et ré-audit `general_management`
+- **Décision** : Résoudre les **16 anomalies** école/catégorie/pays (`mohammed_yousfi` → `EMI Rabat`, `badr_lahmoudi` → `ENSMR (ex-ENIM)`, `laurent_dupuch` → `Télécom SudParis (ex-INT)`, `philippe_dumel` → `Mines Saint-Étienne`, `robert_engel` → `RWTH Aachen`, `mohamed_amine` → `ISI Charleroi` `BE`, `karima_melouane` → `FR` diplôme français délocalisé, retrait de `ISG` non vérifié chez `younes_el_aouad`, `Autodidacte` standardisé) et unifier les **7 familles de variantes** de noms d'écoles (`+15` fiches). Ré-auditer les **155 CEO uniques** codés `general_management` avec une grille conservatrice : **30 reclassements sourcés (19,4 %)** (`21` Grade A, `9` Grade B) et `125` généralistes/ex-PDG/héritiers maintenus.
+- **Justification** : Éliminer les biais de catégorisation (notamment le fourre-tout `general_management` et la dispersion HHI artificielle causée par les doublons d'orthographe d'écoles).
+
+### D-34 : Nouveaux contrôles bloquants #15 à #19 et résolutions chronologiques
+- **Décision** : Étendre `scripts/validate_data.py` de 14 à **19 contrôles** (#15 liens profonds, #16 cohérence école/catégorie/pays, #17 trous chronologiques ≥ 2 ans sur le panel, #18 cohérence âge à la prise de poste `18–95` ans, #19 cohérence `governance_structure` / `exact_title` / régime). Combler ou documenter tous les trous ≥ 2 ans (`colorado` `abed_chagar` DG dès `2013-03-26`, `marsa_maroc` `Saïd Asbaai`, `sonarges` `Karim Aqary`, `oncf`, `snrt`, `tanger_med_group`), récupérer les CEO pré-2006 de `sonasid`, `maroc_leasing`, `cmt`, `risma`, `auto_nejma`, `cgi`, corriger les 3 écarts gouvernance/titre (`centrale_danone`, `ib_maroc`, `richbond_group`), fermer les 2 sorties vérifiées (`vincent_daniault` → Jamaïque, `youssef_chentouf` → Fluidra) et compléter le CA 2025 d'`ennakl_automobiles` (`2 120,2` MDH).
+- **Justification** : Verrouiller durablement la qualité de la base avant la production des figures finales et la rédaction du working paper (Task Packet 6).
+
+
 
 
 

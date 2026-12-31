@@ -16,6 +16,11 @@ Contrôles :
 12. Validité syntaxique et structurelle de data/signals.jsonl.
 13. Hygiène publique Git : data/raw/ absent de l'index ET de tout l'historique Git.
 14. Nettoyage prior_key_employers : aucun employeur courant (ou dernier mandat si historique-only) ne doit figurer dans prior_key_employers ([EMPLOYEUR_COURANT_DANS_PRIOR]).
+15. Traçabilité URLs profondes : taux de liens profonds dans companies.csv, individuals.csv et mandates.csv (avertissement si CEO Top 25 sans lien profond).
+16. Cohérence école / catégorie / pays (erreur bloquante sur incohérence pays ou école sans catégorie hors [ECOLE_NON_CATEGORISEE]).
+17. Trous chronologiques >= 2 ans dans le panel 2000-2026 (avertissement hors [VACANCE_DOCUMENTEE] / [GAP_DOCUMENTE]).
+18. Cohérence âge à la prise de poste (erreur bloquante si < 18 ou > 95 ans).
+19. Cohérence gouvernance / titre / régime (erreur bloquante sur contradiction flagrante).
 """
 
 from __future__ import annotations
@@ -30,6 +35,7 @@ import sys
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -743,6 +749,104 @@ def validate_prior_key_employers(
                 )
 
 
+def is_deep_url(u: str) -> bool:
+    u = (u or "").strip()
+    if not u.startswith("http"):
+        return False
+    p = urlparse(u)
+    return bool(p.path.strip("/")) or bool(p.query)
+
+
+def validate_deep_urls_and_consistency(
+    comp_rows: list[dict[str, str]],
+    ind_rows: list[dict[str, str]],
+    mand_rows: list[dict[str, str]],
+    companies_by_id: dict[str, dict[str, str]],
+    individuals_by_id: dict[str, dict[str, str]],
+    mandates_by_comp: dict[str, list[dict[str, str]]],
+    errors: list[str],
+    warnings: list[str],
+) -> dict[str, str]:
+    """Contrôles #15 à #19 : liens profonds, école/catégorie/pays, trous panel, âge, gouvernance."""
+    co_deep = sum(1 for c in comp_rows if is_deep_url(c["source_url"]))
+    ind_deep = sum(1 for r in ind_rows if any(is_deep_url(u) for u in r["source_urls"].split(";") if u.strip()))
+    man_deep = sum(1 for m in mand_rows if is_deep_url(m["source_url"]))
+    for m in mand_rows:
+        if m["role_type"] == "CEO" and m["is_current_2026"] == "true":
+            cid = m["company_id"]
+            if cid in companies_by_id and companies_by_id[cid]["in_n1_control_sample"] == "true":
+                ind = individuals_by_id.get(m["individual_id"], {})
+                if not any(is_deep_url(u) for u in ind.get("source_urls", "").split(";") if u.strip()):
+                    warnings.append(f"[LIEN PROFOND TOP25] ({m['individual_id']} / {cid}) sans URL profonde")
+
+    for r in ind_rows:
+        iid = r["individual_id"]
+        sn = r["primary_school_name"].strip()
+        sc = r["primary_school_category"]
+        co = r["primary_study_country"]
+        notes = r.get("notes", "")
+        if sn and sc == "unknown" and "[ECOLE_NON_CATEGORISEE]" not in notes:
+            errors.append(f"[ECOLE_COHERENCE] ({iid}) primary_school_name='{sn}' mais category=unknown")
+        if not sn and sc not in ("unknown", "other_or_self_taught") and "[ECOLE_NON_PRECISEE]" not in notes:
+            warnings.append(f"[ECOLE_COHERENCE] ({iid}) category='{sc}' sans primary_school_name")
+        if sc.startswith("fr_") and co != "FR":
+            errors.append(f"[ECOLE_COHERENCE] ({iid}) category='{sc}' mais study_country='{co}' != FR")
+        if sc.startswith("ma_") and co != "MA":
+            errors.append(f"[ECOLE_COHERENCE] ({iid}) category='{sc}' mais study_country='{co}' != MA")
+        if sc == "intl_north_america" and co not in ("US", "CA"):
+            errors.append(f"[ECOLE_COHERENCE] ({iid}) category='intl_north_america' mais study_country='{co}'")
+        if sc == "intl_europe_other" and co in ("FR", "MA", "US", "CA"):
+            errors.append(f"[ECOLE_COHERENCE] ({iid}) category='intl_europe_other' mais study_country='{co}'")
+
+    for cid, crow in sorted(companies_by_id.items()):
+        if crow["in_longitudinal_panel_2000_2026"] != "true":
+            continue
+        ceos = sorted(
+            [m for m in mandates_by_comp.get(cid, []) if m["role_type"] == "CEO" and m["start_date"].strip()],
+            key=lambda m: m["start_date"],
+        )
+        for i in range(len(ceos) - 1):
+            ed = ceos[i]["end_date"].strip()
+            sd_next = ceos[i + 1]["start_date"].strip()
+            if ed and sd_next and int(sd_next[:4]) - int(ed[:4]) >= 2:
+                if "[GAP_DOCUMENTE]" not in ceos[i].get("notes", "") and "[VACANCE_DOCUMENTEE]" not in ceos[i].get("notes", ""):
+                    warnings.append(f"[TROU CHRONO PANEL] ({cid}) {ed} -> {sd_next} ({ceos[i]['individual_id']} -> {ceos[i+1]['individual_id']})")
+
+    for m in mand_rows:
+        ind = individuals_by_id.get(m["individual_id"])
+        if not ind:
+            continue
+        byr = ind["birth_year"].strip()
+        sd = m["start_date"].strip()
+        if byr and sd:
+            age = int(sd[:4]) - int(byr)
+            if age < 18 or age > 95:
+                errors.append(f"[AGE_INCOHERENT] ({m['mandate_id']}) birth_year={byr}, start_date={sd} (age={age})")
+
+    for m in mand_rows:
+        if m["role_type"] != "CEO" or m["is_current_2026"] != "true":
+            continue
+        crow = companies_by_id.get(m["company_id"])
+        if not crow:
+            continue
+        gs = crow["governance_structure"]
+        et = m["exact_title"].strip().lower()
+        if gs == "moniste_dissocie" and et in ("pdg", "président-directeur général", "président directeur général"):
+            errors.append(f"[GOUVERNANCE_TITRE] ({m['company_id']}) moniste_dissocie avec titre '{m['exact_title']}'")
+        if gs == "moniste_cumule" and et in ("directeur général", "directrice générale", "administrateur directeur général"):
+            errors.append(f"[GOUVERNANCE_TITRE] ({m['company_id']}) moniste_cumule avec titre '{m['exact_title']}'")
+    for c in comp_rows:
+        if c["status_2026"] == "active" and c["ownership_regime"] == "listed_private" and c["is_masi_2026"] != "true":
+            if "[OPR_SUSPENDUE]" not in c.get("notes", ""):
+                errors.append(f"[REGIME_COTATION] ({c['company_id']}) listed_private actif mais is_masi_2026=false")
+
+    return {
+        "companies": f"{co_deep}/{len(comp_rows)} ({100*co_deep/len(comp_rows):.1f}%)" if comp_rows else "0/0",
+        "individuals": f"{ind_deep}/{len(ind_rows)} ({100*ind_deep/len(ind_rows):.1f}%)" if ind_rows else "0/0",
+        "mandates": f"{man_deep}/{len(mand_rows)} ({100*man_deep/len(mand_rows):.1f}%)" if mand_rows else "0/0",
+    }
+
+
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -758,8 +862,9 @@ def main() -> int:
         mandates_by_ind[m["individual_id"].strip()].append(m)
 
     individuals_by_id = validate_individuals(ind_rows, mandates_by_ind, errors, warnings)
-    validate_mandates(mand_rows, companies_by_id, individuals_by_id, errors, warnings)
+    mandates_by_comp, _ = validate_mandates(mand_rows, companies_by_id, individuals_by_id, errors, warnings)
     validate_prior_key_employers(individuals_by_id, mandates_by_ind, companies_by_id, errors)
+    deep_stats = validate_deep_urls_and_consistency(comp_rows, ind_rows, mand_rows, companies_by_id, individuals_by_id, mandates_by_comp, errors, warnings)
     sig_count = validate_signals(set(companies_by_id.keys()), errors, warnings)
     validate_git_hygiene(errors)
 
@@ -772,6 +877,7 @@ def main() -> int:
     print(f"individuals.csv : {len(ind_rows)} dirigeants uniques")
     print(f"mandates.csv    : {len(mand_rows)} mandats ({cur_m} CEO courants 2026 + {hist_m} CEO historiques 2000-2025 + {n1_m} COMEX_N1 courants)")
     print(f"signals.jsonl   : {sig_count} signaux")
+    print(f"Liens profonds  : companies={deep_stats['companies']} | individuals={deep_stats['individuals']} | mandates={deep_stats['mandates']}")
 
     if warnings:
         print(f"\nAVERTISSEMENTS ({len(warnings)}) :")

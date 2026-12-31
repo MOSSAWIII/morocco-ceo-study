@@ -4,7 +4,7 @@ label_vie,Label'Vie Groupe,listed_private,Distribution & Agroalimentaire,true,na
 sothema,Sothema,listed_private,Santé,true,lamia_tazi,Lamia Tazi,family_heir,Université de Liège,intl_europe_other,general_management,2019-12-04
 bcp,Banque Centrale Populaire,mixed_state_private,Banque,true,naziha_belkeziz,Naziha Belkeziz,internal_promotion,Université Hassan II de Casablanca,ma_university,finance_audit,2024-11-05
 atlantic_re,Atlantic Re (ex-SCR),eep_public,Assurance,false,ouafae_mriouah,Ouafae Mriouah,internal_promotion,EMI Rabat,ma_grande_ecole_ing,finance_audit,2023-07
-fonds_mohammed_vi,Fonds Mohammed VI pour l'Investissement,eep_public,Holding diversifié,false,nezha_hayat,Nezha Hayat,state_appointment,ESSEC,fr_grande_ecole_com,finance_audit,2025-05-12
+fonds_mohammed_vi,Fonds Mohammed VI pour l'Investissement,eep_public,Holding diversifié,false,nezha_hayat,Nezha Hayat,state_appointment,ESSEC Business School,fr_grande_ecole_com,finance_audit,2025-05-12
 marchica_med,Marchica Med,eep_public,BTP & Immobilier,false,loubna_boutaleb,Loubna Boutaleb,state_appointment,EMI Rabat,ma_grande_ecole_ing,operations_engineering,2023-10
 onhym,ONHYM (Office National des Hydrocarbures et des Mines),eep_public,Énergie & Mines,false,amina_benkhadra,Amina Benkhadra,state_appointment,École des Mines de Nancy,fr_grande_ecole_ing,public_administration,2003
 srm_rabat_sale_kenitra,SRM Rabat-Salé-Kénitra,eep_public,Énergie & Mines,false,fatima_guennouni,Fatima Guennouni,state_appointment,EMI Rabat,ma_grande_ecole_ing,operations_engineering,2025-05
@@ -16,7 +16,7 @@ smt_tabacs,Société Marocaine des Tabacs (SMT),foreign_subsidiary,Distribution 
 toyota_du_maroc,Toyota du Maroc,foreign_subsidiary,Distribution & Agroalimentaire,false,salma_moukbil,Salma Moukbil,internal_promotion,Université Al Akhawayn (AUI),ma_university,commercial_marketing,2018-02
 akwa_group,Akwa Group,unlisted_family,Holding diversifié,false,soukayna_akhannouch,Soukayna Akhannouch,family_heir,,unknown,unknown,2021-10
 al_mada,Al Mada,unlisted_family,Holding diversifié,false,noufissa_kessar,Noufissa Kessar,internal_promotion,EPFL,intl_europe_other,finance_audit,2026-01-16
-diana_holding,Diana Holding,unlisted_family,Distribution & Agroalimentaire,false,rita_maria_zniber,Rita Maria Zniber,family_heir,,other_or_self_taught,general_management,2014-04
+diana_holding,Diana Holding,unlisted_family,Distribution & Agroalimentaire,false,rita_maria_zniber,Rita Maria Zniber,family_heir,Autodidacte,other_or_self_taught,general_management,2014-04
 laboratoires_bottu,Laboratoires Bottu,unlisted_family,Santé,false,lamia_berrada,Lamia Berrada,family_heir,Université Paris Descartes,fr_university,general_management,2007
 safari_group,Safari Group,unlisted_family,Holding diversifié,false,saida_karim_lamrani,Saïda Karim Lamrani,family_heir,,unknown,general_management,
 smeia,SMEIA,unlisted_family,Distribution & Agroalimentaire,false,saida_karim_lamrani,Saïda Karim Lamrani,family_heir,,unknown,general_management,

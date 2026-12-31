@@ -1,6 +1,6 @@
 from_regime,eep_public,foreign_subsidiary,listed_private,mixed_state_private,unlisted_family,total_out,same_regime_pct
 eep_public,9,1,0,0,0,10,90.0
-foreign_subsidiary,2,9,2,0,0,13,69.2
+foreign_subsidiary,3,9,3,0,0,15,60.0
 listed_private,3,3,12,0,1,19,63.2
-mixed_state_private,1,0,0,0,0,1,0.0
+mixed_state_private,1,0,1,0,0,2,0.0
 unlisted_family,0,1,4,0,1,6,16.7
