@@ -66,7 +66,8 @@ EXPECTED_HEADERS = {
     ],
     "mandates.csv": [
         "mandate_id", "company_id", "individual_id", "role_type", "exact_title",
-        "start_date", "end_date", "is_current_2026", "accession_mode", "source_url", "notes",
+        "start_date", "end_date", "is_current_2026", "accession_mode",
+        "regime_at_mandate_start", "source_url", "notes",
     ],
 }
 
@@ -437,6 +438,8 @@ def validate_mandates(
             errors.append(f"[mandates.csv L{idx}] ({mid}) is_current_2026='{row['is_current_2026']}' invalide")
         if row["accession_mode"] not in VALID_ACCESSION_MODES:
             errors.append(f"[mandates.csv L{idx}] ({mid}) accession_mode='{row['accession_mode']}' invalide")
+        if row["regime_at_mandate_start"] not in VALID_OWNERSHIP_REGIMES:
+            errors.append(f"[mandates.csv L{idx}] ({mid}) regime_at_mandate_start='{row['regime_at_mandate_start']}' invalide")
 
         sd, ed = row["start_date"].strip(), row["end_date"].strip()
         s_bounds = parse_partial_bounds(sd) if sd else None

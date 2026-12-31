@@ -1,0 +1,41 @@
+section,scheme,metric,n_entities,n_groups,pct_or_val,detail
+profile_shares,all_active_unweighted,fr_ge,165,133,43.6,
+profile_shares,all_active_unweighted,ma_ge,165,133,18.8,
+profile_shares,all_active_unweighted,female,226,183,8.8,
+profile_shares,all_active_unweighted,cons_stint,152,120,13.2,
+profile_shares,all_active_unweighted,public_stint,165,131,38.8,
+profile_shares,all_active_unweighted,intl_career,151,125,66.2,
+profile_shares,all_active_unweighted,family_or_founder,212,169,30.7,
+profile_shares,all_active_unweighted,state_appointment,212,169,18.4,
+profile_shares,independent_root_groups_only,fr_ge,132,132,39.4,
+profile_shares,independent_root_groups_only,ma_ge,132,132,19.7,
+profile_shares,independent_root_groups_only,female,183,183,9.3,
+profile_shares,independent_root_groups_only,cons_stint,119,119,13.4,
+profile_shares,independent_root_groups_only,public_stint,130,130,40.0,
+profile_shares,independent_root_groups_only,intl_career,121,121,66.9,
+profile_shares,independent_root_groups_only,family_or_founder,169,169,33.1,
+profile_shares,independent_root_groups_only,state_appointment,169,169,20.7,
+profile_shares,inverse_group_size_1_over_k,fr_ge,165,133,40.1,
+profile_shares,inverse_group_size_1_over_k,ma_ge,165,133,21.3,
+profile_shares,inverse_group_size_1_over_k,female,226,183,8.3,
+profile_shares,inverse_group_size_1_over_k,cons_stint,152,120,13.5,
+profile_shares,inverse_group_size_1_over_k,public_stint,165,131,40.2,
+profile_shares,inverse_group_size_1_over_k,intl_career,151,125,67.5,
+profile_shares,inverse_group_size_1_over_k,family_or_founder,212,169,31.2,
+profile_shares,inverse_group_size_1_over_k,state_appointment,212,169,20.4,
+own_vs_sector_cramers_v,all_active_unweighted,ma_ge_cramers_v,162,130,0.26,V_own=0.260 (p=0.0030) vs V_sec=0.127 (p=0.2430)
+own_vs_sector_cramers_v,all_active_unweighted,state_appt_cramers_v,206,164,0.932,V_own=0.932 (p=0.0000) vs V_sec=0.479 (p=0.0000)
+own_vs_sector_cramers_v,all_active_unweighted,family_founder_cramers_v,206,164,0.561,V_own=0.561 (p=0.0000) vs V_sec=0.329 (p=0.0004)
+own_vs_sector_cramers_v,independent_root_groups_only,ma_ge_cramers_v,129,129,0.268,V_own=0.268 (p=0.0066) vs V_sec=0.125 (p=0.2789)
+own_vs_sector_cramers_v,independent_root_groups_only,state_appt_cramers_v,164,164,0.975,V_own=0.975 (p=0.0000) vs V_sec=0.552 (p=0.0000)
+own_vs_sector_cramers_v,independent_root_groups_only,family_founder_cramers_v,164,164,0.665,V_own=0.665 (p=0.0000) vs V_sec=0.315 (p=0.0035)
+top_group_footprints,al_mada,n_active_ceo_mandates,10,1,4.4,al_mada;attijariwafa_bank;electroplanet;inwi;managem;marjane_holding;nareva;safi_energy_company;smi;wafa_assurance
+top_group_footprints,o_capital_group,n_active_ceo_mandates,6,1,2.7,bank_of_africa;ctm;maghrebail;o_capital_group;rma_assurance;salafin
+top_group_footprints,holmarcom,n_active_ceo_mandates,5,1,2.2,atlantasanad;bmci;credit_du_maroc;holmarcom;les_eaux_minerales_d_oulmes
+top_group_footprints,cdg_group,n_active_ceo_mandates,5,1,2.2,atlantic_re;cdg_capital;cdg_group;cih_bank;madaef
+top_group_footprints,akwa_group,n_active_ceo_mandates,4,1,1.8,afriquia_gaz;afriquia_smdc;akwa_group;maghreb_oxygene
+top_group_footprints,saham_group,n_active_ceo_mandates,4,1,1.8,eqdom;la_marocaine_vie;saham_bank;saham_group
+top_group_footprints,ynna_holding,n_active_ceo_mandates,3,1,1.3,aswak_assalam;snep;ynna_holding
+top_group_footprints,sanam_holding,n_active_ceo_mandates,3,1,1.3,sanam_holding;stokvis_nord_afrique;unimer
+top_group_footprints,safari_group,n_active_ceo_mandates,3,1,1.3,safari_group;smeia;smm_socodam_davum
+top_group_footprints,veolia_environnement_maroc,n_active_ceo_mandates,3,1,1.3,amendis;redal;veolia_environnement_maroc

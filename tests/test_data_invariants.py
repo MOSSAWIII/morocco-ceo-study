@@ -54,6 +54,10 @@ EXPECTED_TABLES = {
     "m5_size_effects.csv",
     "m5_women_ceos_all_regimes.csv",
     "m5_women_ceos_anatomy.csv",
+    "m6_governance_power_heterogeneity.csv",
+    "m6_historical_regime_and_n1_sensitivity.csv",
+    "m6_independent_groups.csv",
+    "m6_ipw_aging_robustness.csv",
 }
 
 DESCRIPTIVE_SCHOOL_RE = re.compile(
@@ -389,6 +393,14 @@ def check_level3(comps: list[dict], inds: list[dict], mands: list[dict], sigs: l
                 out.append(Finding(3, "L3_REGIME_ACCESSION_COMPAT", "HARD", m["mandate_id"], f"eep_public incompatible avec {acc}"))
             if reg in ("foreign_subsidiary", "listed_private", "unlisted_family") and acc == "state_appointment":
                 out.append(Finding(3, "L3_REGIME_ACCESSION_COMPAT", "SOFT", m["mandate_id"], f"{reg} avec state_appointment ({m['individual_id']})"))
+            # Living invariant 5I: dynamic regime_at_mandate_start coherence
+            rs = m.get("regime_at_mandate_start", "").strip()
+            if rs not in ("listed_private", "eep_public", "unlisted_family", "foreign_subsidiary", "mixed_state_private", "mutual_or_cooperative"):
+                out.append(Finding(2, "L2_REGIME_AT_START_COHERENCE", "HARD", m["mandate_id"], f"regime_at_mandate_start invalide: '{rs}'"))
+            elif rs == "eep_public" and acc in ("founder", "family_heir"):
+                out.append(Finding(2, "L2_REGIME_AT_START_COHERENCE", "HARD", m["mandate_id"], f"regime_at_mandate_start=eep_public incompatible avec {acc}"))
+            elif m["is_current_2026"] == "true" and re.match(r"^2026", m["start_date"].strip()) and rs != reg:
+                out.append(Finding(2, "L2_REGIME_AT_START_COHERENCE", "SOFT", m["mandate_id"], f"mandat débuté en 2026 avec regime_at_mandate_start={rs} != ownership_regime={reg}"))
 
     # Simultaneous active CEO mandates across different root groups
     act_ceos: dict[str, list[str]] = defaultdict(list)
@@ -493,6 +505,11 @@ def check_level4(comps: list[dict]) -> list[Finding]:
     n1_n = sum(1 for c in comps if c["in_n1_control_sample"] == "true")
     if n1_n != 25:
         out.append(Finding(4, "L4_MACRO_PARTITIONS", "HARD", "n1_control_sample", f"effectif N-1={n1_n} != 25"))
+    # Living invariant 5I: every active company with revenue must have vintage >= 2024
+    for c in active:
+        ry = c["revenue_year"].strip()
+        if c["revenue_mad_millions"].strip() and (not ry or int(ry) < 2024):
+            out.append(Finding(4, "L4_REVENUE_VINTAGE_CORE", "HARD", c["company_id"], f"millésime CA obsolète: revenue_year='{ry}' < 2024"))
     return out
 
 

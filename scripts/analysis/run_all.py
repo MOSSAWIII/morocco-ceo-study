@@ -16,6 +16,7 @@ import module2_longitudinal_survival as m2
 import module3_last_step_n1_vs_ceo as m3
 import module4_networks as m4
 import module5_free_exploration as m5
+import module6_robustness as m6
 from common import REPORTS_DIR, TABLES_DIR, df_to_md, fmt_fr, fmt_p
 
 
@@ -27,7 +28,7 @@ def _fmt_df(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
+def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict, r6: dict) -> str:
     # Pull headline exact numbers directly from module results
     t1 = r1["tests"].set_index("outcome")
     n_own_wins = int((r1["tests"]["dominant_predictor"] == "ownership").sum())
@@ -142,8 +143,8 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
     lines = [
         "# Analyse quantitative, tests économétriques et réseaux — Task Packet 5 (`morocco-ceo-study`)",
         "",
-        "**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5G (symétrisation `consulting_or_ib_stint`, assainissement non-MASI, mécanisme du vieillissement managérial, invariants vivants, 0 erreur)  ",
-        "**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 26 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*",
+        "**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5I (`regime_at_mandate_start`, poches d'opacité, revenus FY2024/2025, 4 stress-tests économétriques, 0 erreur)  ",
+        "**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 30 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*",
         "",
         "---",
         "",
@@ -299,6 +300,24 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
         "",
         "---",
         "",
+        "## 6. Tests de robustesse économétrique et structurelle (Task Packet 5I)",
+        "",
+        "*Tableaux complets :* [m6_ipw_aging_robustness.csv](tables/m6_ipw_aging_robustness.csv), [m6_independent_groups.csv](tables/m6_independent_groups.csv), [m6_governance_power_heterogeneity.csv](tables/m6_governance_power_heterogeneity.csv), [m6_historical_regime_and_n1_sensitivity.csv](tables/m6_historical_regime_and_n1_sensitivity.csv).",
+        "",
+        "### 6.1 Biais de sélection MNAR sur l'âge (IPW stabilisé & bornes 2021–2026)",
+        df_to_md(_fmt_df(r6["ipw_aging"][r6["ipw_aging"]["section"].isin(["coverage_by_period", "unweighted_vs_ipw", "mnar_tipping_point"])])),
+        "",
+        "### 6.2 Dépendance intra-groupe (tous actifs vs groupes racines vs pondération `1/k`)",
+        df_to_md(_fmt_df(r6["independent_groups"][r6["independent_groups"]["section"].isin(["profile_shares", "own_vs_sector_cramers_v"])])),
+        "",
+        "### 6.3 Hétérogénéité du pouvoir réel derrière `CEO` (PDG vs DG vs Directoire vs EEP)",
+        df_to_md(_fmt_df(r6["governance_power"])),
+        "",
+        f"### 6.4 Régime dynamique `regime_at_mandate_start` (`{r6['n_regime_changed_all']}` mandats modifiés, `{r6['n_regime_changed_panel']}` sur le panel) et sensibilité N-1",
+        df_to_md(_fmt_df(r6["hist_regime_n1"])),
+        "",
+        "---",
+        "",
         "*Prochaine étape suggérée : arbitrage conjoint sur les résultats de ce rapport pour sélectionner les 5 à 7 figures finales du working paper et lancer la rédaction académique (Task Packet 6).*",
     ]
     return "\n".join(lines) + "\n"
@@ -315,9 +334,11 @@ def main() -> int:
     r4 = m4.run()
     print(f"[4/5] module4 OK ({r4['n_multi_ceos']} multi-CEOs, giant={r4['rd_giant_size']}/{r4['rd_nodes']}, {r4['n_distinct_incubators']} incubators)")
     r5 = m5.run()
-    print(f"[5/5] module5 OK ({len(r5['women'])} women CEOs, {r5['n_active_companies']} active companies)")
+    print(f"[5/6] module5 OK ({len(r5['women'])} women CEOs, {r5['n_active_companies']} active companies)")
+    r6 = m6.run()
+    print(f"[6/6] module6 OK ({r6['n_regime_changed_all']} dynamic regime shifts, {r6['n_root_groups']} independent root groups)")
 
-    report = build_report(r1, r2, r3, r4, r5)
+    report = build_report(r1, r2, r3, r4, r5, r6)
     out = REPORTS_DIR / "packet5_analysis.md"
     with out.open("w", encoding="utf-8", newline="\n") as f:
         f.write(report)

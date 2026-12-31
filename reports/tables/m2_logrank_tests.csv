@@ -1,11 +1,11 @@
 sample,factor,comparison,n,chi2,dof,p_value
-all_dated_panel,ownership_regime_3main,listed_private vs eep_public vs foreign_subsidiary,376,38.444,2,0.0
-all_dated_panel,ownership_regime_pair,listed_private vs eep_public,299,15.141,1,0.0001
-all_dated_panel,ownership_regime_pair,listed_private vs foreign_subsidiary,250,33.175,1,0.0
-all_dated_panel,ownership_regime_pair,eep_public vs foreign_subsidiary,203,4.31,1,0.03788
-all_dated_panel,accession_group_4way,4 grouped accession modes,382,87.021,3,0.0
-entrants_2000_plus,ownership_regime_3main,listed_private vs eep_public vs foreign_subsidiary,311,20.451,2,4e-05
-entrants_2000_plus,ownership_regime_pair,listed_private vs eep_public,243,0.23,1,0.63174
-entrants_2000_plus,ownership_regime_pair,listed_private vs foreign_subsidiary,202,18.452,1,2e-05
-entrants_2000_plus,ownership_regime_pair,eep_public vs foreign_subsidiary,177,12.319,1,0.00045
-entrants_2000_plus,accession_group_4way,4 grouped accession modes,320,40.765,3,0.0
+all_dated_panel,ownership_regime_3main,listed_private vs eep_public vs foreign_subsidiary,376,36.748,2,0.0
+all_dated_panel,ownership_regime_pair,listed_private vs eep_public,295,15.013,1,0.00011
+all_dated_panel,ownership_regime_pair,listed_private vs foreign_subsidiary,250,31.565,1,0.0
+all_dated_panel,ownership_regime_pair,eep_public vs foreign_subsidiary,207,3.275,1,0.07034
+all_dated_panel,accession_group_4way,4 grouped accession modes,386,88.105,3,0.0
+entrants_2000_plus,ownership_regime_3main,listed_private vs eep_public vs foreign_subsidiary,311,20.283,2,4e-05
+entrants_2000_plus,ownership_regime_pair,listed_private vs eep_public,240,0.271,1,0.60269
+entrants_2000_plus,ownership_regime_pair,listed_private vs foreign_subsidiary,202,18.258,1,2e-05
+entrants_2000_plus,ownership_regime_pair,eep_public vs foreign_subsidiary,180,12.128,1,0.0005
+entrants_2000_plus,accession_group_4way,4 grouped accession modes,322,41.573,3,0.0

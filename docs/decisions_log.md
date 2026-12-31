@@ -316,6 +316,25 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
   - **Réserve transparente** : 3 membres `COMEX_N1` absents des organes publiés 2025–2026 mais sans date publique de départ sont marqués `[AUDIT_5H_UNCLEAR_COMEX]` (`cih_bank_tarik_charkaoui_comex_n1`, `lesieur_cristal_yasmine_tabet_derraz_comex_n1`, `cfg_bank_zineb_baiz_comex_n1`) et détachés des PDF qui les omettent.
 - **Justification** : Garantir une traçabilité vérifiable de bout en bout (lien → texte extrait → donnée codée) sans aucune page d'accueil parasite ni attribution fictive avant le Task Packet 6.
 
+---
+
+## 2026-12-31 — Neutralisation des angles morts structurels et stress-tests économétriques (Task Packet 5I)
+
+### D-46 : Régime dynamique `regime_at_mandate_start`, reclassement `promopharm` et actualisation des millésimes `FY2024`/`FY2025`
+- **Décision** : Ajouter la colonne `regime_at_mandate_start` à `data/mandates.csv` (mêmes 6 modalités que `companies.ownership_regime`, placée juste après `accession_mode`) pour refléter le régime de contrôle **effectif à la date d'entrée en fonction**, sans projection rétroactive du régime 2026.
+- **Corrections primaires** :
+  - **`77` mandats** dont `regime_at_mandate_start != ownership_regime_2026` (privatisations, IPO, rachats et cessions 2000–2026 vérifiés Grade A/B).
+  - **`promopharm`** reclassée de `listed_private` vers `foreign_subsidiary` / `foreign_parent` (Hikma Pharmaceuticals acquiert `63,9 %` le `03/10/2011` et détient `94,12 %` en 2026).
+  - **Correction systémique des revenus (`64/64` `FY2023` éliminés)** : les 64 montants issus de `maroc1000.net` étiquetés `2023` étaient en réalité des comptes **`FY2024`** (prouvés au dirham près sur 7 comptes audités AMMC), et **11** ont été actualisés en **`FY2025`** (dont `mdjs` `1 575,60` MDH).
+  - **Opacité ciblée** : `thomas_vigneron` = `BE` (`24/25` nationalités Top 25) ; `+6` `accession_mode` CEO (`22 → 16` manquants) ; `+15` `birth_year` Grade A et `+1` école (`othmane_tajeddine`) sur `COMEX_N1` (`38,6 % → 48,1 %` de couverture générationnelle) ; retrait de l'école `UTT` sur `omar_el_harti` (`wafa_assurance`, homonymie détectée via CMF Tunisie).
+
+### D-47 : 4 stress-tests de robustesse (`module6_robustness.py`), variables bornées et invariants vivants 5I
+- **Décision** : Intégrer `scripts/analysis/module6_robustness.py` dans `run_all.py` (`30` tables CSV) et documenter dans `docs/codebook.md` (Section 5) les 3 variables structurellement bornées au Maroc (`high_school_type`, binationalité `FR;MA` sous-déclarée, exhaustivité de `secondary_degree_or_mba`).
+- **Verdicts de robustesse** :
+  - **Robustes** : domination `ownership_regime` vs `sector` à l'échelle des groupes racines indépendants (`183` groupes) et pondération `1/k` ; percée `ma_ge` et écarts de survie Kaplan-Meier sous `regime_at_mandate_start` (`log-rank chi2 = 25,34 p < 0,001` tous, `15,69 p < 0,001` entrants `>= 2000`) ; plafonds `ma_ge`/`cons_stint`/`female` au passage `COMEX_N1 → CEO` (invariants en excluant `general_management`, en le contrôlant, ou en pondérant à poids égal `1/n_comex` par entreprise).
+  - **Nuancé (à rapporter avec transparence dans le working paper)** : sous pondération inverse de probabilité d'observation (IPW stabilisé), la pente du vieillissement managérial s'atténue d'environ `15–17 %` (`M1 : +1,96 → +1,66` ans/déc., `p = 0,041` ; `M3 : +1,88 → +1,55` ans/déc., `p = 0,071`).
+- **Invariants vivants ajoutés** : `L2_REGIME_AT_START_COHERENCE` (`HARD`/`SOFT`), `L4_REVENUE_VINTAGE_CORE` (`HARD` : `revenue_year >= 2024` pour toute entreprise active avec CA) et validation des 4 nouvelles tables `m6_*.csv`.
+
 
 
 

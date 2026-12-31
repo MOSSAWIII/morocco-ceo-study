@@ -106,6 +106,7 @@ Un enregistrement par couple `(company_id, individual_id, rôle/période)`. Couv
 | `end_date` | date partielle ou `""` | Vide si `is_current_2026 = true` | Date de fin de mandat (réservé à l'historique Packet 3). |
 | `is_current_2026` | booléen | `true`, `false` | `true` pour le titulaire effectif au 30 décembre 2026. |
 | `accession_mode` | énumération | `founder`, `family_heir`, `internal_promotion`, `external_private_hire`, `state_appointment`, `foreign_parent_transfer`, `unknown` | Mode d'accession au poste de numéro 1. |
+| `regime_at_mandate_start` | énumération | Mêmes 6 valeurs que `companies.ownership_regime` | Régime de propriété **à la date de début du mandat** (`start_date`), afin de neutraliser les biais de projection rétroactive lors de privatisations, IPO, M&A ou changements de contrôle 2000–2026 (`D-46`). |
 | `source_url` | URL ou réf. précise | Non vide | Source officielle vérifiant la nomination et le mandat en cours. |
 | `notes` | texte | Factuel et neutre | Transition annoncée début 2027, intérim, co-DG, cumul, etc. |
 
@@ -114,3 +115,13 @@ Un enregistrement par couple `(company_id, individual_id, rôle/période)`. Couv
 ## 4. `data/signals.jsonl`
 
 Un objet JSON valide par ligne consignant les signaux faibles, mutations structurelles et cas limites observés sur le terrain. Clés obligatoires : `date` (`YYYY-MM-DD`), `entity_id`, `signal_type`, `detail`, `source`.
+
+---
+
+## 5. Limites structurelles assumées (variables partiellement observables au Maroc)
+
+Certaines caractéristiques individuelles sont **structurellement sous-déclarées** dans les sources publiques marocaines (rapports AMMC, presse économique, communiqués officiels) ; leur faible couverture reflète des normes de divulgation publique homogènes, et non un défaut de collecte (`D-47`) :
+
+- **`high_school_type` (~`7 %` renseigné)** : le lycée d'origine n'est presque jamais publié dans les documents de référence AMMC ni dans les biographies officielles (hors quelques profils très médiatisés de grandes familles ou de ministres). Variable conservée à titre indicatif uniquement, exclue des régressions multivariées.
+- **Binationalité (`nationality`, ex. `FR;MA`)** : les documents réglementaires marocains mentionnent généralement la seule nationalité marocaine ; les binationalités sont donc systématiquement sous-déclarées dans la presse et les fiches AMMC.
+- **`secondary_degree_or_mba`** : champ complémentaire non exhaustif (MBA, Executive Education, doctorat tardif, second diplôme cité publiquement). L'absence d'entrée ne prouve pas l'absence de diplôme complémentaire ; seuls les diplômes **initiaux** (`primary_school_name`, `graduation_year`) sont utilisés comme variables de contrôle générationnel et de sélection scolaire.
