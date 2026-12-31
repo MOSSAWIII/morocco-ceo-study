@@ -1,7 +1,7 @@
 # Analyse quantitative, tests économétriques et réseaux — Task Packet 5 (`morocco-ceo-study`)
 
-**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5D (Ground Truth vérifié + variable générationnelle, 0 erreur)  
-**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 21 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*
+**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5E (variables générationnelles 5D intégrées, 0 erreur)  
+**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 25 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*
 
 ---
 
@@ -25,7 +25,9 @@
 - **Sous-représentation des femmes au sommet vs N-1** : Top 25 CEO `8,0 %` vs N-1 `23,4 %` — Fisher `p = 0,113` (Spec A appariée), `p = <0,001` (Spec B MASI élargi), `p = 0,255` (Spec C hors `sonasid`/`cosumar`).
 
 ### C. Pistes inattendues de l'exploration libre
-- **La majorité des femmes CEO en 2026 dirigent hors du MASI** : **`16 / 20`** femmes CEO (`80,0 %`) sont à la tête d'EEP, de groupes familiaux non cotés ou de filiales étrangères, contre seulement **`4`** dans l'indice MASI (et aucune dans le Top 25 hors 2 cas).
+- **La majorité des femmes CEO en 2026 dirigent hors du MASI** : **`16 / 20`** femmes CEO (`80,0 %`) sont à la tête d'EEP, de groupes familiaux non cotés ou de filiales étrangères, contre seulement **`4`** dans l'indice MASI. Parmi les seuls managers méritocratiques (hors État/famille) : `6/59 vs 2/47` (Fisher `p = 0,296`) ; parmi les `20` femmes, État/famille représente `10/16 vs 2/4` (Fisher `p = 1,000`).
+- **Contrôle générationnel (`cohort_grad_proxy`, Spec A à échantillon constant `n = 70`)** : `cohort_grad_dec` (+10 ans plus jeune) affiche `OR = 0,23` (`p PLRT = <0,001`) ; avant → après ajout de l'âge : `ma_ge` `OR = 0,13 → 0,22` (`p = 0,015 → 0,105`), `cons_stint` `OR = 0,22 → 0,43` (`p = 0,010 → 0,157`).
+- **Âge à la prise de poste CEO (`2000–2026`, proxy `implied_birth_year`)** : différenciation nette selon le mode d'accession (Kruskal-Wallis `H = 22,48`, `p = <0,001`), et corrélation temporelle Spearman `(start_year, age)` : `rho = 0,349` (`p = <0,001`, `n = 198`).
 - **L'opacité biographique dépend du régime, pas de la taille** : la corrélation de Spearman entre `log10(CA)` et `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]` est non significative (`rho = -0,080`, `p = 0,286`), de même que celle avec `moniste_dissocie` (`rho = 0,093`, `p = 0,213`).
 - **Réseau des élites : forte homophilie de circulation, fort ancrage dans quelques incubateurs** : parmi les **`43`** dirigeants multi-mandats, **`59,6 %`** des `52` transitions chronologiques restent dans le même régime de propriété (assortativité `r = 0,275`, modularité `Q = 0,817`), et le graphe projeté des `714` employeurs antérieurs nettoyés présente une modularité `Q = 0,455`.
 - **Re-concentration scolaire plutôt que diversification (2000–2026)** : sur le panel, l'indice HHI des écoles passe de `598` (`2000–2007`, dominée par Ponts/X/Mines Paris) à **`737`** (`2021–2026`, polarisée autour d'EMI Rabat et CentraleSupélec).
@@ -242,6 +244,37 @@
 | lpm_firm_fe | 126 | 25 | True | pub_stint | -0,04 | — | -0,37 | 0,29 | 0,807 | OLS_cluster |
 | lpm_firm_fe | 126 | 25 | True | fn_legal_hr | -0,24 | — | -0,41 | -0,08 | 0,004 | OLS_cluster |
 
+### 3.2b Contrôle générationnel à échantillon constant (`m3_generational_firth.csv`)
+*Proxy en mémoire uniquement (`cohort_grad_proxy = graduation_year` sinon `birth_year + 23`, centré-réduit `(proxy - 1995) / 10` = par décennie plus jeune ; jamais écrit dans les CSV).* **Spec A (`firth_gen_sub_*` & `firth_gen_broad_*`) :**
+| model | n | events | converged | term | coef | odds_ratio | ci_low | ci_high | p_value | p_type |
+|---|---|---|---|---|---|---|---|---|---|---|
+| firth_gen_sub_no_age | 70 | 20 | True | intercept | 0,11 | 1,11 | 0,36 | 3,44 | — | PLRT |
+| firth_gen_sub_no_age | 70 | 20 | True | female_f | -0,24 | 0,78 | 0,13 | 4,78 | 0,602 | PLRT |
+| firth_gen_sub_no_age | 70 | 20 | True | fr_ge | 0,05 | 1,05 | 0,29 | 3,77 | 0,353 | PLRT |
+| firth_gen_sub_no_age | 70 | 20 | True | ma_ge | -2,03 | 0,13 | 0,02 | 0,91 | 0,015 | PLRT |
+| firth_gen_sub_no_age | 70 | 20 | True | cons_stint | -1,50 | 0,22 | 0,06 | 0,87 | 0,010 | PLRT |
+| firth_gen_sub_no_age | 70 | 20 | True | pub_stint | -0,21 | 0,81 | 0,16 | 4,04 | 0,482 | PLRT |
+| firth_gen_sub_no_age | 70 | 20 | True | fn_legal_hr | -2,05 | 0,13 | 0,01 | 3,15 | 0,099 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | intercept | -0,63 | 0,53 | 0,13 | 2,17 | — | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | female_f | 0,58 | 1,78 | 0,26 | 12,1 | 0,577 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | fr_ge | 0,44 | 1,56 | 0,35 | 6,94 | 0,336 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | ma_ge | -1,50 | 0,22 | 0,03 | 1,67 | 0,105 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | cons_stint | -0,83 | 0,43 | 0,10 | 1,88 | 0,157 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | pub_stint | -1,29 | 0,28 | 0,03 | 2,19 | 0,185 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | fn_legal_hr | -1,52 | 0,22 | 0,01 | 5,82 | 0,342 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | cohort_grad_dec | -1,46 | 0,23 | 0,09 | 0,62 | <0,001 | PLRT |
+| firth_gen_broad_no_age | 81 | 20 | True | intercept | -0,62 | 0,54 | 0,20 | 1,41 | — | PLRT |
+| firth_gen_broad_no_age | 81 | 20 | True | female_f | -0,09 | 0,92 | 0,17 | 4,79 | 0,547 | PLRT |
+| firth_gen_broad_no_age | 81 | 20 | True | fr_ge_obs | 0,08 | 1,09 | 0,34 | 3,50 | 0,304 | PLRT |
+| firth_gen_broad_no_age | 81 | 20 | True | ma_ge_obs | -1,82 | 0,16 | 0,03 | 1,05 | 0,022 | PLRT |
+| firth_gen_broad_no_age | 81 | 20 | True | legal_hr_obs | -1,72 | 0,18 | 0,01 | 3,67 | 0,144 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | intercept | -1,25 | 0,29 | 0,08 | 0,97 | — | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | female_f | 0,54 | 1,72 | 0,29 | 10,1 | 0,521 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | fr_ge_obs | 0,36 | 1,44 | 0,36 | 5,78 | 0,324 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | ma_ge_obs | -1,45 | 0,23 | 0,03 | 1,65 | 0,098 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | legal_hr_obs | -1,18 | 0,31 | 0,01 | 6,68 | 0,460 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | cohort_grad_dec | -1,37 | 0,25 | 0,11 | 0,58 | <0,001 | PLRT |
+
 ### 3.3 Mécanisme (a) : plafond de verre fonctionnel lié au genre
 | function | n1_total | n1_female | n1_female_pct | share_of_n1_women_pct | ceo_masi_2026_n | ceo_masi_2026_share_pct | ceo_masi_hist_n | ceo_masi_hist_share_pct | ceo_masi_hist_female_n |
 |---|---|---|---|---|---|---|---|---|---|
@@ -271,12 +304,15 @@
 | birth_year_summary | COMEX_N1 | 10 | 27 | 1970,1 | 15 | 158 | 1971,5 |
 | birth_year_summary | CEO_Top25 | 1 | 14 | 1960,0 | 13 | 25 | 1968,0 |
 | birth_year_summary | CEO_MASI | 2 | 30 | 1962,1 | 28 | 81 | 1965,5 |
+| cohort_grad_proxy_summary | COMEX_N1 | 21 | 61 | 1997,0 | 34 | 158 | 1999,0 |
+| cohort_grad_proxy_summary | CEO_Top25 | 3 | 20 | 1987,0 | 17 | 25 | 1991,0 |
+| cohort_grad_proxy_summary | CEO_MASI | 7 | 48 | 1990,0 | 40 | 81 | 1991,0 |
 
 ---
 
 ## 4. Réseaux, incubateurs et circulation des élites (`networkx`)
 
-*Tableaux complets :* [m4_revolving_door_centralities.csv](tables/m4_revolving_door_centralities.csv), [m4_regime_transition_matrix.csv](tables/m4_regime_transition_matrix.csv), [m4_incubator_network.csv](tables/m4_incubator_network.csv), [m4_communities.csv](tables/m4_communities.csv).
+*Tableaux complets :* [m4_revolving_door_centralities.csv](tables/m4_revolving_door_centralities.csv), [m4_regime_transition_matrix.csv](tables/m4_regime_transition_matrix.csv), [m4_incubator_network.csv](tables/m4_incubator_network.csv), [m4_incubators_consolidated.csv](tables/m4_incubators_consolidated.csv), [m4_communities.csv](tables/m4_communities.csv).
 
 - **Graphe de circulation inter-entreprises (2000–2026)** : `43` dirigeants multi-mandats | `61` entreprises, `55` arêtes | `18` composantes connexes (composante géante : **`18`** entreprises) | assortativité par régime : **`0,275`** | modularité : **`0,817`** | transitions intra-régime : **`59,6 %`** (`n = 52`).
 - **Graphe biparti des incubateurs (`prior_key_employers` nettoyés)** : `443` individus, `714` employeurs distincts | projection (degré ≥ 3) : `68` incubateurs, `146` liens, modularité : **`0,455`**.
@@ -306,7 +342,7 @@
 | mixed_state_private | 1 | 0 | 1 | 0 | 0 | 2 | 0,00 |
 | unlisted_family | 0 | 1 | 5 | 0 | 1 | 7 | 14,3 |
 
-### 4.3 Top 18 des incubateurs nationaux et internationaux (après nettoyage D-25)
+### 4.3 Top 18 des incubateurs nationaux et internationaux (vue par entité juridique)
 | incubator | n_alumni | n_regimes_reached | regime_entropy | dominant_regime | proj_betweenness | community_id |
 |---|---|---|---|---|---|---|
 | CDG | 23 | 2 | 0,39 | eep_public | 0,14 | 1 |
@@ -328,35 +364,54 @@
 | Société Générale Maroc | 6 | 2 | 0,64 | listed_private | 0,01 | 2 |
 | CFG Bank | 6 | 3 | 0,87 | listed_private | 0,04 | 4 |
 
+### 4.3b Top 15 des incubateurs consolidés par groupe mère (`622` groupes, projection degré ≥ 3 : `65` groupes, `149` liens, modularité `Q = 0,425`)
+| incubator_group | n_alumni | n_sub_entities | n_regimes_reached | regime_entropy | dominant_regime | proj_betweenness | community_id |
+|---|---|---|---|---|---|---|---|
+| CDG (groupe) | 28 | 8 | 3 | 0,49 | eep_public | 0,10 | 2 |
+| BNP Paribas / BMCI (groupe) | 26 | 10 | 4 | 1,00 | listed_private | 0,10 | 6 |
+| Attijariwafa / Wafa (groupe) | 21 | 11 | 5 | 1,07 | listed_private | 0,08 | 4 |
+| OCP (groupe) | 19 | 2 | 5 | 1,47 | listed_private | 0,06 | 2 |
+| ONA / SNI / Al Mada (groupe) | 18 | 3 | 4 | 1,17 | listed_private | 0,20 | 1 |
+| Société Générale (groupe) | 16 | 4 | 3 | 0,90 | listed_private | 0,02 | 6 |
+| Bank of Africa / BMCE (groupe) | 14 | 2 | 5 | 1,33 | listed_private | 0,07 | 6 |
+| Ministère des Finances | 13 | 1 | 4 | 0,94 | eep_public | 0,07 | 2 |
+| Ministère de l'Équipement et des Transports (consolidé) | 12 | 4 | 1 | 0,00 | eep_public | 0,02 | 5 |
+| Procter & Gamble | 11 | 1 | 4 | 1,17 | foreign_subsidiary | 0,10 | 3 |
+| LafargeHolcim (groupe) | 11 | 8 | 4 | 1,03 | foreign_subsidiary | 0,00 | 1 |
+| Crédit du Maroc | 10 | 1 | 3 | 0,90 | eep_public | 0,03 | 4 |
+| BCP (groupe) | 10 | 3 | 5 | 1,42 | listed_private | 0,00 | 4 |
+| Saham (groupe) | 9 | 4 | 2 | 0,64 | listed_private | 0,02 | 3 |
+| CFG Bank (groupe) | 8 | 3 | 3 | 0,74 | listed_private | 0,03 | 5 |
+
 ### 4.4 Communautés détectées (modularité gloutonne)
 | network | community_id | n_nodes | dominant_regime | regime_mix | sample_nodes |
 |---|---|---|---|---|---|
-| revolving_door_ceo | 1 | 10 | listed_private | listed_private:4;eep_public:3;foreign_subsidiary:3 | branoma;cih_bank;cosumar;credit_agricole_du_maroc;lesieur_cristal;managem;ocp_group;ona;sbm;smi |
-| revolving_door_ceo | 2 | 5 | foreign_subsidiary | foreign_subsidiary:2;unlisted_family:1;listed_private:1;eep_public:1 | allianz_maroc;cnia_saada;cnss;saham_group;sanlam_maroc |
-| revolving_door_ceo | 3 | 4 | listed_private | listed_private:2;mixed_state_private:1;foreign_subsidiary:1 | centrale_danone;cmt;maroc_leasing;wafa_assurance |
+| revolving_door_ceo | 1 | 10 | listed_private | listed_private:4;foreign_subsidiary:3;eep_public:3 | branoma;cih_bank;cosumar;credit_agricole_du_maroc;lesieur_cristal;managem;ocp_group;ona;sbm;smi |
+| revolving_door_ceo | 2 | 5 | foreign_subsidiary | foreign_subsidiary:2;eep_public:1;listed_private:1;unlisted_family:1 | allianz_maroc;cnia_saada;cnss;saham_group;sanlam_maroc |
+| revolving_door_ceo | 3 | 4 | listed_private | listed_private:2;foreign_subsidiary:1;mixed_state_private:1 | centrale_danone;cmt;maroc_leasing;wafa_assurance |
 | revolving_door_ceo | 4 | 4 | eep_public | eep_public:4 | one;onee;onep;royal_air_maroc |
 | revolving_door_ceo | 5 | 4 | eep_public | eep_public:3;foreign_subsidiary:1 | barid_al_maghrib;cdg_group;masen;totalenergies_marketing_maroc |
-| revolving_door_ceo | 6 | 3 | foreign_subsidiary | foreign_subsidiary:1;mixed_state_private:1;eep_public:1 | bcp;fonds_mohammed_vi;maroc_telecom |
+| revolving_door_ceo | 6 | 3 | mixed_state_private | mixed_state_private:1;eep_public:1;foreign_subsidiary:1 | bcp;fonds_mohammed_vi;maroc_telecom |
 | revolving_door_ceo | 7 | 3 | listed_private | listed_private:2;unlisted_family:1 | atlantasanad;holmarcom;les_eaux_minerales_d_oulmes |
-| revolving_door_ceo | 8 | 3 | eep_public | eep_public:1;foreign_subsidiary:1;unlisted_family:1 | longometal_afrique;sonasid;tanger_med_group |
+| revolving_door_ceo | 8 | 3 | foreign_subsidiary | foreign_subsidiary:1;eep_public:1;unlisted_family:1 | longometal_afrique;sonasid;tanger_med_group |
 | revolving_door_ceo | 9 | 3 | eep_public | eep_public:3 | agence_bouregreg;al_omrane;marchica_med |
 | revolving_door_ceo | 10 | 2 | listed_private | listed_private:2 | attijariwafa_bank;bcm |
 | revolving_door_ceo | 11 | 2 | listed_private | listed_private:2 | fenie_brossette;zellidja |
 | revolving_door_ceo | 12 | 2 | listed_private | listed_private:2 | auto_nejma;vicenne |
-| revolving_door_ceo | 13 | 2 | foreign_subsidiary | foreign_subsidiary:1;listed_private:1 | maghrebail;risma |
+| revolving_door_ceo | 13 | 2 | listed_private | listed_private:1;foreign_subsidiary:1 | maghrebail;risma |
 | revolving_door_ceo | 14 | 2 | foreign_subsidiary | foreign_subsidiary:2 | holcim_maroc;lafarge_ciments |
 | revolving_door_ceo | 15 | 2 | eep_public | eep_public:2 | marsa_maroc;odep |
-| revolving_door_ceo | 16 | 2 | unlisted_family | unlisted_family:1;listed_private:1 | bank_of_africa;o_capital_group |
-| revolving_door_ceo | 17 | 2 | listed_private | listed_private:1;unlisted_family:1 | sanam_holding;unimer |
+| revolving_door_ceo | 16 | 2 | listed_private | listed_private:1;unlisted_family:1 | bank_of_africa;o_capital_group |
+| revolving_door_ceo | 17 | 2 | unlisted_family | unlisted_family:1;listed_private:1 | sanam_holding;unimer |
 | revolving_door_ceo | 18 | 2 | unlisted_family | unlisted_family:2 | safari_group;smeia |
 | revolving_door_ceo | 19 | 2 | foreign_subsidiary | foreign_subsidiary:2 | sopriam;stellantis_maroc |
 | revolving_door_ceo | 20 | 2 | listed_private | listed_private:1;unlisted_family:1 | best_financiere;label_vie |
-| incubator_projection_deg3 | 1 | 15 | eep_public | eep_public:65;listed_private:23;foreign_subsidiary:5;unlisted_family:4;mixed_state_private:4 | CDG;ONA;Ministère des Finances;BCP;Royal Air Maroc;Ministère du Commerce et de l'Industrie;Ministère de l'Habitat et de l'Urbanisme;CIH Bank;ANRT;Wafasalaf |
-| incubator_projection_deg3 | 2 | 13 | listed_private | listed_private:44;eep_public:32;foreign_subsidiary:8;unlisted_family:4;mutual_or_cooperative:3 | BMCI;Attijariwafa Bank;BNP Paribas;Bank of Africa;Crédit du Maroc;Société Générale;Société Générale Maroc;BMCE Capital;Bourse de Casablanca;Suez |
-| incubator_projection_deg3 | 3 | 9 | foreign_subsidiary | foreign_subsidiary:19;listed_private:10;eep_public:7;unlisted_family:4;mixed_state_private:1 | Procter & Gamble;Saham Group;Danone;FinanceCom;Nestlé;Coca-Cola;Alliances;ONMT;Méditel |
-| incubator_projection_deg3 | 4 | 8 | listed_private | listed_private:23;foreign_subsidiary:5;eep_public:2;mixed_state_private:2;mutual_or_cooperative:1 | PwC;CFG Bank;EY;Deloitte;SNI / Al Mada;BCM;Optorg;REIM Partners |
-| incubator_projection_deg3 | 5 | 8 | listed_private | listed_private:19;eep_public:16;unlisted_family:4;foreign_subsidiary:3;mixed_state_private:3 | OCP;Akwa Group;SAMIR;ONE;Cosumar;CDER;SOMED;Gouvernement du Maroc |
-| incubator_projection_deg3 | 6 | 6 | eep_public | eep_public:25;listed_private:4;unlisted_family:3;foreign_subsidiary:3;mixed_state_private:1 | Ministère de l'Intérieur;LafargeHolcim;ODEP;Arthur Andersen;Ministère de l'Équipement;Ministère de l'Équipement et du Transport |
+| incubator_projection_deg3 | 1 | 15 | eep_public | eep_public:65;listed_private:23;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:4 | CDG;ONA;Ministère des Finances;BCP;Ministère du Commerce et de l'Industrie;Royal Air Maroc;Ministère de l'Habitat et de l'Urbanisme;CIH Bank;Agence pour l'Aménagement de la Vallée du Bouregreg;CDG Capital |
+| incubator_projection_deg3 | 2 | 13 | listed_private | listed_private:44;eep_public:32;foreign_subsidiary:8;unlisted_family:4;mutual_or_cooperative:3 | BMCI;BNP Paribas;Attijariwafa Bank;Bank of Africa;Société Générale;Crédit du Maroc;Société Générale Maroc;BMCE Capital;Bourse de Casablanca;Suez |
+| incubator_projection_deg3 | 3 | 9 | foreign_subsidiary | foreign_subsidiary:19;listed_private:10;eep_public:7;unlisted_family:4;mixed_state_private:1 | Procter & Gamble;Saham Group;FinanceCom;Nestlé;Danone;Coca-Cola;ONMT;Méditel;Alliances |
+| incubator_projection_deg3 | 4 | 8 | listed_private | listed_private:23;foreign_subsidiary:5;eep_public:2;mixed_state_private:2;mutual_or_cooperative:1 | PwC;CFG Bank;EY;Deloitte;SNI / Al Mada;Optorg;BCM;REIM Partners |
+| incubator_projection_deg3 | 5 | 8 | listed_private | listed_private:19;eep_public:16;unlisted_family:4;foreign_subsidiary:3;mixed_state_private:3 | OCP;Akwa Group;ONE;SAMIR;Cosumar;CDER;Gouvernement du Maroc;SOMED |
+| incubator_projection_deg3 | 6 | 6 | eep_public | eep_public:25;listed_private:4;foreign_subsidiary:3;unlisted_family:3;mixed_state_private:1 | Ministère de l'Intérieur;LafargeHolcim;ODEP;Ministère de l'Équipement;Ministère de l'Équipement et du Transport;Arthur Andersen |
 | incubator_projection_deg3 | 7 | 2 | foreign_subsidiary | foreign_subsidiary:10 | Heidelberg Materials;Italcementi |
 | incubator_projection_deg3 | 8 | 1 | listed_private | listed_private:3 | Hikma |
 | incubator_projection_deg3 | 9 | 1 | listed_private | listed_private:2;foreign_subsidiary:1 | Groupe Premium |
@@ -365,12 +420,27 @@
 | incubator_projection_deg3 | 12 | 1 | foreign_subsidiary | foreign_subsidiary:4 | Groupe Castel |
 | incubator_projection_deg3 | 13 | 1 | listed_private | listed_private:3 | Ynna Holding |
 | incubator_projection_deg3 | 14 | 1 | eep_public | eep_public:2;foreign_subsidiary:1 | TotalEnergies |
+| incubator_consolidated_deg3 | 1 | 11 | foreign_subsidiary | foreign_subsidiary:25;listed_private:24;eep_public:8;unlisted_family:7 | ONA / SNI / Al Mada (groupe);LafargeHolcim (groupe);Danone (groupe);Cosumar;Nestlé;SAMIR;SOMED;AXA (groupe);Alliances;Renault (groupe) |
+| incubator_consolidated_deg3 | 2 | 10 | eep_public | eep_public:63;listed_private:18;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:2 | CDG (groupe);OCP (groupe);Ministère des Finances;Ministère du Commerce et de l'Industrie;ONEE / ONE / ONEP;Akwa Group;Ministère de l'Habitat et de l'Urbanisme;CDER;SCR;CCG |
+| incubator_consolidated_deg3 | 3 | 8 | listed_private | listed_private:15;foreign_subsidiary:13;eep_public:7;unlisted_family:3;mixed_state_private:1 | Procter & Gamble;Saham (groupe);FinanceCom;PSA / Peugeot (groupe);RMA Watanya;Coca-Cola;ONMT;Méditel |
+| incubator_consolidated_deg3 | 4 | 8 | listed_private | listed_private:30;eep_public:19;unlisted_family:5;mixed_state_private:4;foreign_subsidiary:4 | Attijariwafa / Wafa (groupe);BCP (groupe);Crédit du Maroc;Royal Air Maroc;Sanam (groupe);Unilever (groupe);CIH Bank;ANRT |
+| incubator_consolidated_deg3 | 5 | 8 | eep_public | eep_public:30;listed_private:13;foreign_subsidiary:2;unlisted_family:2;mixed_state_private:1 | Ministère de l'Équipement et des Transports (consolidé);CFG Bank (groupe);Ministère de l'Intérieur;ODEP;Arthur Andersen;Agence pour l'Aménagement de la Vallée du Bouregreg;Optorg;BCM |
+| incubator_consolidated_deg3 | 6 | 7 | listed_private | listed_private:36;eep_public:21;foreign_subsidiary:7;unlisted_family:3;mutual_or_cooperative:2 | BNP Paribas / BMCI (groupe);Société Générale (groupe);Bank of Africa / BMCE (groupe);Bourse de Casablanca;Suez;AMMC;APSF |
+| incubator_consolidated_deg3 | 7 | 4 | listed_private | listed_private:12;mixed_state_private:2;foreign_subsidiary:2;eep_public:1;mutual_or_cooperative:1 | PwC;EY;Deloitte;REIM Partners |
+| incubator_consolidated_deg3 | 8 | 2 | foreign_subsidiary | foreign_subsidiary:10 | Heidelberg Materials;Italcementi |
+| incubator_consolidated_deg3 | 9 | 1 | listed_private | listed_private:3 | Hikma |
+| incubator_consolidated_deg3 | 10 | 1 | listed_private | listed_private:2;foreign_subsidiary:1 | Groupe Premium |
+| incubator_consolidated_deg3 | 11 | 1 | foreign_subsidiary | foreign_subsidiary:4;eep_public:2 | TotalEnergies (groupe) |
+| incubator_consolidated_deg3 | 12 | 1 | foreign_subsidiary | foreign_subsidiary:4;eep_public:2;listed_private:1 | Veolia (groupe) |
+| incubator_consolidated_deg3 | 13 | 1 | listed_private | listed_private:3 | Crédit Agricole |
+| incubator_consolidated_deg3 | 14 | 1 | foreign_subsidiary | foreign_subsidiary:4 | Groupe Castel |
+| incubator_consolidated_deg3 | 15 | 1 | listed_private | listed_private:3 | Ynna Holding |
 
 ---
 
 ## 5. Exploration libre
 
-*Tableaux complets :* [m5_size_effects.csv](tables/m5_size_effects.csv), [m5_opacity_determinants.csv](tables/m5_opacity_determinants.csv), [m5_women_ceos_all_regimes.csv](tables/m5_women_ceos_all_regimes.csv), [m5_school_concentration.csv](tables/m5_school_concentration.csv), [m5_governance_architecture.csv](tables/m5_governance_architecture.csv).
+*Tableaux complets :* [m5_size_effects.csv](tables/m5_size_effects.csv), [m5_opacity_determinants.csv](tables/m5_opacity_determinants.csv), [m5_women_ceos_all_regimes.csv](tables/m5_women_ceos_all_regimes.csv), [m5_women_ceos_anatomy.csv](tables/m5_women_ceos_anatomy.csv), [m5_age_at_appointment.csv](tables/m5_age_at_appointment.csv), [m5_school_concentration.csv](tables/m5_school_concentration.csv), [m5_governance_architecture.csv](tables/m5_governance_architecture.csv).
 
 ### 5.1 Effet de la taille (`revenue_mad_millions`, quartiles et corrélations de Spearman)
 | quartile | n | rev_min_mad_m | rev_max_mad_m | school_cov_pct | neg_conf_pct | fr_ge_pct | ma_ge_pct | cons_ib_pct | intl_car_pct | female_pct | dissociated_pct |
@@ -409,29 +479,37 @@
 | Panel_2000_2007 | 79 | 39 | 598,0 | 34,2 | 46,8 | 62,0 | École Polytechnique:12;École des Ponts ParisTech:8;Mines Paris:7;CentraleSupélec:6;ESTP Paris:4 |
 | Panel_2021_2026 | 64 | 32 | 737,0 | 39,1 | 48,4 | 65,6 | EMI Rabat:11;CentraleSupélec:10;EHTP Casablanca:4;Université Paris-Dauphine:3;Télécom Paris (ex-ENST Paris):3 |
 
-### 5.4 Femmes CEO en 2026 (tous régimes, `20` mandats)
-| company_id | ownership_regime | is_masi_2026 | full_name | accession_mode | primary_school_name | dominant_function_pre_ceo |
-|---|---|---|---|---|---|---|
-| balima | listed_private | true | Jacqueline Mathias | family_heir |  | general_management |
-| label_vie | listed_private | true | Naoual Ben Amar | internal_promotion | EMI Rabat | commercial_marketing |
-| sothema | listed_private | true | Lamia Tazi | family_heir | Université de Liège | general_management |
-| bcp | mixed_state_private | true | Naziha Belkeziz | internal_promotion | Université Hassan II de Casablanca | finance_audit |
-| atlantic_re | eep_public | false | Ouafae Mriouah | internal_promotion | EMI Rabat | finance_audit |
-| fonds_mohammed_vi | eep_public | false | Nezha Hayat | state_appointment | ESSEC Business School | finance_audit |
-| marchica_med | eep_public | false | Loubna Boutaleb | state_appointment | EMI Rabat | operations_engineering |
-| onhym | eep_public | false | Amina Benkhadra | state_appointment | École des Mines de Nancy | public_administration |
-| srm_rabat_sale_kenitra | eep_public | false | Fatima Guennouni | state_appointment | EMI Rabat | operations_engineering |
-| srm_tanger_tetouan_al_hoceima | eep_public | false | Bouchra Drissi Kamili | state_appointment |  | public_administration |
-| aircelle_maroc | foreign_subsidiary | false | Wassima El Moutaouakil | internal_promotion | ENSAM Meknès | operations_engineering |
-| safran_aircraft_engine_services_morocco | foreign_subsidiary | false | Zahira Bouaouda | internal_promotion | ISCAE | finance_audit |
-| smt_tabacs | foreign_subsidiary | false | Alina Vicovan | foreign_parent_transfer | Open University Business School | general_management |
-| toyota_du_maroc | foreign_subsidiary | false | Salma Moukbil | internal_promotion | Université Al Akhawayn (AUI) | commercial_marketing |
-| akwa_group | unlisted_family | false | Soukayna Akhannouch | family_heir |  | unknown |
-| al_mada | unlisted_family | false | Noufissa Kessar | internal_promotion | EPFL | finance_audit |
-| diana_holding | unlisted_family | false | Rita Maria Zniber | family_heir | Autodidacte | general_management |
-| laboratoires_bottu | unlisted_family | false | Lamia Berrada | family_heir | Université Paris Descartes | general_management |
-| safari_group | unlisted_family | false | Saïda Karim Lamrani | family_heir |  | general_management |
-| smeia | unlisted_family | false | Saïda Karim Lamrani | family_heir |  | general_management |
+### 5.4 Femmes CEO en 2026 (tous régimes, `20` mandats) et anatomie par canal d'accession
+| company_id | ownership_regime | is_masi_2026 | full_name | accession_mode | accession_channel | primary_school_name | dominant_function_pre_ceo |
+|---|---|---|---|---|---|---|---|
+| balima | listed_private | true | Jacqueline Mathias | family_heir | family_or_founder |  | general_management |
+| label_vie | listed_private | true | Naoual Ben Amar | internal_promotion | merit_managerial | EMI Rabat | commercial_marketing |
+| sothema | listed_private | true | Lamia Tazi | family_heir | family_or_founder | Université de Liège | general_management |
+| bcp | mixed_state_private | true | Naziha Belkeziz | internal_promotion | merit_managerial | Université Hassan II de Casablanca | finance_audit |
+| atlantic_re | eep_public | false | Ouafae Mriouah | internal_promotion | merit_managerial | EMI Rabat | finance_audit |
+| fonds_mohammed_vi | eep_public | false | Nezha Hayat | state_appointment | state_appointment | ESSEC Business School | finance_audit |
+| marchica_med | eep_public | false | Loubna Boutaleb | state_appointment | state_appointment | EMI Rabat | operations_engineering |
+| onhym | eep_public | false | Amina Benkhadra | state_appointment | state_appointment | École des Mines de Nancy | public_administration |
+| srm_rabat_sale_kenitra | eep_public | false | Fatima Guennouni | state_appointment | state_appointment | EMI Rabat | operations_engineering |
+| srm_tanger_tetouan_al_hoceima | eep_public | false | Bouchra Drissi Kamili | state_appointment | state_appointment |  | public_administration |
+| aircelle_maroc | foreign_subsidiary | false | Wassima El Moutaouakil | internal_promotion | merit_managerial | ENSAM Meknès | operations_engineering |
+| safran_aircraft_engine_services_morocco | foreign_subsidiary | false | Zahira Bouaouda | internal_promotion | merit_managerial | ISCAE | finance_audit |
+| smt_tabacs | foreign_subsidiary | false | Alina Vicovan | foreign_parent_transfer | merit_managerial | Open University Business School | general_management |
+| toyota_du_maroc | foreign_subsidiary | false | Salma Moukbil | internal_promotion | merit_managerial | Université Al Akhawayn (AUI) | commercial_marketing |
+| akwa_group | unlisted_family | false | Soukayna Akhannouch | family_heir | family_or_founder |  | unknown |
+| al_mada | unlisted_family | false | Noufissa Kessar | internal_promotion | merit_managerial | EPFL | finance_audit |
+| diana_holding | unlisted_family | false | Rita Maria Zniber | family_heir | family_or_founder | Autodidacte | general_management |
+| laboratoires_bottu | unlisted_family | false | Lamia Berrada | family_heir | family_or_founder | Université Paris Descartes | general_management |
+| safari_group | unlisted_family | false | Saïda Karim Lamrani | family_heir | family_or_founder |  | general_management |
+| smeia | unlisted_family | false | Saïda Karim Lamrani | family_heir | family_or_founder |  | general_management |
+
+**Tests exacts de Fisher (`m5_women_ceos_anatomy.csv`) :**
+| masi_scope | ownership_regime | accession_channel | female_rate_pct | odds_ratio | fisher_p |
+|---|---|---|---|---|---|
+| all_active_non_masi_vs_masi | Hors_MASI vs MASI (tous CEO) | 16/146 vs 4/81 | 11,0 | 2,37 | 0,148 |
+| within_merit_non_masi_vs_masi | Hors_MASI vs MASI (managers méritocratiques seuls) | 6/59 vs 2/47 | 10,2 | 2,55 | 0,296 |
+| within_women_state_fam_non_masi_vs_masi | Parmi 20 femmes : État/famille Hors_MASI vs MASI | 10/16 vs 2/4 | 62,5 | 1,67 | 1,000 |
+| all_active_state_fam_vs_merit | Tous CEO : État/famille vs méritocratiques | 12/104 vs 8/106 | 11,5 | 1,60 | 0,356 |
 
 ### 5.5 Architecture de gouvernance (entreprises actives 2026) et signaux `signals.jsonl`
 | dimension | key | count | pct_of_active_masi |
@@ -443,6 +521,35 @@
 | signals_by_year | 2024 | 12 | — |
 | signals_by_year | 2025 | 37 | — |
 | signals_by_year | 2026 | 105 | — |
+
+### 5.6 Âge à la prise de poste CEO (panel 2000–2026, `m5_age_at_appointment.csv`)
+*`obs` = `start_year - birth_year` strictement observé ; `imp` = proxy en mémoire uniquement (`implied_birth_year`, borné `[18, 95]`).*
+| dimension | group | n_obs | median_obs | mean_obs | n_imp | median_imp | mean_imp | test_name | test_stat | test_p |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ownership_regime | listed_private | 67,0 | 45,0 | 44,0 | 83 | 45,0 | 44,1 |  | — | — |
+| ownership_regime | eep_public | 64,0 | 48,5 | 48,4 | 71 | 48,0 | 48,3 |  | — | — |
+| ownership_regime | foreign_subsidiary | 31,0 | 49,0 | 49,7 | 38 | 49,0 | 49,3 |  | — | — |
+| ownership_regime | TEST_KRUSKAL | 168,0 | — | — | 198 | — | — | Kruskal-Wallis | 10,1 | 0,006 |
+| accession_group | founder_or_family_heir | 23,0 | 39,0 | 39,0 | 27 | 39,0 | 38,5 |  | — | — |
+| accession_group | salaried_manager | 55,0 | 46,0 | 46,6 | 71 | 47,0 | 47,1 |  | — | — |
+| accession_group | state_appointment | 68,0 | 49,0 | 48,5 | 75 | 49,0 | 48,4 |  | — | — |
+| accession_group | foreign_parent_transfer | 20,0 | 54,5 | 52,1 | 23 | 52,0 | 50,5 |  | — | — |
+| accession_group | TEST_KRUSKAL | 168,0 | — | — | 198 | — | — | Kruskal-Wallis | 22,5 | <0,001 |
+| school_bucket | fr_grande_ecole | 101,0 | 46,0 | 46,7 | 110 | 46,0 | 46,8 |  | — | — |
+| school_bucket | ma_grande_ecole | 20,0 | 44,5 | 44,4 | 30 | 45,0 | 45,2 |  | — | — |
+| school_bucket | intl | 9,00 | 49,0 | 46,1 | 15 | 45,0 | 44,5 |  | — | — |
+| school_bucket | fr_university | 21,0 | 50,0 | 47,0 | 25 | 50,0 | 46,6 |  | — | — |
+| school_bucket | ma_university | 5,00 | 53,0 | 54,0 | 6 | 53,0 | 53,3 |  | — | — |
+| school_bucket | TEST_MW_fr_vs_ma_ge | — | — | — | 140 | — | -1,60 | Mann-Whitney (ma-fr) | 1817,5 | 0,396 |
+| cohort | <2000 | 37,0 | 41,0 | 41,2 | 39 | 41,0 | 40,5 |  | — | — |
+| cohort | 2000-2007 | 51,0 | 46,0 | 47,1 | 52 | 46,0 | 46,8 |  | — | — |
+| cohort | 2008-2015 | 45,0 | 45,0 | 46,1 | 48 | 46,5 | 46,4 |  | — | — |
+| cohort | 2016-2020 | 18,0 | 52,5 | 52,6 | 25 | 52,0 | 50,9 |  | — | — |
+| cohort | 2021-2026 | 17,0 | 55,0 | 55,2 | 34 | 52,5 | 51,5 |  | — | — |
+| cohort | TEST_SPEARMAN_start_year | 168,0 | — | — | 198 | — | — | Spearman rho | 0,35 | <0,001 |
+| gender | F | 8,00 | 50,5 | 51,5 | 11 | 49,0 | 50,5 |  | — | — |
+| gender | M | 160,0 | 46,5 | 46,7 | 187 | 46,0 | 46,6 |  | — | — |
+| gender | TEST_MW_F_vs_M | — | — | — | 198 | — | 3,90 | Mann-Whitney (F-M) | 1282,0 | 0,170 |
 
 ---
 

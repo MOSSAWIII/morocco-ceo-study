@@ -255,6 +255,18 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
 - **Contrôles bloquants ajoutés** : **#24 `[GRADUATION_YEAR]`** et **#25 `[AGE_DIPLOME_INCOHERENT]`** (`18 <= graduation_year - birth_year <= 45`) dans `scripts/validate_data.py` (`25` contrôles actifs). Les proxies générationnels combinés (`grad_or_birth_plus23 = graduation_year` sinon `birth_year + 23`) sont **strictement calculés en mémoire** dans les scripts d'analyse et jamais stockés dans les CSV.
 - **Justification** : Permettre de tester rigoureusement l'effet de génération dans le passage N-1 → CEO et entre diplômés marocains (`ma_ge`) et français (`fr_ge`) sans aucune donnée estimée dans le jeu de données source.
 
+---
+
+## 2026-12-31 — Intégration analytique des variables générationnelles 5D (Task Packet 5E)
+
+### D-40 : Extensions économétriques et descriptives 5E (`m3_generational_firth`, `m4_incubators_consolidated`, `m5_women_ceos_anatomy`, `m5_age_at_appointment`)
+- **Décision** : Sans modifier aucun CSV source de `data/`, étendre `scripts/analysis/` sur quatre axes complémentaires :
+  1. **Module 3 (`m3_generational_firth.csv`)** : construire exclusivement en mémoire `cohort_grad_proxy` (`graduation_year`, sinon `birth_year + 23`, centré-réduit par décennie `(proxy - 1995)/10`) et estimer sur le **même sous-échantillon complet** les modèles Firth et LPM avant/après ajout de `cohort_grad_dec` (neutralisation totale de l'effet de sélection d'échantillon), doublés d'une spécification élargie (`firth_gen_broad_*`).
+  2. **Module 4 (`m4_incubators_consolidated.csv`)** : produire une vue consolidée par groupe mère (`INCUBATOR_GROUP_MAP`, déduplication par `individual_id` au sein de chaque groupe) en complément de la table par entité juridique `m4_incubator_network.csv`.
+  3. **Module 5 (`m5_women_ceos_anatomy.csv`)** : croiser les `20` femmes CEO 2026 par `is_masi_2026`, `ownership_regime` et canal d'accession (`family_or_founder`, `state_appointment`, `merit_managerial`) avec 4 tests exacts de Fisher.
+  4. **Module 5 (`m5_age_at_appointment.csv`)** : mesurer l'âge à la prise de poste CEO (`obs` strictement observé et `imp` proxy en mémoire borné `[18, 95]`) par régime, mode d'accession, type d'école, cohorte et genre (tests de Kruskal-Wallis, Mann-Whitney et Spearman).
+- **Justification** : Tester formellement si les effets `ma_ge`, `legal_hr` et `cons_stint` survivent à génération égale, offrir la double lecture entité/groupe des incubateurs, et décomposer la surreprésentation féminine hors MASI avant le Task Packet 6 (figures et rédaction).
+
 
 
 

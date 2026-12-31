@@ -153,6 +153,88 @@ def run() -> dict:
     df_models = pd.DataFrame(model_rows)
     df_models.to_csv(TABLES_DIR / "m3_firth_and_lpm_models.csv", index=False, encoding="utf-8")
 
+    # --- 3B-bis. Generational control (constant subsample before/after cohort_grad_proxy) ---
+    gen_model_rows = []
+    for sname in ("specA_top25_matched", "specB_all_masi"):
+        sdf = specs[sname].copy()
+        sdf["cohort_grad_dec"] = (sdf["cohort_grad_proxy"] - 1995.0) / 10.0
+        cc_gen = sdf.dropna(subset=["cohort_grad_proxy", "fr_ge", "ma_ge", "cons_stint", "pub_stint", "fn_legal_hr"]).copy()
+        ff_gen = sdf.dropna(subset=["cohort_grad_proxy"]).copy()
+        ff_gen["fr_ge_obs"] = ff_gen["is_fr_ge"].astype(float)
+        ff_gen["ma_ge_obs"] = ff_gen["is_ma_ge"].astype(float)
+        ff_gen["legal_hr_obs"] = (ff_gen["dominant_function_pre_ceo"] == "legal_hr").astype(float)
+
+        # 1) Constant complete-case generational subsample: NO age vs WITH age
+        for mname, mcols in [
+            ("firth_gen_sub_no_age", cov_cols),
+            ("firth_gen_sub_with_age", cov_cols + ["cohort_grad_dec"]),
+        ]:
+            Xg = np.column_stack([np.ones(len(cc_gen))] + [cc_gen[c].astype(float).values for c in mcols])
+            yg = cc_gen["is_ceo"].astype(float).values
+            res_g = firth_logit(Xg, yg, ["intercept"] + mcols)
+            for p in res_g["params"]:
+                gen_model_rows.append({
+                    "spec": sname, "model": mname, "n": res_g["n"], "events": res_g["events"],
+                    "converged": res_g["converged"], "term": p["term"],
+                    "coef": round(p["coef"], 3), "se": round(p["se"], 3),
+                    "odds_ratio": round(p["odds_ratio"], 2),
+                    "ci_low": round(p["or_ci_low"], 2), "ci_high": round(p["or_ci_high"], 2),
+                    "p_value": round(p["p_plrt"], 5) if math.isfinite(p["p_plrt"]) else math.nan,
+                    "p_type": "PLRT",
+                })
+
+        # 2) LPM on the exact same cc_gen subsample (firm FE for Spec A, cluster_id for Spec B)
+        for mname, mcols in [
+            ("lpm_gen_sub_no_age", cov_cols),
+            ("lpm_gen_sub_with_age", cov_cols + ["cohort_grad_dec"]),
+        ]:
+            if sname == "specA_top25_matched":
+                fe = pd.get_dummies(cc_gen["company_id"], drop_first=True, prefix="fe", dtype=float)
+                Xl = pd.concat([pd.Series(1.0, index=cc_gen.index, name="intercept"), cc_gen[mcols].astype(float), fe], axis=1)
+                clust_col = "company_id"
+            else:
+                Xl = sm.add_constant(cc_gen[mcols].astype(float))
+                clust_col = "cluster_id"
+            try:
+                lpm = sm.OLS(cc_gen["is_ceo"].astype(float), Xl).fit(cov_type="cluster", cov_kwds={"groups": cc_gen[clust_col]})
+                for term in ["intercept"] + mcols:
+                    t_key = term if term in lpm.params.index else "const"
+                    if t_key not in lpm.params.index:
+                        continue
+                    b = float(lpm.params[t_key])
+                    se = float(lpm.bse[t_key])
+                    gen_model_rows.append({
+                        "spec": sname, "model": mname, "n": len(cc_gen), "events": int(cc_gen["is_ceo"].sum()),
+                        "converged": True, "term": term, "coef": round(b, 3), "se": round(se, 3),
+                        "odds_ratio": math.nan, "ci_low": round(b - 1.96 * se, 3), "ci_high": round(b + 1.96 * se, 3),
+                        "p_value": round(float(lpm.pvalues[t_key]), 5), "p_type": "OLS_cluster",
+                    })
+            except Exception:
+                pass
+
+        # 3) Broad generational power sensitivity (all records with cohort_grad_proxy known)
+        broad_cols = ["female_f", "fr_ge_obs", "ma_ge_obs", "legal_hr_obs"]
+        for mname, mcols in [
+            ("firth_gen_broad_no_age", broad_cols),
+            ("firth_gen_broad_with_age", broad_cols + ["cohort_grad_dec"]),
+        ]:
+            Xb = np.column_stack([np.ones(len(ff_gen))] + [ff_gen[c].astype(float).values for c in mcols])
+            yb = ff_gen["is_ceo"].astype(float).values
+            res_b = firth_logit(Xb, yb, ["intercept"] + mcols)
+            for p in res_b["params"]:
+                gen_model_rows.append({
+                    "spec": sname, "model": mname, "n": res_b["n"], "events": res_b["events"],
+                    "converged": res_b["converged"], "term": p["term"],
+                    "coef": round(p["coef"], 3), "se": round(p["se"], 3),
+                    "odds_ratio": round(p["odds_ratio"], 2),
+                    "ci_low": round(p["or_ci_low"], 2), "ci_high": round(p["or_ci_high"], 2),
+                    "p_value": round(p["p_plrt"], 5) if math.isfinite(p["p_plrt"]) else math.nan,
+                    "p_type": "PLRT",
+                })
+
+    df_gen_models = pd.DataFrame(gen_model_rows)
+    df_gen_models.to_csv(TABLES_DIR / "m3_generational_firth.csv", index=False, encoding="utf-8")
+
     # --- 3C. Mechanism (a): Gender functional glass ceiling + Kitagawa decomposition ---
     masi_hist_ceo = df[(df["role_type"] == "CEO") & (df["in_longitudinal_panel_2000_2026_b"]) & (df["is_masi_2026_b"])].copy()
     fn_list = ["legal_hr", "strategy_consulting", "commercial_marketing", "operations_engineering", "finance_audit", "general_management"]
@@ -243,12 +325,25 @@ def run() -> dict:
             "ceo_k": int(len(by_nocons)), "ceo_n": int(len(gdf)),
             "ceo_pct": round(float(by_cons["birth_year_num"].mean()), 1) if len(by_cons) else math.nan,
         })
+    # Combined in-memory cohort_grad_proxy summary (graduation_year else birth_year + 23)
+    for grp_lbl, gdf in [("COMEX_N1", n1), ("CEO_Top25", ceo_top25), ("CEO_MASI", ceo_masi)]:
+        gp = gdf.dropna(subset=["cohort_grad_proxy"])
+        gp_cons = gp[gp["cons_stint"] == 1]
+        gp_nocons = gp[gp["cons_stint"] == 0]
+        cp_rows.append({
+            "dimension": "cohort_grad_proxy_summary", "stratum": grp_lbl,
+            "n1_k": int(len(gp_cons)), "n1_n": int(len(gp)),
+            "n1_pct": round(float(gp["cohort_grad_proxy"].median()), 1) if len(gp) else math.nan,
+            "ceo_k": int(len(gp_nocons)), "ceo_n": int(len(gdf)),
+            "ceo_pct": round(float(gp_cons["cohort_grad_proxy"].median()), 1) if len(gp_cons) else math.nan,
+        })
     df_cp = pd.DataFrame(cp_rows)
     df_cp.to_csv(TABLES_DIR / "m3_consulting_paradox.csv", index=False, encoding="utf-8")
 
     return {
         "bivariate": df_biv,
         "models": df_models,
+        "generational_models": df_gen_models,
         "gender_ceiling": df_gender,
         "consulting_paradox": df_cp,
         "expected_female_from_fn_pct": round(100 * expected_f_norm, 1) if math.isfinite(expected_f_norm) else math.nan,

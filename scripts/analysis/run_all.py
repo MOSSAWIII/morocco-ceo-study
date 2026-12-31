@@ -64,6 +64,16 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
     cf_full = r2["cohorts"][r2["cohorts"]["scope"] == "full_panel"]
     cf_const = r2["cohorts"][r2["cohorts"]["scope"] == "constant_perimeter_pre2008"]
 
+    # Women anatomy & generational Firth headline helpers
+    w_anat = r5["women_anatomy"]
+    wf_merit = w_anat[w_anat["masi_scope"] == "within_merit_non_masi_vs_masi"].iloc[0]
+    wf_sf = w_anat[w_anat["masi_scope"] == "within_women_state_fam_non_masi_vs_masi"].iloc[0]
+    gm_a = r3["generational_models"][(r3["generational_models"]["spec"] == "specA_top25_matched") & (r3["generational_models"]["model"] == "firth_gen_sub_with_age")].set_index("term")
+    gm_a_no = r3["generational_models"][(r3["generational_models"]["spec"] == "specA_top25_matched") & (r3["generational_models"]["model"] == "firth_gen_sub_no_age")].set_index("term")
+    age_df = r5["age_at_appointment"]
+    age_kw_acc = age_df[(age_df["dimension"] == "accession_group") & (age_df["group"] == "TEST_KRUSKAL")].iloc[0]
+    age_sp = age_df[(age_df["dimension"] == "cohort") & (age_df["group"] == "TEST_SPEARMAN_start_year")].iloc[0]
+
     # Classify robust vs fragile findings dynamically
     robust_bullets = []
     fragile_bullets = []
@@ -131,8 +141,8 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
     lines = [
         "# Analyse quantitative, tests économétriques et réseaux — Task Packet 5 (`morocco-ceo-study`)",
         "",
-        "**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5D (Ground Truth vérifié + variable générationnelle, 0 erreur)  ",
-        "**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 21 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*",
+        "**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5E (variables générationnelles 5D intégrées, 0 erreur)  ",
+        "**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 25 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*",
         "",
         "---",
         "",
@@ -149,7 +159,9 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
     lines += [
         "",
         "### C. Pistes inattendues de l'exploration libre",
-        f"- **La majorité des femmes CEO en 2026 dirigent hors du MASI** : **`{w_non_masi} / {len(w_df)}`** femmes CEO (`{fmt_fr(100*w_non_masi/len(w_df),1)} %`) sont à la tête d'EEP, de groupes familiaux non cotés ou de filiales étrangères, contre seulement **`{w_masi}`** dans l'indice MASI (et aucune dans le Top 25 hors 2 cas).",
+        f"- **La majorité des femmes CEO en 2026 dirigent hors du MASI** : **`{w_non_masi} / {len(w_df)}`** femmes CEO (`{fmt_fr(100*w_non_masi/len(w_df),1)} %`) sont à la tête d'EEP, de groupes familiaux non cotés ou de filiales étrangères, contre seulement **`{w_masi}`** dans l'indice MASI. Parmi les seuls managers méritocratiques (hors État/famille) : `{wf_merit['accession_channel']}` (Fisher `p = {fmt_p(wf_merit['fisher_p'])}`) ; parmi les `20` femmes, État/famille représente `{wf_sf['accession_channel']}` (Fisher `p = {fmt_p(wf_sf['fisher_p'])}`).",
+        f"- **Contrôle générationnel (`cohort_grad_proxy`, Spec A à échantillon constant `n = {int(gm_a.loc['cohort_grad_dec','n'])}`)** : `cohort_grad_dec` (+10 ans plus jeune) affiche `OR = {fmt_fr(gm_a.loc['cohort_grad_dec','odds_ratio'],2)}` (`p PLRT = {fmt_p(gm_a.loc['cohort_grad_dec','p_value'])}`) ; avant → après ajout de l'âge : `ma_ge` `OR = {fmt_fr(gm_a_no.loc['ma_ge','odds_ratio'],2)} → {fmt_fr(gm_a.loc['ma_ge','odds_ratio'],2)}` (`p = {fmt_p(gm_a_no.loc['ma_ge','p_value'])} → {fmt_p(gm_a.loc['ma_ge','p_value'])}`), `cons_stint` `OR = {fmt_fr(gm_a_no.loc['cons_stint','odds_ratio'],2)} → {fmt_fr(gm_a.loc['cons_stint','odds_ratio'],2)}` (`p = {fmt_p(gm_a_no.loc['cons_stint','p_value'])} → {fmt_p(gm_a.loc['cons_stint','p_value'])}`).",
+        f"- **Âge à la prise de poste CEO (`2000–2026`, proxy `implied_birth_year`)** : différenciation nette selon le mode d'accession (Kruskal-Wallis `H = {fmt_fr(age_kw_acc['test_stat'],2)}`, `p = {fmt_p(age_kw_acc['test_p'])}`), et corrélation temporelle Spearman `(start_year, age)` : `rho = {fmt_fr(age_sp['test_stat'],3)}` (`p = {fmt_p(age_sp['test_p'])}`, `n = {int(age_sp['n_imp'])}`).",
         f"- **L'opacité biographique dépend du régime, pas de la taille** : la corrélation de Spearman entre `log10(CA)` et `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]` est non significative (`rho = {fmt_fr(sp_map['opacity_neg_conf'][0],3)}`, `p = {fmt_p(sp_map['opacity_neg_conf'][1])}`), de même que celle avec `moniste_dissocie` (`rho = {fmt_fr(sp_map['moniste_dissocie'][0],3)}`, `p = {fmt_p(sp_map['moniste_dissocie'][1])}`).",
         f"- **Réseau des élites : {'forte' if r4['rd_assortativity'] >= 0.25 else 'faible'} homophilie de circulation, fort ancrage dans quelques incubateurs** : parmi les **`{r4['n_multi_ceos']}`** dirigeants multi-mandats, **`{fmt_fr(r4['same_regime_transitions_pct'],1)} %`** des `{r4['total_transitions']}` transitions chronologiques restent dans le même régime de propriété (assortativité `r = {fmt_fr(r4['rd_assortativity'],3)}`, modularité `Q = {fmt_fr(r4['rd_modularity'],3)}`), et le graphe projeté des `{r4['n_distinct_incubators']}` employeurs antérieurs nettoyés présente une modularité `Q = {fmt_fr(r4['inc_modularity'],3)}`.",
         f"- **Re-concentration scolaire plutôt que diversification (2000–2026)** : sur le panel, l'indice HHI des écoles passe de `{fmt_fr(r5['concentration'].set_index('segment').loc['Panel_2000_2007','hhi_0_10000'],0)}` (`2000–2007`, dominée par Ponts/X/Mines Paris) à **`{fmt_fr(r5['concentration'].set_index('segment').loc['Panel_2021_2026','hhi_0_10000'],0)}`** (`2021–2026`, polarisée autour d'EMI Rabat et CentraleSupélec).",
@@ -213,6 +225,10 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
         "**Spec A (`firth_logit_cc`, `firth_logit_full`, `lpm_firm_fe`) :**",
         df_to_md(_fmt_df(r3["models"][r3["models"]["spec"] == "specA_top25_matched"][["model", "n", "events", "converged", "term", "coef", "odds_ratio", "ci_low", "ci_high", "p_value", "p_type"]])),
         "",
+        "### 3.2b Contrôle générationnel à échantillon constant (`m3_generational_firth.csv`)",
+        "*Proxy en mémoire uniquement (`cohort_grad_proxy = graduation_year` sinon `birth_year + 23`, centré-réduit `(proxy - 1995) / 10` = par décennie plus jeune ; jamais écrit dans les CSV).* **Spec A (`firth_gen_sub_*` & `firth_gen_broad_*`) :**",
+        df_to_md(_fmt_df(r3["generational_models"][(r3["generational_models"]["spec"] == "specA_top25_matched") & (r3["generational_models"]["model"].str.startswith("firth_"))][["model", "n", "events", "converged", "term", "coef", "odds_ratio", "ci_low", "ci_high", "p_value", "p_type"]])),
+        "",
         "### 3.3 Mécanisme (a) : plafond de verre fonctionnel lié au genre",
         df_to_md(_fmt_df(r3["gender_ceiling"])),
         "",
@@ -225,7 +241,7 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
         "",
         "## 4. Réseaux, incubateurs et circulation des élites (`networkx`)",
         "",
-        "*Tableaux complets :* [m4_revolving_door_centralities.csv](tables/m4_revolving_door_centralities.csv), [m4_regime_transition_matrix.csv](tables/m4_regime_transition_matrix.csv), [m4_incubator_network.csv](tables/m4_incubator_network.csv), [m4_communities.csv](tables/m4_communities.csv).",
+        "*Tableaux complets :* [m4_revolving_door_centralities.csv](tables/m4_revolving_door_centralities.csv), [m4_regime_transition_matrix.csv](tables/m4_regime_transition_matrix.csv), [m4_incubator_network.csv](tables/m4_incubator_network.csv), [m4_incubators_consolidated.csv](tables/m4_incubators_consolidated.csv), [m4_communities.csv](tables/m4_communities.csv).",
         "",
         f"- **Graphe de circulation inter-entreprises (2000–2026)** : `{r4['n_multi_ceos']}` dirigeants multi-mandats | `{r4['rd_nodes']}` entreprises, `{r4['rd_edges']}` arêtes | `{r4['rd_components']}` composantes connexes (composante géante : **`{r4['rd_giant_size']}`** entreprises) | assortativité par régime : **`{fmt_fr(r4['rd_assortativity'],3)}`** | modularité : **`{fmt_fr(r4['rd_modularity'],3)}`** | transitions intra-régime : **`{fmt_fr(r4['same_regime_transitions_pct'],1)} %`** (`n = {r4['total_transitions']}`).",
         f"- **Graphe biparti des incubateurs (`prior_key_employers` nettoyés)** : `{r4['n_indivs_with_pke']}` individus, `{r4['n_distinct_incubators']}` employeurs distincts | projection (degré ≥ 3) : `{r4['inc_proj_nodes']}` incubateurs, `{r4['inc_proj_edges']}` liens, modularité : **`{fmt_fr(r4['inc_modularity'],3)}`**.",
@@ -236,8 +252,11 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
         "### 4.2 Matrice de transition entre régimes (dirigeants multi-mandats)",
         df_to_md(_fmt_df(r4["transitions"])),
         "",
-        "### 4.3 Top 18 des incubateurs nationaux et internationaux (après nettoyage D-25)",
+        "### 4.3 Top 18 des incubateurs nationaux et internationaux (vue par entité juridique)",
         df_to_md(_fmt_df(r4["top_incubators"][["incubator", "n_alumni", "n_regimes_reached", "regime_entropy", "dominant_regime", "proj_betweenness", "community_id"]])),
+        "",
+        f"### 4.3b Top 15 des incubateurs consolidés par groupe mère (`{r4['n_distinct_groups']}` groupes, projection degré ≥ 3 : `{r4['inc_cons_nodes']}` groupes, `{r4['inc_cons_edges']}` liens, modularité `Q = {fmt_fr(r4['inc_cons_modularity'],3)}`)",
+        df_to_md(_fmt_df(r4["top_incubators_consolidated"].head(15)[["incubator_group", "n_alumni", "n_sub_entities", "n_regimes_reached", "regime_entropy", "dominant_regime", "proj_betweenness", "community_id"]])),
         "",
         "### 4.4 Communautés détectées (modularité gloutonne)",
         df_to_md(_fmt_df(r4["communities"])),
@@ -246,7 +265,7 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
         "",
         "## 5. Exploration libre",
         "",
-        "*Tableaux complets :* [m5_size_effects.csv](tables/m5_size_effects.csv), [m5_opacity_determinants.csv](tables/m5_opacity_determinants.csv), [m5_women_ceos_all_regimes.csv](tables/m5_women_ceos_all_regimes.csv), [m5_school_concentration.csv](tables/m5_school_concentration.csv), [m5_governance_architecture.csv](tables/m5_governance_architecture.csv).",
+        "*Tableaux complets :* [m5_size_effects.csv](tables/m5_size_effects.csv), [m5_opacity_determinants.csv](tables/m5_opacity_determinants.csv), [m5_women_ceos_all_regimes.csv](tables/m5_women_ceos_all_regimes.csv), [m5_women_ceos_anatomy.csv](tables/m5_women_ceos_anatomy.csv), [m5_age_at_appointment.csv](tables/m5_age_at_appointment.csv), [m5_school_concentration.csv](tables/m5_school_concentration.csv), [m5_governance_architecture.csv](tables/m5_governance_architecture.csv).",
         "",
         "### 5.1 Effet de la taille (`revenue_mad_millions`, quartiles et corrélations de Spearman)",
         df_to_md(_fmt_df(r5["size"])),
@@ -257,11 +276,18 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
         "### 5.3 Concentration scolaire (indice HHI 0–10 000 et parts Top 3 / Top 5 / Top 10)",
         df_to_md(_fmt_df(r5["concentration"])),
         "",
-        "### 5.4 Femmes CEO en 2026 (tous régimes, `" + str(len(r5['women'])) + "` mandats)",
-        df_to_md(_fmt_df(r5["women"][["company_id", "ownership_regime", "is_masi_2026", "full_name", "accession_mode", "primary_school_name", "dominant_function_pre_ceo"]])),
+        "### 5.4 Femmes CEO en 2026 (tous régimes, `" + str(len(r5['women'])) + "` mandats) et anatomie par canal d'accession",
+        df_to_md(_fmt_df(r5["women"][["company_id", "ownership_regime", "is_masi_2026", "full_name", "accession_mode", "accession_channel", "primary_school_name", "dominant_function_pre_ceo"]])),
+        "",
+        "**Tests exacts de Fisher (`m5_women_ceos_anatomy.csv`) :**",
+        df_to_md(_fmt_df(r5["women_anatomy"][r5["women_anatomy"]["row_type"] == "fisher_test"][["masi_scope", "ownership_regime", "accession_channel", "female_rate_pct", "odds_ratio", "fisher_p"]])),
         "",
         "### 5.5 Architecture de gouvernance (entreprises actives 2026) et signaux `signals.jsonl`",
         df_to_md(_fmt_df(r5["governance"][r5["governance"]["dimension"] == "signals_by_year"])),
+        "",
+        "### 5.6 Âge à la prise de poste CEO (panel 2000–2026, `m5_age_at_appointment.csv`)",
+        "*`obs` = `start_year - birth_year` strictement observé ; `imp` = proxy en mémoire uniquement (`implied_birth_year`, borné `[18, 95]`).*",
+        df_to_md(_fmt_df(r5["age_at_appointment"])),
         "",
         "---",
         "",

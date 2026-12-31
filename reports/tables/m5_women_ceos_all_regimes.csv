@@ -1,21 +1,21 @@
-company_id,company_name,ownership_regime,sector,is_masi_2026,individual_id,full_name,accession_mode,primary_school_name,primary_school_category,dominant_function_pre_ceo,start_date
-balima,Balima,listed_private,BTP & Immobilier,true,jacqueline_mathias,Jacqueline Mathias,family_heir,,unknown,general_management,1981
-label_vie,Label'Vie Groupe,listed_private,Distribution & Agroalimentaire,true,naoual_ben_amar,Naoual Ben Amar,internal_promotion,EMI Rabat,ma_grande_ecole_ing,commercial_marketing,2022-03
-sothema,Sothema,listed_private,Santé,true,lamia_tazi,Lamia Tazi,family_heir,Université de Liège,intl_europe_other,general_management,2019-12-04
-bcp,Banque Centrale Populaire,mixed_state_private,Banque,true,naziha_belkeziz,Naziha Belkeziz,internal_promotion,Université Hassan II de Casablanca,ma_university,finance_audit,2024-11-05
-atlantic_re,Atlantic Re (ex-SCR),eep_public,Assurance,false,ouafae_mriouah,Ouafae Mriouah,internal_promotion,EMI Rabat,ma_grande_ecole_ing,finance_audit,2023-07
-fonds_mohammed_vi,Fonds Mohammed VI pour l'Investissement,eep_public,Holding diversifié,false,nezha_hayat,Nezha Hayat,state_appointment,ESSEC Business School,fr_grande_ecole_com,finance_audit,2025-05-12
-marchica_med,Marchica Med,eep_public,BTP & Immobilier,false,loubna_boutaleb,Loubna Boutaleb,state_appointment,EMI Rabat,ma_grande_ecole_ing,operations_engineering,2023-10-19
-onhym,ONHYM (Office National des Hydrocarbures et des Mines),eep_public,Énergie & Mines,false,amina_benkhadra,Amina Benkhadra,state_appointment,École des Mines de Nancy,fr_grande_ecole_ing,public_administration,2003
-srm_rabat_sale_kenitra,SRM Rabat-Salé-Kénitra,eep_public,Énergie & Mines,false,fatima_guennouni,Fatima Guennouni,state_appointment,EMI Rabat,ma_grande_ecole_ing,operations_engineering,2025-05
-srm_tanger_tetouan_al_hoceima,SRM Tanger-Tétouan-Al Hoceima,eep_public,Énergie & Mines,false,bouchra_drissi_kamili,Bouchra Drissi Kamili,state_appointment,,unknown,public_administration,2025-09
-aircelle_maroc,Safran Nacelles Morocco (ex-Aircelle),foreign_subsidiary,Industrie & Auto,false,wassima_el_moutaouakil,Wassima El Moutaouakil,internal_promotion,ENSAM Meknès,ma_grande_ecole_ing,operations_engineering,2026-04
-safran_aircraft_engine_services_morocco,Safran Aircraft Engine Services Morocco,foreign_subsidiary,Industrie & Auto,false,zahira_bouaouda,Zahira Bouaouda,internal_promotion,ISCAE,ma_grande_ecole_com,finance_audit,2024-09
-smt_tabacs,Société Marocaine des Tabacs (SMT),foreign_subsidiary,Distribution & Agroalimentaire,false,alina_vicovan,Alina Vicovan,foreign_parent_transfer,Open University Business School,intl_europe_other,general_management,2024-03
-toyota_du_maroc,Toyota du Maroc,foreign_subsidiary,Distribution & Agroalimentaire,false,salma_moukbil,Salma Moukbil,internal_promotion,Université Al Akhawayn (AUI),ma_university,commercial_marketing,2018-02
-akwa_group,Akwa Group,unlisted_family,Holding diversifié,false,soukayna_akhannouch,Soukayna Akhannouch,family_heir,,unknown,unknown,2021-10
-al_mada,Al Mada,unlisted_family,Holding diversifié,false,noufissa_kessar,Noufissa Kessar,internal_promotion,EPFL,intl_europe_other,finance_audit,2026-01-16
-diana_holding,Diana Holding,unlisted_family,Distribution & Agroalimentaire,false,rita_maria_zniber,Rita Maria Zniber,family_heir,Autodidacte,other_or_self_taught,general_management,2014-04
-laboratoires_bottu,Laboratoires Bottu,unlisted_family,Santé,false,lamia_berrada,Lamia Berrada,family_heir,Université Paris Descartes,fr_university,general_management,2007
-safari_group,Safari Group,unlisted_family,Holding diversifié,false,saida_karim_lamrani,Saïda Karim Lamrani,family_heir,,unknown,general_management,
-smeia,SMEIA,unlisted_family,Distribution & Agroalimentaire,false,saida_karim_lamrani,Saïda Karim Lamrani,family_heir,,unknown,general_management,
+company_id,company_name,ownership_regime,sector,is_masi_2026,individual_id,full_name,accession_mode,accession_channel,primary_school_name,primary_school_category,dominant_function_pre_ceo,start_date
+balima,Balima,listed_private,BTP & Immobilier,true,jacqueline_mathias,Jacqueline Mathias,family_heir,family_or_founder,,unknown,general_management,1981
+label_vie,Label'Vie Groupe,listed_private,Distribution & Agroalimentaire,true,naoual_ben_amar,Naoual Ben Amar,internal_promotion,merit_managerial,EMI Rabat,ma_grande_ecole_ing,commercial_marketing,2022-03
+sothema,Sothema,listed_private,Santé,true,lamia_tazi,Lamia Tazi,family_heir,family_or_founder,Université de Liège,intl_europe_other,general_management,2019-12-04
+bcp,Banque Centrale Populaire,mixed_state_private,Banque,true,naziha_belkeziz,Naziha Belkeziz,internal_promotion,merit_managerial,Université Hassan II de Casablanca,ma_university,finance_audit,2024-11-05
+atlantic_re,Atlantic Re (ex-SCR),eep_public,Assurance,false,ouafae_mriouah,Ouafae Mriouah,internal_promotion,merit_managerial,EMI Rabat,ma_grande_ecole_ing,finance_audit,2023-07
+fonds_mohammed_vi,Fonds Mohammed VI pour l'Investissement,eep_public,Holding diversifié,false,nezha_hayat,Nezha Hayat,state_appointment,state_appointment,ESSEC Business School,fr_grande_ecole_com,finance_audit,2025-05-12
+marchica_med,Marchica Med,eep_public,BTP & Immobilier,false,loubna_boutaleb,Loubna Boutaleb,state_appointment,state_appointment,EMI Rabat,ma_grande_ecole_ing,operations_engineering,2023-10-19
+onhym,ONHYM (Office National des Hydrocarbures et des Mines),eep_public,Énergie & Mines,false,amina_benkhadra,Amina Benkhadra,state_appointment,state_appointment,École des Mines de Nancy,fr_grande_ecole_ing,public_administration,2003
+srm_rabat_sale_kenitra,SRM Rabat-Salé-Kénitra,eep_public,Énergie & Mines,false,fatima_guennouni,Fatima Guennouni,state_appointment,state_appointment,EMI Rabat,ma_grande_ecole_ing,operations_engineering,2025-05
+srm_tanger_tetouan_al_hoceima,SRM Tanger-Tétouan-Al Hoceima,eep_public,Énergie & Mines,false,bouchra_drissi_kamili,Bouchra Drissi Kamili,state_appointment,state_appointment,,unknown,public_administration,2025-09
+aircelle_maroc,Safran Nacelles Morocco (ex-Aircelle),foreign_subsidiary,Industrie & Auto,false,wassima_el_moutaouakil,Wassima El Moutaouakil,internal_promotion,merit_managerial,ENSAM Meknès,ma_grande_ecole_ing,operations_engineering,2026-04
+safran_aircraft_engine_services_morocco,Safran Aircraft Engine Services Morocco,foreign_subsidiary,Industrie & Auto,false,zahira_bouaouda,Zahira Bouaouda,internal_promotion,merit_managerial,ISCAE,ma_grande_ecole_com,finance_audit,2024-09
+smt_tabacs,Société Marocaine des Tabacs (SMT),foreign_subsidiary,Distribution & Agroalimentaire,false,alina_vicovan,Alina Vicovan,foreign_parent_transfer,merit_managerial,Open University Business School,intl_europe_other,general_management,2024-03
+toyota_du_maroc,Toyota du Maroc,foreign_subsidiary,Distribution & Agroalimentaire,false,salma_moukbil,Salma Moukbil,internal_promotion,merit_managerial,Université Al Akhawayn (AUI),ma_university,commercial_marketing,2018-02
+akwa_group,Akwa Group,unlisted_family,Holding diversifié,false,soukayna_akhannouch,Soukayna Akhannouch,family_heir,family_or_founder,,unknown,unknown,2021-10
+al_mada,Al Mada,unlisted_family,Holding diversifié,false,noufissa_kessar,Noufissa Kessar,internal_promotion,merit_managerial,EPFL,intl_europe_other,finance_audit,2026-01-16
+diana_holding,Diana Holding,unlisted_family,Distribution & Agroalimentaire,false,rita_maria_zniber,Rita Maria Zniber,family_heir,family_or_founder,Autodidacte,other_or_self_taught,general_management,2014-04
+laboratoires_bottu,Laboratoires Bottu,unlisted_family,Santé,false,lamia_berrada,Lamia Berrada,family_heir,family_or_founder,Université Paris Descartes,fr_university,general_management,2007
+safari_group,Safari Group,unlisted_family,Holding diversifié,false,saida_karim_lamrani,Saïda Karim Lamrani,family_heir,family_or_founder,,unknown,general_management,
+smeia,SMEIA,unlisted_family,Distribution & Agroalimentaire,false,saida_karim_lamrani,Saïda Karim Lamrani,family_heir,family_or_founder,,unknown,general_management,

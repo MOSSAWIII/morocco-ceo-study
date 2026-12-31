@@ -12,3 +12,6 @@ by_start_cohort,date_inconnue,3,38,7.9,0,0,
 birth_year_summary,COMEX_N1,10,27,1970.1,15,158,1971.5
 birth_year_summary,CEO_Top25,1,14,1960.0,13,25,1968.0
 birth_year_summary,CEO_MASI,2,30,1962.1,28,81,1965.5
+cohort_grad_proxy_summary,COMEX_N1,21,61,1997.0,34,158,1999.0
+cohort_grad_proxy_summary,CEO_Top25,3,20,1987.0,17,25,1991.0
+cohort_grad_proxy_summary,CEO_MASI,7,48,1990.0,40,81,1991.0

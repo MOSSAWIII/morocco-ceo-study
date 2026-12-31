@@ -17,6 +17,72 @@ def canon_emp(raw: str) -> str:
     return re.sub(r"\s+", " ", raw).strip()
 
 
+# Deterministic parent-group consolidation map for supplementary view m4_incubators_consolidated.csv (D-40).
+# Entity-level table m4_incubator_network.csv remains strictly ungrouped.
+INCUBATOR_GROUP_MAP: dict[str, str] = {
+    "CDG": "CDG (groupe)", "CDG Capital": "CDG (groupe)", "CDG Développement": "CDG (groupe)",
+    "CDG Capital Gestion": "CDG (groupe)", "Fondation CDG": "CDG (groupe)",
+    "AUDA": "CDG (groupe)", "MEDZ": "CDG (groupe)", "CGI": "CDG (groupe)", "Fipar-Holding": "CDG (groupe)",
+    "BNP Paribas": "BNP Paribas / BMCI (groupe)", "BNP Paribas CIB": "BNP Paribas / BMCI (groupe)",
+    "BNP Paribas Suisse": "BNP Paribas / BMCI (groupe)", "BNP Paribas Personal Finance": "BNP Paribas / BMCI (groupe)",
+    "BNP Paribas El Djazaïr": "BNP Paribas / BMCI (groupe)", "Exane BNP Paribas": "BNP Paribas / BMCI (groupe)",
+    "TEB (BNP Paribas Turquie)": "BNP Paribas / BMCI (groupe)", "Banque Cortal (BNP Paribas)": "BNP Paribas / BMCI (groupe)",
+    "BMCI": "BNP Paribas / BMCI (groupe)", "BMCI Salaf": "BNP Paribas / BMCI (groupe)",
+    "Attijariwafa Bank": "Attijariwafa / Wafa (groupe)", "Wafasalaf": "Attijariwafa / Wafa (groupe)",
+    "Wafa Assurance": "Attijariwafa / Wafa (groupe)", "Wafa Immobilier": "Attijariwafa / Wafa (groupe)",
+    "Wafa IMA Assistance": "Attijariwafa / Wafa (groupe)", "Wafa Bourse": "Attijariwafa / Wafa (groupe)",
+    "Wafa Foncière": "Attijariwafa / Wafa (groupe)", "Attijariwafa Bank Egypt": "Attijariwafa / Wafa (groupe)",
+    "Attijari Bank Tunisie": "Attijariwafa / Wafa (groupe)", "CBAO (Attijariwafa bank Sénégal)": "Attijariwafa / Wafa (groupe)",
+    "Attijariwafa bank Europe (Paris)": "Attijariwafa / Wafa (groupe)",
+    "ONA": "ONA / SNI / Al Mada (groupe)", "SNI / Al Mada": "ONA / SNI / Al Mada (groupe)",
+    "Al Mada (Onapar)": "ONA / SNI / Al Mada (groupe)",
+    "Société Générale": "Société Générale (groupe)", "Société Générale Maroc": "Société Générale (groupe)",
+    "Société Générale CIB": "Société Générale (groupe)", "Société Générale Assurances": "Société Générale (groupe)",
+    "Bank of Africa": "Bank of Africa / BMCE (groupe)", "BMCE Capital": "Bank of Africa / BMCE (groupe)",
+    "OCP": "OCP (groupe)", "OCP Green Energy": "OCP (groupe)",
+    "BCP": "BCP (groupe)", "Upline Courtage (groupe BCP)": "BCP (groupe)", "BP Shore (Groupe BCP)": "BCP (groupe)",
+    "Saham Group": "Saham (groupe)", "Saham Assurance": "Saham (groupe)",
+    "Saham Finances": "Saham (groupe)", "Saham Assistance": "Saham (groupe)",
+    "LafargeHolcim": "LafargeHolcim (groupe)", "Lafarge Maroc": "LafargeHolcim (groupe)",
+    "Lafarge Turquie": "LafargeHolcim (groupe)", "LafargeHolcim Grèce": "LafargeHolcim (groupe)",
+    "LafargeHolcim Russia": "LafargeHolcim (groupe)", "Holcim Outre-Mer": "LafargeHolcim (groupe)",
+    "Holcim Liban": "LafargeHolcim (groupe)", "Holcim Azerbaïdjan": "LafargeHolcim (groupe)",
+    "TotalEnergies": "TotalEnergies (groupe)", "TotalEnergies Tunisie": "TotalEnergies (groupe)",
+    "TotalEnergies Afrique (HSE Paris)": "TotalEnergies (groupe)",
+    "Total Marketing & Services (Europe de l'Est)": "TotalEnergies (groupe)",
+    "Air Total International": "TotalEnergies (groupe)", "Total Eren": "TotalEnergies (groupe)",
+    "Groupe Castel": "Groupe Castel", "Sodibo (Groupe Castel, Burkina Faso)": "Groupe Castel",
+    "Brasseries du Burkina (Groupe Castel)": "Groupe Castel",
+    "CUCA S.A. (Groupe Castel, Angola)": "Groupe Castel", "SOBEBRA (Groupe Castel, Bénin)": "Groupe Castel",
+    "Veolia": "Veolia (groupe)", "Veolia Maroc": "Veolia (groupe)", "Veolia Transport": "Veolia (groupe)",
+    "Veolia México": "Veolia (groupe)", "Veolia Water Middle East": "Veolia (groupe)",
+    "Redal": "Veolia (groupe)", "Amendis": "Veolia (groupe)",
+    "ONE": "ONEE / ONE / ONEP", "ONEP": "ONEE / ONE / ONEP", "ONEE": "ONEE / ONE / ONEP",
+    "AXA": "AXA (groupe)", "AXA Assurance Maroc": "AXA (groupe)",
+    "AXA Global Direct": "AXA (groupe)", "AXA Direct Korea": "AXA (groupe)", "AXA XL Asia": "AXA (groupe)",
+    "Sanam Holding": "Sanam (groupe)", "Sanam Agro": "Sanam (groupe)", "Logicold (Sanam Holding)": "Sanam (groupe)",
+    "Unilever": "Unilever (groupe)", "Unilever Maghreb": "Unilever (groupe)", "Unilever Tunisie": "Unilever (groupe)",
+    "Renault": "Renault (groupe)", "Renault Espagne": "Renault (groupe)",
+    "Renault Tanger Exploitation": "Renault (groupe)", "Renault Trucks": "Renault (groupe)",
+    "PSA": "PSA / Peugeot (groupe)", "PSA Maghreb": "PSA / Peugeot (groupe)",
+    "Peugeot Algérie": "PSA / Peugeot (groupe)", "Stafim (Peugeot Tunisie)": "PSA / Peugeot (groupe)",
+    "CFG Bank": "CFG Bank (groupe)", "CFG Capital": "CFG Bank (groupe)",
+    "CFG Finance": "CFG Bank (groupe)", "CFG Gestion": "CFG Bank (groupe)",
+    "Ministère de l'Équipement": "Ministère de l'Équipement et des Transports (consolidé)",
+    "Ministère de l'Équipement et du Transport": "Ministère de l'Équipement et des Transports (consolidé)",
+    "Ministère des Transports": "Ministère de l'Équipement et des Transports (consolidé)",
+    "Ministère de l'Équipement et de l'Eau": "Ministère de l'Équipement et des Transports (consolidé)",
+}
+
+
+def map_incubator_group(emp: str) -> str:
+    if emp in INCUBATOR_GROUP_MAP:
+        return INCUBATOR_GROUP_MAP[emp]
+    if "Danone" in emp or emp == "Centrale Laitière":
+        return "Danone (groupe)"
+    return emp
+
+
 def run() -> dict:
     ensure_tables_dir()
     companies, individuals, mandates, _ = load_all()
@@ -209,6 +275,75 @@ def run() -> dict:
     df_inc = pd.DataFrame(inc_rows)
     df_inc.to_csv(TABLES_DIR / "m4_incubator_network.csv", index=False, encoding="utf-8")
 
+    # === GRAPH 2B: Consolidated parent-group incubator view (m4_incubators_consolidated.csv) ===
+    grp_indivs: dict[str, set[str]] = defaultdict(set)
+    grp_regs: dict[str, Counter] = defaultdict(Counter)
+    grp_subs: dict[str, set[str]] = defaultdict(set)
+    for emp, iids in emp_indivs.items():
+        gname = map_incubator_group(emp)
+        grp_subs[gname].add(emp)
+        grp_indivs[gname].update(iids)
+    # Recompute regime counts over deduplicated individual sets per group
+    for gname, iids in grp_indivs.items():
+        for iid in iids:
+            grp_regs[gname][ind_reg.get(iid, "unknown")] += 1
+
+    top_grps = [g for g, s in grp_indivs.items() if len(s) >= 3]
+    G_grp = nx.Graph()
+    for g in top_grps:
+        G_grp.add_node(g, count=len(grp_indivs[g]), dominant_regime=grp_regs[g].most_common(1)[0][0])
+    for i in range(len(top_grps)):
+        for j in range(i + 1, len(top_grps)):
+            g1, g2 = top_grps[i], top_grps[j]
+            shared = len(grp_indivs[g1] & grp_indivs[g2])
+            if shared >= 1:
+                G_grp.add_edge(g1, g2, weight=shared)
+
+    grp_bet = nx.betweenness_centrality(G_grp) if len(G_grp) > 2 else {}
+    grp_comm_map: dict[str, int] = {}
+    if G_grp.number_of_edges() > 0:
+        gcomms = list(nx.community.greedy_modularity_communities(G_grp, weight="weight"))
+        mod_inc_cons = nx.community.modularity(G_grp, gcomms, weight="weight")
+        for idx, cset in enumerate(sorted(gcomms, key=len, reverse=True), start=1):
+            rmix = Counter()
+            for g in cset:
+                grp_comm_map[g] = idx
+                rmix.update(grp_regs[g])
+            comm_rows.append({
+                "network": "incubator_consolidated_deg3",
+                "community_id": idx,
+                "n_nodes": len(cset),
+                "dominant_regime": rmix.most_common(1)[0][0],
+                "regime_mix": ";".join(f"{k}:{v}" for k, v in rmix.most_common(5)),
+                "sample_nodes": ";".join(sorted(cset, key=lambda x: -len(grp_indivs[x]))[:10]),
+            })
+    else:
+        mod_inc_cons = math.nan
+
+    inc_cons_rows = []
+    for g in sorted(grp_indivs.keys(), key=lambda x: -len(grp_indivs[x])):
+        cnt = len(grp_indivs[g])
+        probs = [v / cnt for v in grp_regs[g].values()]
+        ent = abs(-sum(p * math.log(p) for p in probs if p > 0))
+        if ent < 1e-12:
+            ent = 0.0
+        subs_sorted = sorted(grp_subs[g])
+        inc_cons_rows.append({
+            "incubator_group": g,
+            "n_alumni": cnt,
+            "n_regimes_reached": len(grp_regs[g]),
+            "regime_entropy": round(ent, 3),
+            "dominant_regime": grp_regs[g].most_common(1)[0][0],
+            "regime_breakdown": ";".join(f"{k}:{v}" for k, v in grp_regs[g].most_common()),
+            "proj_degree": G_grp.degree(g) if G_grp.has_node(g) else 0,
+            "proj_betweenness": round(grp_bet.get(g, 0.0), 4),
+            "community_id": grp_comm_map.get(g, 0),
+            "n_sub_entities": len(subs_sorted),
+            "sub_entities": ";".join(subs_sorted),
+        })
+    df_inc_cons = pd.DataFrame(inc_cons_rows)
+    df_inc_cons.to_csv(TABLES_DIR / "m4_incubators_consolidated.csv", index=False, encoding="utf-8")
+
     df_comms = pd.DataFrame(comm_rows)
     df_comms.to_csv(TABLES_DIR / "m4_communities.csv", index=False, encoding="utf-8")
 
@@ -226,12 +361,17 @@ def run() -> dict:
         "total_transitions": tot_trans,
         "n_indivs_with_pke": n_indivs_with_pke,
         "n_distinct_incubators": len(emp_indivs),
+        "n_distinct_groups": len(grp_indivs),
         "inc_proj_nodes": G_emp.number_of_nodes(),
         "inc_proj_edges": G_emp.number_of_edges(),
         "inc_modularity": round(float(mod_inc), 3) if math.isfinite(mod_inc) else math.nan,
+        "inc_cons_nodes": G_grp.number_of_nodes(),
+        "inc_cons_edges": G_grp.number_of_edges(),
+        "inc_cons_modularity": round(float(mod_inc_cons), 3) if math.isfinite(mod_inc_cons) else math.nan,
         "top_rd": df_rd.head(12),
         "transitions": df_tm,
         "top_incubators": df_inc.head(18),
+        "top_incubators_consolidated": df_inc_cons.head(18),
         "communities": df_comms,
     }
 

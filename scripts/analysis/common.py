@@ -73,6 +73,18 @@ def load_all() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, list[dict]]:
     companies["cluster_id"] = companies["company_id"].str.strip().map(_resolve_root)
 
     individuals["birth_year_num"] = pd.to_numeric(individuals["birth_year"], errors="coerce")
+    individuals["graduation_year_num"] = pd.to_numeric(individuals["graduation_year"], errors="coerce")
+    # In-memory generational proxies ONLY (never written back to CSVs — D-39 / D-40)
+    individuals["cohort_grad_proxy"] = np.where(
+        individuals["graduation_year_num"].notna(),
+        individuals["graduation_year_num"],
+        individuals["birth_year_num"] + 23.0,
+    )
+    individuals["implied_birth_year"] = np.where(
+        individuals["birth_year_num"].notna(),
+        individuals["birth_year_num"],
+        individuals["graduation_year_num"] - 23.0,
+    )
     individuals["score10"] = pd.to_numeric(individuals["data_completeness_score"], errors="coerce")
     individuals["school_bucket"] = individuals["primary_school_category"].map(school_bucket)
     individuals["is_fr_ge"] = individuals["primary_school_category"].isin(["fr_grande_ecole_ing", "fr_grande_ecole_com"])
@@ -100,6 +112,18 @@ def load_all() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, list[dict]]:
 def build_merged(companies: pd.DataFrame, individuals: pd.DataFrame, mandates: pd.DataFrame) -> pd.DataFrame:
     df = mandates.merge(companies, on="company_id", how="left", suffixes=("", "_comp"))
     df = df.merge(individuals, on="individual_id", how="left", suffixes=("", "_ind"))
+    age_obs = np.where(
+        df["start_year"].notna() & df["birth_year_num"].notna(),
+        df["start_year"] - df["birth_year_num"],
+        np.nan,
+    )
+    age_imp = np.where(
+        df["start_year"].notna() & df["implied_birth_year"].notna(),
+        df["start_year"] - df["implied_birth_year"],
+        np.nan,
+    )
+    df["age_at_start_obs"] = np.where((age_obs >= 18) & (age_obs <= 95), age_obs, np.nan)
+    df["age_at_start_imp"] = np.where((age_imp >= 18) & (age_imp <= 95), age_imp, np.nan)
     return df
 
 
