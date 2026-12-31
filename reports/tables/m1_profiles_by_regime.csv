@@ -1,8 +1,8 @@
 ownership_regime,stratum_type,n_mandates,n_unique_ceos,school_cov_n,school_cov_pct,fr_ge_pct,fr_ge_n,fr_ge_ci_lo,fr_ge_ci_hi,ma_ge_pct,ma_ge_n,ma_ge_ci_lo,ma_ge_ci_hi,acc_cov_n,family_or_founder_pct,state_appointment_pct,foreign_transfer_pct,ops_eng_pct,ops_eng_cov_n,public_stint_pct,public_stint_cov_n,consulting_ib_pct,consulting_ib_cov_n,intl_career_pct,intl_career_cov_n,female_pct,female_n,mean_score10
-listed_private,main_test,66,64,58,87.9,43.1,25,31.2,55.9,17.2,10,9.6,28.9,65,46.2,0.0,4.6,18.2,66,19.4,62,10.0,60,57.1,49,4.5,3,0.92
+listed_private,main_test,66,64,57,86.4,43.9,25,31.8,56.7,15.8,9,8.5,27.4,65,46.2,0.0,4.6,18.2,66,19.4,62,10.0,60,57.1,49,4.5,3,0.92
 eep_public,main_test,40,40,34,85.0,38.2,13,23.9,55.0,41.2,14,26.4,57.8,40,0.0,92.5,0.0,32.5,40,90.0,40,17.6,34,45.2,31,15.0,6,0.92
 unlisted_family,main_test,60,59,34,56.7,50.0,17,34.1,65.9,11.8,4,4.7,26.6,54,63.0,0.0,0.0,12.2,49,20.5,39,11.1,36,70.0,30,10.0,6,0.69
-foreign_subsidiary,main_test,54,52,39,72.2,48.7,19,33.9,63.8,10.3,4,4.1,23.6,45,2.2,2.2,37.8,38.9,54,35.3,17,20.0,15,97.3,37,7.4,4,0.7
+foreign_subsidiary,main_test,54,52,39,72.2,48.7,19,33.9,63.8,10.3,4,4.1,23.6,45,2.2,2.2,37.8,38.9,54,35.0,20,22.2,18,94.7,38,7.4,4,0.71
 mixed_state_private,small_descriptive,3,3,1,33.3,0.0,0,0.0,79.3,0.0,0,0.0,79.3,3,0.0,0.0,0.0,33.3,3,50.0,2,100.0,1,0.0,1,33.3,1,0.6
-mutual_or_cooperative,small_descriptive,4,4,2,50.0,0.0,0,0.0,65.8,0.0,0,0.0,65.8,3,0.0,0.0,0.0,0.0,4,50.0,2,33.3,3,0.0,1,0.0,0,0.65
-ALL,all,227,219,168,74.0,44.0,74,36.8,51.6,19.0,32,13.8,25.7,210,31.0,18.1,9.5,24.5,216,39.5,162,14.1,149,66.4,149,8.8,20,0.8
+mutual_or_cooperative,small_descriptive,4,4,2,50.0,0.0,0,0.0,65.8,0.0,0,0.0,65.8,3,0.0,33.3,0.0,0.0,4,50.0,2,66.7,3,0.0,1,0.0,0,0.65
+ALL,all,227,219,167,73.6,44.3,74,37.0,51.9,18.6,31,13.4,25.1,210,31.0,18.6,9.5,24.5,216,39.4,165,15.1,152,66.0,150,8.8,20,0.8

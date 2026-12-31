@@ -241,6 +241,20 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
   5. **Correction faux positif `TODO` dans `check_source()`** : recherche par mot entier (`\bTODO\b`) pour ne pas bloquer l'URL légitime `leseco.ma/...mastodontes...`.
 - **Justification** : Porter la base au standard de publication académique avant l'arbitrage des figures finales et la rédaction du working paper (Task Packet 6).
 
+---
+
+## 2026-12-31 — Audit contradictoire Ground Truth et variable générationnelle (Task Packet 5D)
+
+### D-38 : Protocole d'audit contradictoire Ground Truth (`n = 80`) et extension `consulting_or_ib_stint`
+- **Décision** : Réaliser un audit factuel contradictoire sur les sources primaires effectives (relecture des **56 PDF AMMC locaux**, pages officielles, presse économique et contre-vérification indépendante) sur **100 % du `CEO Top 25 MASI`** (`n = 25`) et un **échantillon aléatoire stratifié reproductible** (`SEED = 20261231`, `n = 55` : `18` `COMEX_N1`, `10` `CEO MASI hors Top 25`, `8` `EEP 2026`, `11` `CEO Hist 2000–2025`, `8` `Non coté / Filiales étrangères 2026`). Taxonomie stricte : `VERIFIED_OK`, `MINOR_ERROR`, `MAJOR_ERROR`, `UNVERIFIABLE_OPAQUE`.
+- **Extension adaptative (Vague 2)** : la Vague 1 ayant révélé `2` faux positifs `consulting_or_ib_stint = true` sur du conseil RH/juridique (`DIORH`, `Artémis Conseil`), l'audit a été étendu aux **`32` autres `COMEX_N1`** codés `true` (`40/40` couverts au total) → **`7` faux positifs `true → false` corrigés** (`fedoua_ikkez`, `imane_belmejdoub`, `mohamed_lahlou_alliances`, `adil_bouya`, `samir_mezine`, `houda_chafil`, `yasmine_tabet_derraz`). Plus purge de l'homonymie `kenza_sefrioui` (`addoha`), et corrections majeures d'écoles sur `redouan_bayed` (`m2m_group`), `gilles_fromageot` (`axa_assurance_maroc`), `amjad_hebbazi` (`akdital`), `amine_cherrat` (`holcim_maroc`) et `najib_hakim_belmaachi` (`disway`/`mutandis`), et de fonction sur `khalid_nasr` (`bank_of_africa`).
+- **Justification** : Mesurer objectivement le taux d'erreur factuelle résiduel avant les stress-tests économétriques et le working paper, et éviter que des sur-codages `consulting_or_ib_stint` ne gonflent artificiellement le paradoxe conseil/IB.
+
+### D-39 : Ajout de `graduation_year` et règles anti-interpolation générationnelles
+- **Décision** : Ajouter la colonne `graduation_year` (`YYYY` `1935–2026` ou `""`, **diplôme principal uniquement** dans `primary_school_name`, jamais un MBA tardif, jamais l'année d'entrée type `X1982`, jamais renseignée pour `Autodidacte`) dans `data/individuals.csv` juste après `primary_study_country`, ainsi que dans `docs/codebook.md`. Enrichir conjointement `birth_year` et `graduation_year` à partir des seuls faits publics sourcés (grades A/B ; les âges DR AMMC ambigus ±1 an sont conservés uniquement en notes lorsque non ancrés). Maintenir le score `data_completeness_score` sur les 10 critères historiques pour comparabilité inter-packets.
+- **Contrôles bloquants ajoutés** : **#24 `[GRADUATION_YEAR]`** et **#25 `[AGE_DIPLOME_INCOHERENT]`** (`18 <= graduation_year - birth_year <= 45`) dans `scripts/validate_data.py` (`25` contrôles actifs). Les proxies générationnels combinés (`grad_or_birth_plus23 = graduation_year` sinon `birth_year + 23`) sont **strictement calculés en mémoire** dans les scripts d'analyse et jamais stockés dans les CSV.
+- **Justification** : Permettre de tester rigoureusement l'effet de génération dans le passage N-1 → CEO et entre diplômés marocains (`ma_ge`) et français (`fr_ge`) sans aucune donnée estimée dans le jeu de données source.
+
 
 
 

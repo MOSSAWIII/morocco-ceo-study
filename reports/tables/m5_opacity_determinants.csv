@@ -1,7 +1,7 @@
 dimension,group,n,neg_conf_n,neg_conf_pct,school_known_pct
 ownership_regime,eep_public,40,6,15.0,85.0
 ownership_regime,foreign_subsidiary,54,15,27.8,72.2
-ownership_regime,listed_private,66,8,12.1,87.9
+ownership_regime,listed_private,66,8,12.1,86.4
 ownership_regime,mixed_state_private,3,2,66.7,33.3
 ownership_regime,mutual_or_cooperative,4,2,50.0,50.0
 ownership_regime,unlisted_family,60,25,41.7,56.7
@@ -12,7 +12,7 @@ sector,Distribution & Agroalimentaire,48,16,33.3,64.6
 sector,Holding diversifié,15,2,13.3,86.7
 sector,Industrie & Auto,27,9,33.3,66.7
 sector,Santé,9,1,11.1,88.9
-sector,Tech & Services,17,4,23.5,76.5
+sector,Tech & Services,17,4,23.5,70.6
 sector,Transport & Logistique,12,1,8.3,91.7
 sector,Télécoms,5,0,0.0,100.0
 sector,Énergie & Mines,36,14,38.9,61.1

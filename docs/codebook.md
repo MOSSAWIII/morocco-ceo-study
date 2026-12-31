@@ -77,6 +77,7 @@ Un enregistrement par dirigeant exécutif unique (une même personne dirigeant p
 | `primary_school_name` | texte | Nom normalisé ou `""` | Établissement principal de formation initiale. |
 | `primary_school_category` | énumération | `fr_grande_ecole_ing`, `fr_grande_ecole_com`, `fr_university`, `ma_grande_ecole_ing`, `ma_grande_ecole_com`, `ma_university`, `intl_north_america`, `intl_europe_other`, `other_or_self_taught`, `unknown` | Catégorie standardisée d'établissement supérieur principal. |
 | `primary_study_country` | code ISO-2 ou `unknown` | `MA`, `FR`, `US`, `CA`, `GB`, `CH`, `ES`, `DE`, etc., ou `unknown` | Pays de la formation supérieure principale. |
+| `graduation_year` | entier ou `""` | `1935`–`2026` ou `""` | Année d'obtention du diplôme **principal** (`primary_school_name`) uniquement si sourcée publiquement (jamais un MBA tardif, jamais estimée ni renseignée pour `Autodidacte` ; écart `18–45` ans vérifié si `birth_year` est connu). |
 | `secondary_degree_or_mba` | texte | Libre ou `""` | MBA, Executive Education, second diplôme ou doctorat complémentaire sourcé. |
 | `high_school_type` | énumération | `mission_fr`, `public_ma`, `private_ma`, `foreign`, `unknown` | Type de lycée (uniquement si sourcé publiquement). |
 | `public_sector_stint` | trivalent | `true`, `false`, `unknown` | Passage documenté dans la haute fonction publique, un cabinet ministériel ou un EEP. |

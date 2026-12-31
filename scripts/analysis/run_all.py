@@ -131,7 +131,7 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict) -> str:
     lines = [
         "# Analyse quantitative, tests économétriques et réseaux — Task Packet 5 (`morocco-ceo-study`)",
         "",
-        "**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5C (données canonisées et validées, 0 erreur)  ",
+        "**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5D (Ground Truth vérifié + variable générationnelle, 0 erreur)  ",
         "**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 21 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*",
         "",
         "---",

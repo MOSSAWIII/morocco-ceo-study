@@ -21,6 +21,12 @@ Contrôles :
 17. Trous chronologiques >= 2 ans dans le panel 2000-2026 (avertissement hors [VACANCE_DOCUMENTEE] / [GAP_DOCUMENTE]).
 18. Cohérence âge à la prise de poste (erreur bloquante si < 18 ou > 95 ans).
 19. Cohérence gouvernance / titre / régime (erreur bloquante sur contradiction flagrante).
+20. Canonisation écoles (#20 [ECOLE_CANON]).
+21. Canonisation employeurs antérieurs (#21 [EMPLOYEUR_CANON]).
+22. Tri ISO-2 des doubles nationalités (#22 [NATIONALITE_CANON]).
+23. Chevauchements stricts CEO (#23 [CHEVAUCHEMENT_STRICT_CEO]).
+24. Format et plage de graduation_year (#24 [GRADUATION_YEAR], interdit sur Autodidacte).
+25. Cohérence générationnelle birth_year / graduation_year (18 à 45 ans, #25 [AGE_DIPLOME_INCOHERENT]).
 """
 
 from __future__ import annotations
@@ -53,7 +59,7 @@ EXPECTED_HEADERS = {
     "individuals.csv": [
         "individual_id", "full_name", "gender", "birth_year", "nationality",
         "primary_degree_level", "primary_school_name", "primary_school_category",
-        "primary_study_country", "secondary_degree_or_mba", "high_school_type",
+        "primary_study_country", "graduation_year", "secondary_degree_or_mba", "high_school_type",
         "public_sector_stint", "consulting_or_ib_stint", "international_career",
         "dominant_function_pre_ceo", "prior_key_employers", "data_completeness_score",
         "source_urls", "notes",
@@ -332,6 +338,16 @@ def validate_individuals(
         byr = row["birth_year"].strip()
         if byr and (not re.match(r"^\d{4}$", byr) or not (1910 <= int(byr) <= 2005)):
             errors.append(f"[individuals.csv L{idx}] ({iid}) birth_year='{byr}' invalide")
+        gyr = row["graduation_year"].strip()
+        if gyr:
+            if not re.match(r"^\d{4}$", gyr) or not (1935 <= int(gyr) <= 2026):
+                errors.append(f"[GRADUATION_YEAR] ({iid}) graduation_year='{gyr}' invalide")
+            elif row["primary_school_name"].strip() == "Autodidacte" or row["primary_school_category"] == "other_or_self_taught":
+                errors.append(f"[GRADUATION_YEAR] ({iid}) graduation_year='{gyr}' interdit pour Autodidacte / other_or_self_taught")
+            elif byr and re.match(r"^\d{4}$", byr):
+                gap = int(gyr) - int(byr)
+                if gap < 18 or gap > 45:
+                    errors.append(f"[AGE_DIPLOME_INCOHERENT] ({iid}) birth_year={byr}, graduation_year={gyr} (écart={gap} ans)")
         nat = row["nationality"].strip()
         if not nat:
             errors.append(f"[individuals.csv L{idx}] ({iid}) nationality vide")
