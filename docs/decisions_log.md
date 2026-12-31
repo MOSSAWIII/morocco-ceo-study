@@ -188,6 +188,23 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
 - **Levée de `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]`** : toute fiche précédemment marquée comme sans biographie publique dont `primary_school_category` est désormais renseignée voit son marqueur retiré automatiquement et proprement de `notes` (**12 fiches débloquées**). Le contrôle bloquant #14 (`[EMPLOYEUR_COURANT_DANS_PRIOR]`) reste maintenu à `0` erreur.
 - **Justification** : Distinguer rigoureusement l'absence d'accès aux documents primaires (AMMC, arabe, alumni) de l'opacité biographique structurelle réelle (groupes familiaux non cotés, filiales étrangères discrètes, émetteurs MASI ne publiant pas de CV COMEX dans leurs RFA).
 
+---
+
+## 2026-12-31 — Méthodologie quantitative, économétrique et réseaux (Task Packet 5)
+
+### D-29 : Dates partielles, survie Kaplan-Meier et panel à périmètre constant
+- **Décision** : Pour les durées de mandat, imputer les dates partielles au milieu de la période (`YYYY-MM` → jour 15, `YYYY` → 1er juillet), censurer à droite les mandats courants au `2026-12-30` (borne inférieure `0,08` an), et doubler chaque estimation Kaplan-Meier / log-rank Mantel-Haenszel d'un contrôle de sensibilité restreint aux entrants `start_year >= 2000` (neutralisation de la troncature gauche). Pour contrôler l'effet de composition (SRM 2024–2025, créations/IPO récentes), doubler toutes les tendances par cohorte d'un sous-panel à périmètre constant défini par les **109 entreprises** actives dès `earliest_start <= 2007`.
+- **Justification** : Garantir que les hausses observées (percée des grandes écoles marocaines, conseil/IB, féminisation) et les écarts de survie ne sont pas des artefacts de nouvelles entités ou de troncature gauche.
+
+### D-30 : Spécifications économétriques du passage N-1 → CEO
+- **Décision** : Utiliser systématiquement **trois spécifications** : **Spec A** appariée (`25` CEO Top 25 vs `159` `COMEX_N1`), **Spec B** élargie (`81` mandats CEO MASI vs `159` `COMEX_N1`, erreurs standards clusterisées par `parent_group_id`), et **Spec C** de robustesse hors `sonasid` et `cosumar` (`23` CEO vs `141` N-1 à 82,3 % de couverture école). Adopter la **régression logistique pénalisée de Firth** (prior de Jeffreys, Newton-Raphson avec step-halving et p-values par test du rapport de vraisemblance pénalisé PLRT, implémentée dans `scripts/analysis/common.py`) afin de traiter proprement la séparation complète (`legal_hr = 0 %` chez les CEO) et la faible taille d'échantillon, doublée d'un **LPM à effets fixes entreprise**. Dans le duel actionnariat vs secteur (Module 1), traiter les très petites strates (`mixed_state_private` `n=3`, `mutual_or_cooperative` `n=4`) à part et regrouper les secteurs `< 10` observations pour éviter le surajustement.
+- **Justification** : Assurer des estimations convergentes, non biaisées par la séparation quasi-complète et transparentes sur la perte de puissance en multivarié.
+
+### D-31 : Analyse de réseaux (`networkx`) sur données nettoyées
+- **Décision** : Construire deux graphes distincts avec `networkx` (`3.6.1`) : (1) le graphe de circulation inter-entreprises des **40 dirigeants multi-mandats** (2000–2026) — projection non orientée pondérée, graphe orienté des transitions chronologiques, assortativité par régime et détection de communautés par modularité gloutonne — et (2) le graphe biparti des employeurs antérieurs nettoyés (`prior_key_employers`, `441` individus, `753` employeurs normalisés à la marge pour l'analyse réseau) avec projection sur les incubateurs de degré ≥ 3.
+- **Justification** : Mesurer de façon reproductible le degré d'intégration vs de cloisonnement (public/EEP, holdings/banques privées, multinationales) sans contamination par les auto-références corrigées au Packet 4B.
+
+
 
 
 

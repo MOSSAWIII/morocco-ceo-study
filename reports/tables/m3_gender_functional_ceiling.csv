@@ -1,0 +1,8 @@
+function,n1_total,n1_female,n1_female_pct,share_of_n1_women_pct,ceo_masi_2026_n,ceo_masi_2026_share_pct,ceo_masi_hist_n,ceo_masi_hist_share_pct,ceo_masi_hist_female_n
+legal_hr,23,12,52.2,32.4,0,0.0,1,0.5,0
+strategy_consulting,12,4,33.3,10.8,3,3.7,6,2.8,0
+commercial_marketing,32,8,25.0,21.6,4,4.9,9,4.2,1
+operations_engineering,46,8,17.4,21.6,15,18.5,35,16.2,0
+finance_audit,32,4,12.5,10.8,15,18.5,35,16.2,3
+general_management,14,1,7.1,2.7,25,30.9,92,42.6,3
+PIPELINE_COUNTERFACTUAL,159,37,23.3,12.3,81,4.9,216,82.5,7
