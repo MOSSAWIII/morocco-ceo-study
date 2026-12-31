@@ -304,6 +304,18 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
 - **Invariants vivants ajoutés dans `tests/test_data_invariants.py`** : durcissement symétrique de `CONS_KW_RE`, `L1_INTL_WORK_VS_STUDY` (`SOFT`), `L1_NEG_CONF_CONTRADICTION` (`HARD`), `L2_STALE_DEPARTURE_URL_CLUE` (`SOFT`), et `L5_AGING_MECHANISM_TABLE` (`HARD`). Registre `data/invariant_exceptions.json` ramené de `24` à `18` exceptions.
 - **Justification** : Établir de manière causale/descriptive si le vieillissement est un artefact de mesure ou un vrai allongement des filières internes (`M3 OLS` : `+2,20` ans/décennie, `p = 0,011`, partiellement masqué par les Grandes Écoles marocaines à `-3,55` ans, `p = 0,029`) et pérenniser chaque nouvelle classe d'erreur détectée en 5G.
 
+---
+
+## 2026-12-31 — Audit forensique profond de la chaîne de preuve URLs → Contenu → Données (Task Packet 5H)
+
+### D-45 : Validation stricte au niveau de chaque token d'URL, purge des classements génériques et vérification nominative HTML/PDF
+- **Décision** : Passer d'une validation de lien profond `any(is_deep_url)` à **`all(is_deep_url)`** sur les 3 tables CSV (contrôle `#26 URL_PROFONDE_STRICT` / `URL_DUPLIQUEE` dans `scripts/validate_data.py` et `L1_ALL_URLS_VALID_DEEP` dans `tests/test_data_invariants.py`), interdire les classements génériques (`les500.ma/classement/`, `maroc1000.net/Ordre-chiffre-d'affaires`, `casablanca-bourse.com/live-market/`, etc.) sur `individuals.csv` et `mandates.csv` (`L1_NO_GENERIC_RANKING_FOR_PERSON`), et signaler tout annuaire (`kerix.net`, `charika.ma`, `telecontact.ma`) sur un mandat `MASI` ou `EEP` (`L2_NO_DIRECTORY_ON_CORE`).
+- **Résultats clés de l'audit contenu (1 010 URLs profondes + 182 PDF extraits localement via PyMuPDF)** :
+  - **Hygiène URL** : `357` homepages nues (`151` uniques), `2` tokens malformés (`c3794558`, `default`), `8` classements génériques dans `individuals.csv`/`mandates.csv`, `3` liens `HTTP 404` (`mostafa_terrab`, `sofa`, `tractafric_motors`) et les 3 seuls MASI/EEP sur annuaire dans `companies.csv` (`disway`, `loterie_nationale`, `mdjs`) entièrement purgés ou remplacés par des URLs profondes nominatives vérifiées.
+  - **Corrections métier & réserves** : `eric_gosse` (`graduation_year = 1988`), `taqa_morocco_said_el_mamouni_comex_n1` (`start_date = 2021-12-22`), `groupe_renault_maroc_mohamed_bachiri_ceo` (`start_date = 2021-12-01`), `loterie_nationale_mohamed_soulaimani_2012_ceo` (`Mohammed Sulaimani`, `start_date = 2012-03-02`), `okay_energy_mouhand_outkhouya_ceo` (`Président-Directeur Général`), `onee_ali_fassi_fihri_2012_ceo` (`04/10/2012`), `tgcc_meryem_nazih_cherkaoui_comex_n1` confirmée active via `tgcc.ma/groupe/gouvernance/`, `cfg_bank` (`16` mandats) basculée sur le miroir officiel AMMC `DR_CFG BANK_022_2026.pdf`, `wafa_assurance` (`5/5`) confirmée live, `onhym` (transformation SONHYM loi `56.24` consignée dans `signals.jsonl`).
+  - **Réserve transparente** : 3 membres `COMEX_N1` absents des organes publiés 2025–2026 mais sans date publique de départ sont marqués `[AUDIT_5H_UNCLEAR_COMEX]` (`cih_bank_tarik_charkaoui_comex_n1`, `lesieur_cristal_yasmine_tabet_derraz_comex_n1`, `cfg_bank_zineb_baiz_comex_n1`) et détachés des PDF qui les omettent.
+- **Justification** : Garantir une traçabilité vérifiable de bout en bout (lien → texte extrait → donnée codée) sans aucune page d'accueil parasite ni attribution fictive avant le Task Packet 6.
+
 
 
 

@@ -12,7 +12,7 @@
 - **Percée des Grandes Écoles marocaines** — panel complet (`CA p = <0,001`, `OR/décennie = 1,68`, `p cluster = 0,003`) vs périmètre constant pré-2008 (`CA p = 0,003`, `OR/décennie = 1,49`, `p cluster = 0,024`).
 - **Hausse du passage conseil / IB chez les CEO** — panel complet (`CA p = 0,003`, `OR/décennie = 1,80`, `p cluster = <0,001`) vs périmètre constant pré-2008 (`CA p = 0,006`, `OR/décennie = 1,86`, `p cluster = <0,001`).
 - **La longévité du mandat dépend fortement du mode d'accession** : test log-rank 4 groupes (`chi2 = 87,02`, `p = <0,001` sur tous mandats datés ; `chi2 = 40,77`, `p = <0,001` sur entrants `>= 2000`).
-- **Écarts de survie par régime de propriété (3 régimes)** : `chi2 = 38,47`, `p = <0,001` (tous mandats datés) vs `chi2 = 20,46`, `p = <0,001` (contrôle sans troncature gauche `>= 2000`).
+- **Écarts de survie par régime de propriété (3 régimes)** : `chi2 = 38,44`, `p = <0,001` (tous mandats datés) vs `chi2 = 20,45`, `p = <0,001` (contrôle sans troncature gauche `>= 2000`).
 - **Écart Grande École marocaine (CEO vs N-1)** : Top 25 CEO `4,0 %` vs N-1 `31,4 %` — Fisher `p = 0,005` (Spec A appariée), `p = 0,005` (Spec B MASI élargi), `p = 0,008` (Spec C hors `sonasid`/`cosumar`).
 - **Exclusion de `legal_hr` au poste de CEO** : Top 25 CEO `0,0 %` vs N-1 `14,6 %` — Fisher `p = 0,048` (Spec A appariée), `p = <0,001` (Spec B MASI élargi), `p = 0,046` (Spec C hors `sonasid`/`cosumar`).
 - **Effet multivarié Firth `ma_ge` (Spec A)** : `OR = 0,12`, `p PLRT = 0,004`.
@@ -31,7 +31,7 @@
 - **L'opacité biographique dépend du régime, pas de la taille** : la corrélation de Spearman entre `log10(CA)` et `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]` est non significative (`rho = -0,065`, `p = 0,390`), de même que celle avec `moniste_dissocie` (`rho = 0,124`, `p = 0,101`).
 - **Réseau des élites : forte homophilie de circulation, fort ancrage dans quelques incubateurs** : parmi les **`43`** dirigeants multi-mandats, **`61,5 %`** des `52` transitions chronologiques restent dans le même régime de propriété (assortativité `r = 0,297`, modularité `Q = 0,817`), et le graphe projeté des `734` employeurs antérieurs nettoyés présente une modularité `Q = 0,443`.
 - **Re-concentration scolaire plutôt que diversification (2000–2026)** : sur le panel, l'indice HHI des écoles passe de `611` (`2000–2007`, dominée par Ponts/X/Mines Paris) à **`737`** (`2021–2026`, polarisée autour d'EMI Rabat et CentraleSupélec).
-- **Effet architecture de gouvernance** : sur `231` entreprises actives en 2026, le modèle **`moniste_dissocie`** domine (`98`), devant **`moniste_cumule`** (`80`), tandis que le modèle **`dualiste`** devient résiduel (`15` sociétés actives) après les bascules documentées dans `signals.jsonl` (`201` signaux).
+- **Effet architecture de gouvernance** : sur `231` entreprises actives en 2026, le modèle **`moniste_dissocie`** domine (`98`), devant **`moniste_cumule`** (`80`), tandis que le modèle **`dualiste`** devient résiduel (`15` sociétés actives) après les bascules documentées dans `signals.jsonl` (`206` signaux).
 
 ---
 
@@ -171,13 +171,13 @@
 **Tests log-rank Mantel-Haenszel :**
 | sample | factor | comparison | n | chi2 | dof | p_value |
 |---|---|---|---|---|---|---|
-| all_dated_panel | ownership_regime_3main | listed_private vs eep_public vs foreign_subsidiary | 376 | 38,5 | 2 | <0,001 |
-| all_dated_panel | ownership_regime_pair | listed_private vs eep_public | 299 | 15,2 | 1 | <0,001 |
+| all_dated_panel | ownership_regime_3main | listed_private vs eep_public vs foreign_subsidiary | 376 | 38,4 | 2 | <0,001 |
+| all_dated_panel | ownership_regime_pair | listed_private vs eep_public | 299 | 15,1 | 1 | <0,001 |
 | all_dated_panel | ownership_regime_pair | listed_private vs foreign_subsidiary | 250 | 33,2 | 1 | <0,001 |
 | all_dated_panel | ownership_regime_pair | eep_public vs foreign_subsidiary | 203 | 4,31 | 1 | 0,038 |
 | all_dated_panel | accession_group_4way | 4 grouped accession modes | 382 | 87,0 | 3 | <0,001 |
 | entrants_2000_plus | ownership_regime_3main | listed_private vs eep_public vs foreign_subsidiary | 311 | 20,5 | 2 | <0,001 |
-| entrants_2000_plus | ownership_regime_pair | listed_private vs eep_public | 243 | 0,24 | 1 | 0,627 |
+| entrants_2000_plus | ownership_regime_pair | listed_private vs eep_public | 243 | 0,23 | 1 | 0,632 |
 | entrants_2000_plus | ownership_regime_pair | listed_private vs foreign_subsidiary | 202 | 18,5 | 1 | <0,001 |
 | entrants_2000_plus | ownership_regime_pair | eep_public vs foreign_subsidiary | 177 | 12,3 | 1 | <0,001 |
 | entrants_2000_plus | accession_group_4way | 4 grouped accession modes | 320 | 40,8 | 3 | <0,001 |
@@ -356,9 +356,9 @@
 | BNP Paribas | 11 | 4 | 1,16 | listed_private | 0,02 | 1 |
 | Crédit du Maroc | 10 | 3 | 0,90 | eep_public | 0,05 | 1 |
 | Bank of Africa | 10 | 5 | 1,42 | listed_private | 0,05 | 1 |
-| BCP | 8 | 4 | 1,25 | mixed_state_private | 0,00 | 5 |
-| Royal Air Maroc | 8 | 3 | 0,97 | eep_public | 0,02 | 5 |
-| Ministère de l'Intérieur | 8 | 1 | 0,00 | eep_public | 0,01 | 6 |
+| BCP | 8 | 4 | 1,25 | mixed_state_private | 0,00 | 6 |
+| Royal Air Maroc | 8 | 3 | 0,97 | eep_public | 0,02 | 6 |
+| Ministère de l'Intérieur | 8 | 1 | 0,00 | eep_public | 0,01 | 5 |
 | CFG Bank | 7 | 4 | 1,15 | listed_private | 0,04 | 3 |
 | Ministère du Commerce et de l'Industrie | 7 | 2 | 0,60 | eep_public | 0,02 | 2 |
 | LafargeHolcim | 7 | 4 | 1,28 | foreign_subsidiary | 0,00 | 3 |
@@ -386,12 +386,12 @@
 ### 4.4 Communautés détectées (modularité gloutonne)
 | network | community_id | n_nodes | dominant_regime | regime_mix | sample_nodes |
 |---|---|---|---|---|---|
-| revolving_door_ceo | 1 | 10 | listed_private | listed_private:4;foreign_subsidiary:3;eep_public:3 | branoma;cih_bank;cosumar;credit_agricole_du_maroc;lesieur_cristal;managem;ocp_group;ona;sbm;smi |
-| revolving_door_ceo | 2 | 5 | foreign_subsidiary | foreign_subsidiary:2;listed_private:1;eep_public:1;unlisted_family:1 | allianz_maroc;cnia_saada;cnss;saham_group;sanlam_maroc |
-| revolving_door_ceo | 3 | 4 | listed_private | listed_private:2;foreign_subsidiary:1;mixed_state_private:1 | centrale_danone;cmt;maroc_leasing;wafa_assurance |
+| revolving_door_ceo | 1 | 10 | listed_private | listed_private:4;eep_public:3;foreign_subsidiary:3 | branoma;cih_bank;cosumar;credit_agricole_du_maroc;lesieur_cristal;managem;ocp_group;ona;sbm;smi |
+| revolving_door_ceo | 2 | 5 | foreign_subsidiary | foreign_subsidiary:2;eep_public:1;listed_private:1;unlisted_family:1 | allianz_maroc;cnia_saada;cnss;saham_group;sanlam_maroc |
+| revolving_door_ceo | 3 | 4 | listed_private | listed_private:2;mixed_state_private:1;foreign_subsidiary:1 | centrale_danone;cmt;maroc_leasing;wafa_assurance |
 | revolving_door_ceo | 4 | 4 | eep_public | eep_public:4 | one;onee;onep;royal_air_maroc |
 | revolving_door_ceo | 5 | 4 | eep_public | eep_public:3;foreign_subsidiary:1 | barid_al_maghrib;cdg_group;masen;totalenergies_marketing_maroc |
-| revolving_door_ceo | 6 | 3 | eep_public | eep_public:1;mixed_state_private:1;foreign_subsidiary:1 | bcp;fonds_mohammed_vi;maroc_telecom |
+| revolving_door_ceo | 6 | 3 | mixed_state_private | mixed_state_private:1;foreign_subsidiary:1;eep_public:1 | bcp;fonds_mohammed_vi;maroc_telecom |
 | revolving_door_ceo | 7 | 3 | listed_private | listed_private:2;unlisted_family:1 | atlantasanad;holmarcom;les_eaux_minerales_d_oulmes |
 | revolving_door_ceo | 8 | 3 | foreign_subsidiary | foreign_subsidiary:2;eep_public:1 | longometal_afrique;sonasid;tanger_med_group |
 | revolving_door_ceo | 9 | 3 | eep_public | eep_public:3 | agence_bouregreg;al_omrane;marchica_med |
@@ -401,17 +401,17 @@
 | revolving_door_ceo | 13 | 2 | foreign_subsidiary | foreign_subsidiary:1;listed_private:1 | maghrebail;risma |
 | revolving_door_ceo | 14 | 2 | foreign_subsidiary | foreign_subsidiary:2 | holcim_maroc;lafarge_ciments |
 | revolving_door_ceo | 15 | 2 | eep_public | eep_public:2 | marsa_maroc;odep |
-| revolving_door_ceo | 16 | 2 | listed_private | listed_private:1;unlisted_family:1 | bank_of_africa;o_capital_group |
+| revolving_door_ceo | 16 | 2 | unlisted_family | unlisted_family:1;listed_private:1 | bank_of_africa;o_capital_group |
 | revolving_door_ceo | 17 | 2 | unlisted_family | unlisted_family:1;listed_private:1 | sanam_holding;unimer |
 | revolving_door_ceo | 18 | 2 | unlisted_family | unlisted_family:2 | safari_group;smeia |
 | revolving_door_ceo | 19 | 2 | foreign_subsidiary | foreign_subsidiary:2 | sopriam;stellantis_maroc |
 | revolving_door_ceo | 20 | 2 | unlisted_family | unlisted_family:1;listed_private:1 | best_financiere;label_vie |
-| incubator_projection_deg3 | 1 | 14 | listed_private | listed_private:46;eep_public:35;foreign_subsidiary:8;unlisted_family:4;mixed_state_private:3 | BMCI;Attijariwafa Bank;BNP Paribas;Société Générale;Crédit du Maroc;Bank of Africa;BMCE Capital;Société Générale Maroc;Suez;Bourse de Casablanca |
-| incubator_projection_deg3 | 2 | 13 | eep_public | eep_public:33;listed_private:30;unlisted_family:5;foreign_subsidiary:5;mixed_state_private:3 | OCP;ONA;Ministère du Commerce et de l'Industrie;Akwa Group;Cosumar;ONE;Ministère de l'Habitat et de l'Urbanisme;SAMIR;Wafasalaf;Gouvernement du Maroc |
-| incubator_projection_deg3 | 3 | 13 | listed_private | listed_private:34;foreign_subsidiary:10;unlisted_family:7;eep_public:6;mixed_state_private:4 | CFG Bank;LafargeHolcim;PwC;Arthur Andersen;Saham Group;EY;BCM;FinanceCom;SNI / Al Mada;Deloitte |
-| incubator_projection_deg3 | 4 | 9 | eep_public | eep_public:47;foreign_subsidiary:10;listed_private:7;unlisted_family:1;mixed_state_private:1 | CDG;Ministère des Finances;Procter & Gamble;CCG;ONMT;CDG Capital;Coca-Cola;CDG Développement;SCR |
-| incubator_projection_deg3 | 5 | 4 | listed_private | listed_private:8;eep_public:7;unlisted_family:3;mixed_state_private:3;foreign_subsidiary:2 | BCP;Royal Air Maroc;CIH Bank;ANRT |
-| incubator_projection_deg3 | 6 | 4 | eep_public | eep_public:23;listed_private:1 | Ministère de l'Intérieur;ODEP;Ministère de l'Équipement;Ministère de l'Équipement et du Transport |
+| incubator_projection_deg3 | 1 | 14 | listed_private | listed_private:46;eep_public:35;foreign_subsidiary:8;unlisted_family:4;mixed_state_private:3 | BMCI;Attijariwafa Bank;BNP Paribas;Société Générale;Bank of Africa;Crédit du Maroc;Société Générale Maroc;BMCE Capital;Bourse de Casablanca;Suez |
+| incubator_projection_deg3 | 2 | 13 | eep_public | eep_public:33;listed_private:30;unlisted_family:5;foreign_subsidiary:5;mixed_state_private:3 | OCP;ONA;Ministère du Commerce et de l'Industrie;Akwa Group;Cosumar;Ministère de l'Habitat et de l'Urbanisme;SAMIR;ONE;SOMED;Agence pour l'Aménagement de la Vallée du Bouregreg |
+| incubator_projection_deg3 | 3 | 13 | listed_private | listed_private:34;foreign_subsidiary:10;unlisted_family:7;eep_public:6;mixed_state_private:4 | LafargeHolcim;CFG Bank;Arthur Andersen;PwC;Saham Group;EY;Deloitte;SNI / Al Mada;BCM;FinanceCom |
+| incubator_projection_deg3 | 4 | 9 | eep_public | eep_public:47;foreign_subsidiary:10;listed_private:7;mixed_state_private:1;unlisted_family:1 | CDG;Ministère des Finances;Procter & Gamble;CCG;Coca-Cola;ONMT;CDG Développement;SCR;CDG Capital |
+| incubator_projection_deg3 | 5 | 4 | eep_public | eep_public:23;listed_private:1 | Ministère de l'Intérieur;ODEP;Ministère de l'Équipement;Ministère de l'Équipement et du Transport |
+| incubator_projection_deg3 | 6 | 4 | listed_private | listed_private:8;eep_public:7;unlisted_family:3;mixed_state_private:3;foreign_subsidiary:2 | Royal Air Maroc;BCP;CIH Bank;ANRT |
 | incubator_projection_deg3 | 7 | 3 | foreign_subsidiary | foreign_subsidiary:9;listed_private:1;unlisted_family:1 | Danone;Nestlé;Alliances |
 | incubator_projection_deg3 | 8 | 2 | foreign_subsidiary | foreign_subsidiary:10 | Heidelberg Materials;Italcementi |
 | incubator_projection_deg3 | 9 | 1 | listed_private | listed_private:3 | Hikma |
@@ -422,12 +422,12 @@
 | incubator_projection_deg3 | 14 | 1 | listed_private | listed_private:3 | Ynna Holding |
 | incubator_projection_deg3 | 15 | 1 | eep_public | eep_public:2;foreign_subsidiary:1 | TotalEnergies |
 | incubator_consolidated_deg3 | 1 | 10 | eep_public | eep_public:63;listed_private:18;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:2 | CDG (groupe);OCP (groupe);Ministère des Finances;Ministère du Commerce et de l'Industrie;Akwa Group;ONEE / ONE / ONEP;Ministère de l'Habitat et de l'Urbanisme;CCG;CDER;SCR |
-| incubator_consolidated_deg3 | 2 | 9 | listed_private | listed_private:22;foreign_subsidiary:17;eep_public:6;unlisted_family:5 | ONA / SNI / Al Mada (groupe);Danone (groupe);Cosumar;SAMIR;Nestlé;Alliances;Gouvernement du Maroc;SOMED;AXA (groupe) |
-| incubator_consolidated_deg3 | 3 | 8 | listed_private | listed_private:15;foreign_subsidiary:14;eep_public:7;unlisted_family:3;mixed_state_private:1 | Procter & Gamble;Saham (groupe);FinanceCom;PSA / Peugeot (groupe);RMA Watanya;ONMT;Coca-Cola;Méditel |
-| incubator_consolidated_deg3 | 4 | 8 | listed_private | listed_private:31;eep_public:20;unlisted_family:5;foreign_subsidiary:4;mixed_state_private:4 | Attijariwafa / Wafa (groupe);Crédit du Maroc;BCP (groupe);Royal Air Maroc;Unilever (groupe);CIH Bank;Sanam (groupe);ANRT |
-| incubator_consolidated_deg3 | 5 | 7 | listed_private | listed_private:37;eep_public:22;foreign_subsidiary:7;unlisted_family:3;mutual_or_cooperative:2 | BNP Paribas / BMCI (groupe);Société Générale (groupe);Bank of Africa / BMCE (groupe);Suez;Bourse de Casablanca;AMMC;APSF |
-| incubator_consolidated_deg3 | 6 | 7 | eep_public | eep_public:31;foreign_subsidiary:8;listed_private:5;unlisted_family:4;mixed_state_private:1 | Ministère de l'Équipement et des Transports (consolidé);LafargeHolcim (groupe);Ministère de l'Intérieur;Arthur Andersen;ODEP;Renault (groupe);Agence pour l'Aménagement de la Vallée du Bouregreg |
-| incubator_consolidated_deg3 | 7 | 7 | listed_private | listed_private:23;foreign_subsidiary:4;eep_public:3;mixed_state_private:2;mutual_or_cooperative:1 | CFG Bank (groupe);PwC;EY;Deloitte;BCM;Optorg;REIM Partners |
+| incubator_consolidated_deg3 | 2 | 9 | listed_private | listed_private:22;foreign_subsidiary:17;eep_public:6;unlisted_family:5 | ONA / SNI / Al Mada (groupe);Danone (groupe);Cosumar;Nestlé;SAMIR;SOMED;Alliances;AXA (groupe);Gouvernement du Maroc |
+| incubator_consolidated_deg3 | 3 | 8 | listed_private | listed_private:15;foreign_subsidiary:14;eep_public:7;unlisted_family:3;mixed_state_private:1 | Procter & Gamble;Saham (groupe);FinanceCom;RMA Watanya;Méditel;ONMT;PSA / Peugeot (groupe);Coca-Cola |
+| incubator_consolidated_deg3 | 4 | 8 | listed_private | listed_private:31;eep_public:20;unlisted_family:5;foreign_subsidiary:4;mixed_state_private:4 | Attijariwafa / Wafa (groupe);BCP (groupe);Crédit du Maroc;Royal Air Maroc;Unilever (groupe);Sanam (groupe);CIH Bank;ANRT |
+| incubator_consolidated_deg3 | 5 | 7 | listed_private | listed_private:37;eep_public:22;foreign_subsidiary:7;unlisted_family:3;mutual_or_cooperative:2 | BNP Paribas / BMCI (groupe);Société Générale (groupe);Bank of Africa / BMCE (groupe);Bourse de Casablanca;Suez;APSF;AMMC |
+| incubator_consolidated_deg3 | 6 | 7 | eep_public | eep_public:31;foreign_subsidiary:8;listed_private:5;unlisted_family:4;mixed_state_private:1 | Ministère de l'Équipement et des Transports (consolidé);LafargeHolcim (groupe);Ministère de l'Intérieur;ODEP;Arthur Andersen;Renault (groupe);Agence pour l'Aménagement de la Vallée du Bouregreg |
+| incubator_consolidated_deg3 | 7 | 7 | listed_private | listed_private:23;foreign_subsidiary:4;eep_public:3;mixed_state_private:2;unlisted_family:1 | CFG Bank (groupe);PwC;EY;Deloitte;BCM;Optorg;REIM Partners |
 | incubator_consolidated_deg3 | 8 | 2 | foreign_subsidiary | foreign_subsidiary:10 | Heidelberg Materials;Italcementi |
 | incubator_consolidated_deg3 | 9 | 1 | listed_private | listed_private:3 | Hikma |
 | incubator_consolidated_deg3 | 10 | 1 | listed_private | listed_private:2;foreign_subsidiary:1 | Groupe Premium |
@@ -521,7 +521,7 @@
 | signals_by_year | 2023 | 5 | — |
 | signals_by_year | 2024 | 12 | — |
 | signals_by_year | 2025 | 38 | — |
-| signals_by_year | 2026 | 115 | — |
+| signals_by_year | 2026 | 120 | — |
 
 ### 5.6 Âge à la prise de poste CEO (panel 2000–2026, `m5_age_at_appointment.csv`)
 *`obs` = `start_year - birth_year` strictement observé ; `imp` = proxy en mémoire uniquement (`implied_birth_year`, borné `[18, 95]`).*
@@ -564,8 +564,8 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | obs_vs_grad | ALL_2000_plus_non_founder | 302 | 149 | 46,5 | 47,0 | 52,0 | 52,0 | 5,50 | 0,19 | 0,019 |
 | obs_vs_grad | birth_only_obs | 302 | 122 | 47,0 | 47,0 | 52,5 | 54,0 | 7,00 | 0,26 | 0,004 |
-| obs_vs_grad | grad_only_proxy23 | 302 | 52 | 47,5 | 47,0 | 43,0 | 51,0 | 3,50 | 0,22 | 0,115 |
-| career_length_grad | years_since_graduation | 302 | 52 | 24,5 | 24,0 | 20,0 | 28,0 | 3,50 | 0,22 | 0,115 |
+| obs_vs_grad | grad_only_proxy23 | 302 | 53 | 47,5 | 47,0 | 43,0 | 51,0 | 3,50 | 0,23 | 0,091 |
+| career_length_grad | years_since_graduation | 302 | 53 | 24,5 | 24,0 | 20,0 | 28,0 | 3,50 | 0,23 | 0,091 |
 | by_regime | listed_private | 115 | 50 | 46,0 | 45,5 | 52,0 | 51,0 | 5,00 | 0,23 | 0,107 |
 | by_regime | eep_public | 109 | 61 | 48,0 | 46,0 | 53,0 | 53,0 | 5,00 | 0,25 | 0,056 |
 | by_regime | foreign_subsidiary | 66 | 32 | 52,0 | 47,0 | 57,0 | 48,0 | -4,00 | -0,05 | 0,803 |

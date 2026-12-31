@@ -787,10 +787,31 @@ def validate_deep_urls_and_consistency(
     errors: list[str],
     warnings: list[str],
 ) -> dict[str, str]:
-    """Contrôles #15 à #19 : liens profonds, école/catégorie/pays, trous panel, âge, gouvernance."""
-    co_deep = sum(1 for c in comp_rows if is_deep_url(c["source_url"]))
-    ind_deep = sum(1 for r in ind_rows if any(is_deep_url(u) for u in r["source_urls"].split(";") if u.strip()))
-    man_deep = sum(1 for m in mand_rows if is_deep_url(m["source_url"]))
+    """Contrôles #15 à #19 + #26 (Packet 5H : ALL tokens d'URL profonds, valides et uniques par cellule)."""
+    co_deep = 0
+    for c in comp_rows:
+        toks = [u.strip() for u in c["source_url"].split(";") if u.strip()]
+        if toks and all(is_deep_url(u) and u.startswith(("http://", "https://")) for u in toks):
+            co_deep += 1
+        else:
+            errors.append(f"[URL_PROFONDE_STRICT] (companies.csv {c['company_id']}) URL non profonde/malformée : '{c['source_url'][:100]}'")
+    ind_deep = 0
+    for r in ind_rows:
+        toks = [u.strip() for u in r["source_urls"].split(";") if u.strip()]
+        if len(toks) != len(set(toks)):
+            errors.append(f"[URL_DUPLIQUEE] (individuals.csv {r['individual_id']}) URL dupliquée dans source_urls")
+        if toks and all(is_deep_url(u) and u.startswith(("http://", "https://")) for u in toks):
+            ind_deep += 1
+        else:
+            bad = [u for u in toks if not (is_deep_url(u) and u.startswith(("http://", "https://")))]
+            errors.append(f"[URL_PROFONDE_STRICT] (individuals.csv {r['individual_id']}) token(s) non profond(s)/malformé(s) : {bad[:3]}")
+    man_deep = 0
+    for m in mand_rows:
+        toks = [u.strip() for u in m["source_url"].split(";") if u.strip()]
+        if toks and all(is_deep_url(u) and u.startswith(("http://", "https://")) for u in toks):
+            man_deep += 1
+        else:
+            errors.append(f"[URL_PROFONDE_STRICT] (mandates.csv {m['mandate_id']}) URL non profonde/malformée : '{m['source_url'][:100]}'")
     for m in mand_rows:
         if m["role_type"] == "CEO" and m["is_current_2026"] == "true":
             cid = m["company_id"]

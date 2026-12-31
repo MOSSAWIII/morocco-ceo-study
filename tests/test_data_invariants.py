@@ -85,6 +85,13 @@ STALE_DEPARTURE_RE = re.compile(
     re.I,
 )
 REPLACE_TARGET_RE = re.compile(r"(?:remplace|succede-a|succ[eè]de-[aà])[-_]+([a-z0-9-]+)", re.I)
+GENERIC_RANK_RE = re.compile(
+    r"(les500\.ma/classement|maroc1000\.net/ordre-chiffre|casablanca-bourse\.com/live-market|"
+    r"casablanca-bourse\.com/fr/live-market|finances\.gov\.ma/.*/depp\.aspx|"
+    r"wikipedia\.org/wiki/Bourse_de_Casablanca)",
+    re.I,
+)
+DIRECTORY_RE = re.compile(r"(kerix\.net|charika\.ma|telecontact\.ma)", re.I)
 PUB_KW_RE = re.compile(
     r"(minist|gouvern|wali|gouverneur|ambassad|cabinet|public|\beep\b|\bcdg\b|\bocp\b|"
     r"\bonee\b|\bone\b|\bonep\b|oncf|onda|onhym|onmt|\bram\b|royal air|\banp\b|anrt|ammc|"
@@ -244,6 +251,18 @@ def check_level1(comps: list[dict], inds: list[dict], mands: list[dict]) -> list
             if SENTINEL_MOJIBAKE_RE.search(v):
                 out.append(Finding(1, "L1_ENCODING_SENTINELS", "HARD", f"{iid}.{k}", f"mojibake/sentinelle détecté: {v[:80]}"))
 
+        # Living invariant 5H: EVERY URL token must be a valid deep http(s) URL, unique within cell, and non-generic ranking
+        toks_u = [u.strip() for u in r["source_urls"].split(";") if u.strip()]
+        seen_u: set[str] = set()
+        for u in toks_u:
+            if not _is_deep_url(u) or not u.startswith(("http://", "https://")):
+                out.append(Finding(1, "L1_ALL_URLS_VALID_DEEP", "HARD", iid, f"URL non profonde ou malformée dans source_urls: '{u[:90]}'"))
+            if u in seen_u:
+                out.append(Finding(1, "L1_ALL_URLS_VALID_DEEP", "HARD", iid, f"URL dupliquée dans source_urls: '{u[:90]}'"))
+            seen_u.add(u)
+            if GENERIC_RANK_RE.search(u):
+                out.append(Finding(1, "L1_NO_GENERIC_RANKING_FOR_PERSON", "HARD", iid, f"Classement générique interdit dans individuals.csv: '{u[:90]}'"))
+
     # Gender vs gendered title
     for m in mands:
         ind = i_by.get(m["individual_id"])
@@ -338,6 +357,18 @@ def check_level2(inds: list[dict], mands: list[dict]) -> list[Finding]:
             if SENTINEL_MOJIBAKE_RE.search(v):
                 out.append(Finding(1, "L1_ENCODING_SENTINELS", "HARD", f"{mid}.{k}", f"mojibake/sentinelle détecté: {v[:80]}"))
 
+        # Living invariant 5H: EVERY mandate URL token must be deep, non-duplicate, and non-generic ranking
+        mtoks = [u.strip() for u in m["source_url"].split(";") if u.strip()]
+        seen_m: set[str] = set()
+        for u in mtoks:
+            if not _is_deep_url(u) or not u.startswith(("http://", "https://")):
+                out.append(Finding(1, "L1_ALL_URLS_VALID_DEEP", "HARD", mid, f"URL non profonde ou malformée dans mandates.csv: '{u[:90]}'"))
+            if u in seen_m:
+                out.append(Finding(1, "L1_ALL_URLS_VALID_DEEP", "HARD", mid, f"URL dupliquée dans mandates.csv: '{u[:90]}'"))
+            seen_m.add(u)
+            if GENERIC_RANK_RE.search(u):
+                out.append(Finding(1, "L1_NO_GENERIC_RANKING_FOR_PERSON", "HARD", mid, f"Classement générique interdit dans mandates.csv: '{u[:90]}'"))
+
     return out
 
 
@@ -398,6 +429,14 @@ def check_level3(comps: list[dict], inds: list[dict], mands: list[dict], sigs: l
                 seen.add(cur)
                 cur = c_by.get(cur, {}).get("parent_group_id", "").strip()
 
+    # Living invariant 5H: no directory URLs (kerix/charika/telecontact) on MASI/EEP mandates
+    for m in mands:
+        c = c_by.get(m["company_id"])
+        if not c:
+            continue
+        if (c["is_masi_2026"] == "true" or c["ownership_regime"] == "eep_public") and DIRECTORY_RE.search(m["source_url"]):
+            out.append(Finding(3, "L2_NO_DIRECTORY_ON_CORE", "SOFT", m["mandate_id"], f"annuaire obsolète sur MASI/EEP: {m['source_url'][:90]}"))
+
     # Signals schema & entity_id check
     for s in sigs:
         ln = s.get("_line", "?")
@@ -440,6 +479,8 @@ def check_level4(comps: list[dict]) -> list[Finding]:
         for k, v in c.items():
             if SENTINEL_MOJIBAKE_RE.search(v):
                 out.append(Finding(1, "L1_ENCODING_SENTINELS", "HARD", f"{cid}.{k}", f"mojibake/sentinelle détecté: {v[:80]}"))
+        if not _is_deep_url(c["source_url"]) or not c["source_url"].strip().startswith(("http://", "https://")):
+            out.append(Finding(1, "L1_ALL_URLS_VALID_DEEP", "HARD", cid, f"URL non profonde ou malformée dans companies.csv: '{c['source_url'][:90]}'"))
 
     active = [c for c in comps if c["status_2026"] == "active"]
     masi_act = [c for c in active if c["is_masi_2026"] == "true"]

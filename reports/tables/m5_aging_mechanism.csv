@@ -1,8 +1,8 @@
 block,metric,n_total,n_valid,median_2000_2007,median_2008_2015,median_2016_2020,median_2021_2026,delta_2126_vs_0007,spearman_rho,p_value,coef,se,r2,adj_r2,detail
 obs_vs_grad,ALL_2000_plus_non_founder,302,149,46.5,47.0,52.0,52.0,5.5,0.191,0.01946,,,,,combined_imp
 obs_vs_grad,birth_only_obs,302,122,47.0,47.0,52.5,54.0,7.0,0.259,0.00393,,,,,start_year - birth_year
-obs_vs_grad,grad_only_proxy23,302,52,47.5,47.0,43.0,51.0,3.5,0.221,0.11548,,,,,start_year - (graduation_year - 23)
-career_length_grad,years_since_graduation,302,52,24.5,24.0,20.0,28.0,3.5,0.221,0.11548,,,,,start_year - graduation_year
+obs_vs_grad,grad_only_proxy23,302,53,47.5,47.0,43.0,51.0,3.5,0.234,0.09109,,,,,start_year - (graduation_year - 23)
+career_length_grad,years_since_graduation,302,53,24.5,24.0,20.0,28.0,3.5,0.234,0.09109,,,,,start_year - graduation_year
 by_regime,listed_private,115,50,46.0,45.5,52.0,51.0,5.0,0.231,0.10661,,,,,
 by_regime,eep_public,109,61,48.0,46.0,53.0,53.0,5.0,0.246,0.05647,,,,,
 by_regime,foreign_subsidiary,66,32,52.0,47.0,57.0,48.0,-4.0,-0.046,0.80309,,,,,
