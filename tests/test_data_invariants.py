@@ -58,6 +58,10 @@ EXPECTED_TABLES = {
     "m6_historical_regime_and_n1_sensitivity.csv",
     "m6_independent_groups.csv",
     "m6_ipw_aging_robustness.csv",
+    "m7_board_interlocks.csv",
+    "m7_deviant_cases_profiles.csv",
+    "m7_institutional_capital.csv",
+    "m7_women_age_premium_decomposition.csv",
 }
 
 DESCRIPTIVE_SCHOOL_RE = re.compile(
@@ -448,6 +452,57 @@ def check_level3(comps: list[dict], inds: list[dict], mands: list[dict], sigs: l
             continue
         if (c["is_masi_2026"] == "true" or c["ownership_regime"] == "eep_public") and DIRECTORY_RE.search(m["source_url"]):
             out.append(Finding(3, "L2_NO_DIRECTORY_ON_CORE", "SOFT", m["mandate_id"], f"annuaire obsolète sur MASI/EEP: {m['source_url'][:90]}"))
+
+    # Living invariant 5J: board_seats.csv & institutional_roles.csv integrity
+    bs_path = DATA_DIR / "board_seats.csv"
+    if not bs_path.exists():
+        out.append(Finding(3, "L3_BOARD_SEATS_INTEGRITY", "HARD", "board_seats.csv", "fichier manquant"))
+    else:
+        with bs_path.open(encoding="utf-8", newline="") as f:
+            bs_rows = list(csv.DictReader(f))
+        c_by_all = {c["company_id"]: c for c in comps}
+        i_ids_all = {i["individual_id"] for i in inds}
+        seen_cd: set[tuple[str, str]] = set()
+        top25_expected = {c["company_id"] for c in comps if c["in_n1_control_sample"] == "true"}
+        top25_seen = {r["company_id"] for r in bs_rows}
+        miss_t25 = sorted(top25_expected - top25_seen)
+        if miss_t25:
+            out.append(Finding(3, "L3_BOARD_SEATS_INTEGRITY", "HARD", "board_seats.csv", f"Top 25 non couverts: {miss_t25}"))
+        for r in bs_rows:
+            sid = r["seat_id"]
+            if r["company_id"] not in c_by_all:
+                out.append(Finding(3, "L3_BOARD_SEATS_INTEGRITY", "HARD", sid, f"company_id inconnu: {r['company_id']}"))
+            if r["individual_id"].strip() and r["individual_id"].strip() not in i_ids_all:
+                out.append(Finding(3, "L3_BOARD_SEATS_INTEGRITY", "HARD", sid, f"individual_id inconnu: {r['individual_id']}"))
+            cd = (r["company_id"], r["director_id"])
+            if cd in seen_cd:
+                out.append(Finding(3, "L3_BOARD_SEATS_INTEGRITY", "HARD", sid, f"doublon (company_id, director_id): {cd}"))
+            seen_cd.add(cd)
+            if not _is_deep_url(r["source_url"]) or GENERIC_RANK_RE.search(r["source_url"]):
+                out.append(Finding(3, "L3_BOARD_SEATS_INTEGRITY", "HARD", sid, f"URL invalide/générique: {r['source_url'][:80]}"))
+            if any(SENTINEL_MOJIBAKE_RE.search(v) for v in r.values()):
+                out.append(Finding(3, "L3_BOARD_SEATS_INTEGRITY", "HARD", sid, "mojibake/sentinelle détecté"))
+
+    ir_path = DATA_DIR / "institutional_roles.csv"
+    if not ir_path.exists():
+        out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", "institutional_roles.csv", "fichier manquant"))
+    else:
+        with ir_path.open(encoding="utf-8", newline="") as f:
+            ir_rows = list(csv.DictReader(f))
+        i_ids_all = {i["individual_id"] for i in inds}
+        valid_ic = {"cgem_patronat", "government_minister", "ministerial_cabinet", "royal_commission_csmd", "regulator_central_bank"}
+        for r in ir_rows:
+            irid = r["inst_role_id"]
+            if r["individual_id"] not in i_ids_all:
+                out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", irid, f"individual_id inconnu: {r['individual_id']}"))
+            if r["institution_category"] not in valid_ic:
+                out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", irid, f"catégorie invalide: {r['institution_category']}"))
+            if r["start_year"] and r["end_year"] and int(r["start_year"]) > int(r["end_year"]):
+                out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", irid, f"start_year > end_year ({r['start_year']} > {r['end_year']})"))
+            if not _is_deep_url(r["source_url"]) or GENERIC_RANK_RE.search(r["source_url"]):
+                out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", irid, f"URL invalide/générique: {r['source_url'][:80]}"))
+            if any(SENTINEL_MOJIBAKE_RE.search(v) for v in r.values()):
+                out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", irid, "mojibake/sentinelle détecté"))
 
     # Signals schema & entity_id check
     for s in sigs:

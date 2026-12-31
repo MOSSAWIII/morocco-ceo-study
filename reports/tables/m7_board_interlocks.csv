@@ -1,0 +1,65 @@
+section,entity,count,count_secondary,pct_a,pct_b,p_value,detail
+network_summary,top25_interlock_graph,25,46,15.3,80.0,,n_seats=267 | uniq_dirs=223 | multi_dirs=31 | giant=20/25 | n_comp=6
+company_board,addoha,7,0,28.6,42.9,,degree=0 | betw=0.000 | type=conseil_administration
+company_board,akdital,12,4,41.7,33.3,,degree=3 | betw=0.181 | type=conseil_administration
+company_board,alliances,10,0,30.0,30.0,,degree=0 | betw=0.000 | type=conseil_administration
+company_board,attijariwafa_bank,12,4,25.0,33.3,,degree=3 | betw=0.002 | type=conseil_administration
+company_board,auto_nejma,7,0,42.9,28.6,,degree=0 | betw=0.000 | type=conseil_administration
+company_board,bank_of_africa,12,5,41.7,41.7,,degree=4 | betw=0.010 | type=conseil_administration
+company_board,bcp,11,3,18.2,27.3,,degree=6 | betw=0.001 | type=conseil_administration
+company_board,bmci,11,6,45.5,27.3,,degree=3 | betw=0.002 | type=conseil_surveillance
+company_board,cfg_bank,13,4,30.8,23.1,,degree=7 | betw=0.027 | type=conseil_administration
+company_board,cih_bank,12,6,33.3,33.3,,degree=10 | betw=0.189 | type=conseil_administration
+company_board,ciments_du_maroc,10,1,40.0,20.0,,degree=1 | betw=0.000 | type=conseil_administration
+company_board,cosumar,11,6,18.2,27.3,,degree=9 | betw=0.104 | type=conseil_administration
+company_board,credit_du_maroc,8,5,37.5,25.0,,degree=2 | betw=0.000 | type=conseil_surveillance
+company_board,holcim_maroc,12,4,41.7,16.7,,degree=9 | betw=0.076 | type=conseil_administration
+company_board,lesieur_cristal,15,5,33.3,13.3,,degree=8 | betw=0.039 | type=conseil_administration
+company_board,managem,9,2,33.3,33.3,,degree=3 | betw=0.009 | type=conseil_administration
+company_board,maroc_telecom,10,0,20.0,10.0,,degree=0 | betw=0.000 | type=conseil_administration
+company_board,marsa_maroc,9,1,11.1,11.1,,degree=3 | betw=0.000 | type=conseil_administration
+company_board,sgtm,9,4,44.4,33.3,,degree=4 | betw=0.217 | type=conseil_administration
+company_board,sonasid,14,6,42.9,14.3,,degree=8 | betw=0.121 | type=conseil_administration
+company_board,sothema,11,1,36.4,18.2,,degree=1 | betw=0.000 | type=conseil_administration
+company_board,taqa_morocco,8,0,25.0,25.0,,degree=0 | betw=0.000 | type=conseil_surveillance
+company_board,tgcc,11,3,45.5,27.3,,degree=2 | betw=0.065 | type=conseil_administration
+company_board,totalenergies_marketing_maroc,9,1,33.3,22.2,,degree=1 | betw=0.000 | type=conseil_administration
+company_board,wafa_assurance,14,4,28.6,21.4,,degree=5 | betw=0.011 | type=conseil_administration
+multi_board_director,Hassan Boulaknadal,6,1,,,,id=hassan_boulaknadal | reps=CIMR | boards=bcp;cfg_bank;cih_bank;cosumar;holcim_maroc;lesieur_cristal
+multi_board_director,Boubker Jaï,4,1,,,,id=boubker_jai | reps=Al Mada;Wafa Assurance | boards=cosumar;lesieur_cristal;marsa_maroc;wafa_assurance
+multi_board_director,Abdelmjid Tazlaoui,3,1,,,,id=abdelmjid_tazlaoui | reps=Al Mada | boards=attijariwafa_bank;holcim_maroc;wafa_assurance
+multi_board_director,Dayae Oudghiri,3,0,,,,id=— | reps= | boards=cih_bank;sgtm;sonasid
+multi_board_director,Hicham Belmrah,3,1,,,,id=hicham_belmrah | reps=MAMDA-MCMA | boards=bcp;cosumar;lesieur_cristal
+multi_board_director,Karim Chiouar,3,0,,,,id=— | reps=Holmarcom | boards=bmci;cih_bank;credit_du_maroc
+multi_board_director,Larbi Lahlou,3,0,,,,id=— | reps=MAMDA-MCMA | boards=bcp;cosumar;sonasid
+multi_board_director,Mohamed Hassan Bensalah,3,1,,,,id=mohamed_hassan_bensalah | reps=Holmarcom | boards=bmci;cih_bank;credit_du_maroc
+multi_board_director,Noufissa Kessar,3,1,,,,id=noufissa_kessar | reps=Al Mada | boards=attijariwafa_bank;holcim_maroc;managem
+multi_board_director,Aïda Alami Mejjati,2,0,,,,id=— | reps=CIMR | boards=lesieur_cristal;sonasid
+multi_board_director,Aymane Taud,2,1,,,,id=aymane_taud | reps=Al Mada | boards=attijariwafa_bank;wafa_assurance
+multi_board_director,Azeddine Guessous,2,1,,,,id=azeddine_guessous | reps=RMA | boards=bank_of_africa;sonasid
+multi_board_director,Bachar Samra,2,0,,,,id=— | reps= | boards=bmci;credit_du_maroc
+multi_board_director,Fatima Zahra Bensalah,2,0,,,,id=— | reps=Holmarcom | boards=bmci;credit_du_maroc
+multi_board_director,Ghita Lahlou,2,0,,,,id=— | reps= | boards=tgcc;totalenergies_marketing_maroc
+multi_board_director,Gilles Fromageot,2,1,,,,id=gilles_fromageot | reps=AXA Assurance Maroc | boards=bmci;cfg_bank
+multi_board_director,Habiba Laklalech,2,1,,,,id=habiba_laklalech | reps= | boards=cfg_bank;lesieur_cristal
+multi_board_director,Hatim Ben Ahmed,2,0,,,,id=— | reps=Mediterrania Capital Partners | boards=akdital;tgcc
+multi_board_director,Jinane Laghrari,2,0,,,,id=— | reps= | boards=bank_of_africa;sgtm
+multi_board_director,Khalid Safir,2,1,,,,id=khalid_safir | reps=CDG | boards=bank_of_africa;cih_bank
+institutional_sponsor,Al Mada,22,5,20.0,,,attijariwafa_bank;holcim_maroc;managem;sonasid;wafa_assurance
+institutional_sponsor,Holmarcom,11,3,12.0,,,bmci;cih_bank;credit_du_maroc
+institutional_sponsor,CIMR,9,7,28.0,,,bcp;cfg_bank;ciments_du_maroc;cosumar;holcim_maroc;lesieur_cristal;sonasid
+institutional_sponsor,Avril,8,1,4.0,,,lesieur_cristal
+institutional_sponsor,MAMDA-MCMA,6,4,16.0,,,bcp;cosumar;lesieur_cristal;sonasid
+institutional_sponsor,e& (Etisalat),6,1,4.0,,,maroc_telecom
+institutional_sponsor,ArcelorMittal / NSI,6,1,4.0,,,sonasid
+institutional_sponsor,TAQA,6,1,4.0,,,taqa_morocco
+institutional_sponsor,CDG,5,3,12.0,,,bank_of_africa;cih_bank;holcim_maroc
+institutional_sponsor,Holcim,5,1,4.0,,,holcim_maroc
+institutional_sponsor,TotalEnergies,5,1,4.0,,,totalenergies_marketing_maroc
+institutional_sponsor,Mediterrania Capital Partners,4,2,8.0,,,akdital;tgcc
+institutional_sponsor,Heidelberg Materials,4,1,4.0,,,ciments_du_maroc
+institutional_sponsor,État Marocain,4,2,8.0,,,maroc_telecom;marsa_maroc
+institutional_sponsor,Tanger Med,4,1,4.0,,,marsa_maroc
+ceo_vs_n1_board_test,any_top25_board,13,16,52.0,10.1,0.0,CEO 13/25 vs N1 16/158 | OR=9.61
+ceo_vs_n1_board_test,external_top25_board,2,1,8.0,0.6,0.04947,CEO 2/25 vs N1 1/158 | OR=13.65
+ceo_vs_n1_board_test,multi_top25_boards_ge2,2,0,8.0,0.0,0.01801,CEO 2/25 vs N1 0/158

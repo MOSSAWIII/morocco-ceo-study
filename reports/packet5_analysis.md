@@ -1,7 +1,7 @@
 # Analyse quantitative, tests économétriques et réseaux — Task Packet 5 (`morocco-ceo-study`)
 
-**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5I (`regime_at_mandate_start`, poches d'opacité, revenus FY2024/2025, 4 stress-tests économétriques, 0 erreur)  
-**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 30 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*
+**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5J (conseils d'administration croisés Top 25, capital institutionnel, anatomie des cas déviants, 0 erreur)  
+**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 34 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*
 
 ---
 
@@ -370,7 +370,7 @@
 | CDG (groupe) | 28 | 8 | 3 | 0,49 | eep_public | 0,09 | 3 |
 | BNP Paribas / BMCI (groupe) | 27 | 10 | 4 | 0,98 | listed_private | 0,08 | 1 |
 | Attijariwafa / Wafa (groupe) | 21 | 11 | 5 | 1,07 | listed_private | 0,09 | 1 |
-| OCP (groupe) | 20 | 2 | 5 | 1,48 | listed_private | 0,09 | 3 |
+| OCP (groupe) | 20 | 2 | 5 | 1,48 | eep_public | 0,09 | 3 |
 | ONA / SNI / Al Mada (groupe) | 18 | 3 | 4 | 1,17 | listed_private | 0,20 | 2 |
 | Société Générale (groupe) | 17 | 4 | 3 | 0,92 | listed_private | 0,02 | 1 |
 | Bank of Africa / BMCE (groupe) | 15 | 2 | 5 | 1,29 | listed_private | 0,06 | 1 |
@@ -388,10 +388,10 @@
 |---|---|---|---|---|---|
 | revolving_door_ceo | 1 | 10 | listed_private | listed_private:4;foreign_subsidiary:3;eep_public:3 | branoma;cih_bank;cosumar;credit_agricole_du_maroc;lesieur_cristal;managem;ocp_group;ona;sbm;smi |
 | revolving_door_ceo | 2 | 5 | foreign_subsidiary | foreign_subsidiary:2;eep_public:1;listed_private:1;unlisted_family:1 | allianz_maroc;cnia_saada;cnss;saham_group;sanlam_maroc |
-| revolving_door_ceo | 3 | 4 | listed_private | listed_private:2;foreign_subsidiary:1;mixed_state_private:1 | centrale_danone;cmt;maroc_leasing;wafa_assurance |
+| revolving_door_ceo | 3 | 4 | listed_private | listed_private:2;mixed_state_private:1;foreign_subsidiary:1 | centrale_danone;cmt;maroc_leasing;wafa_assurance |
 | revolving_door_ceo | 4 | 4 | eep_public | eep_public:4 | one;onee;onep;royal_air_maroc |
 | revolving_door_ceo | 5 | 4 | eep_public | eep_public:3;foreign_subsidiary:1 | barid_al_maghrib;cdg_group;masen;totalenergies_marketing_maroc |
-| revolving_door_ceo | 6 | 3 | foreign_subsidiary | foreign_subsidiary:1;mixed_state_private:1;eep_public:1 | bcp;fonds_mohammed_vi;maroc_telecom |
+| revolving_door_ceo | 6 | 3 | eep_public | eep_public:1;mixed_state_private:1;foreign_subsidiary:1 | bcp;fonds_mohammed_vi;maroc_telecom |
 | revolving_door_ceo | 7 | 3 | listed_private | listed_private:2;unlisted_family:1 | atlantasanad;holmarcom;les_eaux_minerales_d_oulmes |
 | revolving_door_ceo | 8 | 3 | foreign_subsidiary | foreign_subsidiary:2;eep_public:1 | longometal_afrique;sonasid;tanger_med_group |
 | revolving_door_ceo | 9 | 3 | eep_public | eep_public:3 | agence_bouregreg;al_omrane;marchica_med |
@@ -405,11 +405,11 @@
 | revolving_door_ceo | 17 | 2 | unlisted_family | unlisted_family:1;listed_private:1 | sanam_holding;unimer |
 | revolving_door_ceo | 18 | 2 | unlisted_family | unlisted_family:2 | safari_group;smeia |
 | revolving_door_ceo | 19 | 2 | foreign_subsidiary | foreign_subsidiary:2 | sopriam;stellantis_maroc |
-| revolving_door_ceo | 20 | 2 | listed_private | listed_private:1;unlisted_family:1 | best_financiere;label_vie |
-| incubator_projection_deg3 | 1 | 17 | listed_private | listed_private:40;foreign_subsidiary:12;eep_public:10;unlisted_family:7;mixed_state_private:4 | CFG Bank;LafargeHolcim;PwC;Saham Group;Arthur Andersen;EY;SNI / Al Mada;Deloitte;FinanceCom;BCM |
-| incubator_projection_deg3 | 2 | 16 | eep_public | eep_public:67;listed_private:26;foreign_subsidiary:12;unlisted_family:5;mixed_state_private:4 | CDG;ONA;Ministère des Finances;Procter & Gamble;Royal Air Maroc;BCP;Ministère du Commerce et de l'Industrie;CIH Bank;Ministère de l'Habitat et de l'Urbanisme;CDG Développement |
-| incubator_projection_deg3 | 3 | 13 | listed_private | listed_private:45;eep_public:35;foreign_subsidiary:8;unlisted_family:4;mutual_or_cooperative:3 | BMCI;Société Générale;Attijariwafa Bank;BNP Paribas;Crédit du Maroc;Bank of Africa;BMCE Capital;Société Générale Maroc;Suez;Bourse de Casablanca |
-| incubator_projection_deg3 | 4 | 13 | listed_private | listed_private:20;eep_public:18;foreign_subsidiary:17;unlisted_family:5;mixed_state_private:3 | OCP;Akwa Group;Cosumar;Nestlé;ONE;Danone;SAMIR;Alliances;TotalEnergies;CDER |
+| revolving_door_ceo | 20 | 2 | unlisted_family | unlisted_family:1;listed_private:1 | best_financiere;label_vie |
+| incubator_projection_deg3 | 1 | 17 | listed_private | listed_private:40;foreign_subsidiary:12;eep_public:10;unlisted_family:7;mixed_state_private:4 | CFG Bank;LafargeHolcim;Arthur Andersen;PwC;Saham Group;EY;Deloitte;SNI / Al Mada;BCM;FinanceCom |
+| incubator_projection_deg3 | 2 | 16 | eep_public | eep_public:67;listed_private:26;foreign_subsidiary:12;unlisted_family:5;mixed_state_private:4 | CDG;ONA;Ministère des Finances;Procter & Gamble;Royal Air Maroc;BCP;Ministère du Commerce et de l'Industrie;Ministère de l'Habitat et de l'Urbanisme;CIH Bank;Wafasalaf |
+| incubator_projection_deg3 | 3 | 13 | listed_private | listed_private:45;eep_public:35;foreign_subsidiary:8;unlisted_family:4;mutual_or_cooperative:3 | BMCI;BNP Paribas;Crédit du Maroc;Société Générale;Attijariwafa Bank;Bank of Africa;BMCE Capital;Société Générale Maroc;Suez;Bourse de Casablanca |
+| incubator_projection_deg3 | 4 | 13 | listed_private | listed_private:20;eep_public:18;foreign_subsidiary:17;unlisted_family:5;mixed_state_private:3 | OCP;Akwa Group;SAMIR;ONE;Nestlé;Cosumar;Danone;Addoha;CDER;Gouvernement du Maroc |
 | incubator_projection_deg3 | 5 | 4 | eep_public | eep_public:23;listed_private:1 | Ministère de l'Intérieur;ODEP;Ministère de l'Équipement;Ministère de l'Équipement et du Transport |
 | incubator_projection_deg3 | 6 | 2 | foreign_subsidiary | foreign_subsidiary:10 | Heidelberg Materials;Italcementi |
 | incubator_projection_deg3 | 7 | 1 | foreign_subsidiary | foreign_subsidiary:3 | Hikma |
@@ -418,13 +418,13 @@
 | incubator_projection_deg3 | 10 | 1 | eep_public | eep_public:2;foreign_subsidiary:1 | Redal |
 | incubator_projection_deg3 | 11 | 1 | foreign_subsidiary | foreign_subsidiary:4 | Groupe Castel |
 | incubator_projection_deg3 | 12 | 1 | listed_private | listed_private:3 | Ynna Holding |
-| incubator_consolidated_deg3 | 1 | 12 | listed_private | listed_private:63;eep_public:36;foreign_subsidiary:9;unlisted_family:6;mixed_state_private:2 | BNP Paribas / BMCI (groupe);Attijariwafa / Wafa (groupe);Société Générale (groupe);Bank of Africa / BMCE (groupe);Crédit du Maroc;Unilever (groupe);CIH Bank;Suez;Sanam (groupe);Bourse de Casablanca |
-| incubator_consolidated_deg3 | 2 | 11 | listed_private | listed_private:33;foreign_subsidiary:9;eep_public:7;unlisted_family:4;mixed_state_private:2 | ONA / SNI / Al Mada (groupe);PwC;EY;Cosumar;Deloitte;SAMIR;AXA (groupe);Gouvernement du Maroc;Optorg;SOMED |
-| incubator_consolidated_deg3 | 3 | 10 | eep_public | eep_public:63;listed_private:18;foreign_subsidiary:6;mixed_state_private:4;unlisted_family:2 | CDG (groupe);OCP (groupe);Ministère des Finances;Ministère du Commerce et de l'Industrie;ONEE / ONE / ONEP;Akwa Group;Ministère de l'Habitat et de l'Urbanisme;CDER;SCR;CCG |
-| incubator_consolidated_deg3 | 4 | 8 | listed_private | listed_private:16;foreign_subsidiary:14;eep_public:7;unlisted_family:3;mixed_state_private:1 | Procter & Gamble;Saham (groupe);FinanceCom;Méditel;Coca-Cola;PSA / Peugeot (groupe);RMA Watanya;ONMT |
-| incubator_consolidated_deg3 | 5 | 7 | eep_public | eep_public:31;foreign_subsidiary:8;listed_private:5;unlisted_family:4;mixed_state_private:1 | Ministère de l'Équipement et des Transports (consolidé);LafargeHolcim (groupe);Ministère de l'Intérieur;ODEP;Arthur Andersen;Renault (groupe);Agence pour l'Aménagement de la Vallée du Bouregreg |
-| incubator_consolidated_deg3 | 6 | 5 | foreign_subsidiary | foreign_subsidiary:18;listed_private:3;eep_public:2;unlisted_family:1 | Danone (groupe);TotalEnergies (groupe);Nestlé;Alliances;Addoha |
-| incubator_consolidated_deg3 | 7 | 5 | listed_private | listed_private:16;eep_public:8;unlisted_family:3;mixed_state_private:3;foreign_subsidiary:3 | BCP (groupe);CFG Bank (groupe);Royal Air Maroc;BCM;ANRT |
+| incubator_consolidated_deg3 | 1 | 12 | listed_private | listed_private:63;eep_public:36;foreign_subsidiary:9;unlisted_family:6;mutual_or_cooperative:2 | BNP Paribas / BMCI (groupe);Attijariwafa / Wafa (groupe);Société Générale (groupe);Bank of Africa / BMCE (groupe);Crédit du Maroc;Unilever (groupe);Sanam (groupe);CIH Bank;Suez;Bourse de Casablanca |
+| incubator_consolidated_deg3 | 2 | 11 | listed_private | listed_private:33;foreign_subsidiary:9;eep_public:7;unlisted_family:4;mixed_state_private:2 | ONA / SNI / Al Mada (groupe);PwC;EY;SAMIR;Cosumar;Deloitte;REIM Partners;AXA (groupe);Gouvernement du Maroc;Optorg |
+| incubator_consolidated_deg3 | 3 | 10 | eep_public | eep_public:63;listed_private:18;foreign_subsidiary:6;mixed_state_private:4;unlisted_family:2 | CDG (groupe);OCP (groupe);Ministère des Finances;Ministère du Commerce et de l'Industrie;Akwa Group;ONEE / ONE / ONEP;Ministère de l'Habitat et de l'Urbanisme;CDER;SCR;CCG |
+| incubator_consolidated_deg3 | 4 | 8 | listed_private | listed_private:16;foreign_subsidiary:14;eep_public:7;unlisted_family:3;mixed_state_private:1 | Procter & Gamble;Saham (groupe);FinanceCom;RMA Watanya;ONMT;PSA / Peugeot (groupe);Coca-Cola;Méditel |
+| incubator_consolidated_deg3 | 5 | 7 | eep_public | eep_public:31;foreign_subsidiary:8;listed_private:5;unlisted_family:4;mixed_state_private:1 | Ministère de l'Équipement et des Transports (consolidé);LafargeHolcim (groupe);Ministère de l'Intérieur;Arthur Andersen;ODEP;Renault (groupe);Agence pour l'Aménagement de la Vallée du Bouregreg |
+| incubator_consolidated_deg3 | 6 | 5 | foreign_subsidiary | foreign_subsidiary:18;listed_private:3;eep_public:2;unlisted_family:1 | Danone (groupe);TotalEnergies (groupe);Nestlé;Addoha;Alliances |
+| incubator_consolidated_deg3 | 7 | 5 | listed_private | listed_private:16;eep_public:8;foreign_subsidiary:3;unlisted_family:3;mixed_state_private:3 | BCP (groupe);CFG Bank (groupe);Royal Air Maroc;BCM;ANRT |
 | incubator_consolidated_deg3 | 8 | 2 | foreign_subsidiary | foreign_subsidiary:10 | Heidelberg Materials;Italcementi |
 | incubator_consolidated_deg3 | 9 | 1 | foreign_subsidiary | foreign_subsidiary:3 | Hikma |
 | incubator_consolidated_deg3 | 10 | 1 | listed_private | listed_private:2;foreign_subsidiary:1 | Groupe Premium |
@@ -712,6 +712,73 @@
 | B_n1_comex_size_weight | lpm_equal_firm_weight_1_over_n | is_ma_f | 123 | -0,40 | 0,20 | 0,043 | True | R2=0.213 |
 | B_n1_comex_size_weight | lpm_equal_firm_weight_1_over_n | is_cons | 123 | -0,36 | 0,17 | 0,030 | True | R2=0.213 |
 | B_n1_comex_size_weight | lpm_equal_firm_weight_1_over_n | is_fem_f | 123 | -0,27 | 0,16 | 0,086 | True | R2=0.213 |
+
+---
+
+## 7. Capital relationnel et anatomie des cas déviants (Task Packet 5J)
+
+*Tableaux complets :* [m7_board_interlocks.csv](tables/m7_board_interlocks.csv), [m7_institutional_capital.csv](tables/m7_institutional_capital.csv), [m7_deviant_cases_profiles.csv](tables/m7_deviant_cases_profiles.csv), [m7_women_age_premium_decomposition.csv](tables/m7_women_age_premium_decomposition.csv).
+
+### 7.1 Conseils d'administration croisés Top 25 MASI (`267` sièges, `31` multi-administrateurs, composante géante `20/25`)
+| section | entity | count | count_secondary | pct_a | pct_b | p_value | detail |
+|---|---|---|---|---|---|---|---|
+| network_summary | top25_interlock_graph | 25 | 46 | 15,3 | 80,0 | — | n_seats=267 | uniq_dirs=223 | multi_dirs=31 | giant=20/25 | n_comp=6 |
+| institutional_sponsor | Al Mada | 22 | 5 | 20,0 | — | — | attijariwafa_bank;holcim_maroc;managem;sonasid;wafa_assurance |
+| institutional_sponsor | Holmarcom | 11 | 3 | 12,0 | — | — | bmci;cih_bank;credit_du_maroc |
+| institutional_sponsor | CIMR | 9 | 7 | 28,0 | — | — | bcp;cfg_bank;ciments_du_maroc;cosumar;holcim_maroc;lesieur_cristal;sonasid |
+| institutional_sponsor | Avril | 8 | 1 | 4,00 | — | — | lesieur_cristal |
+| institutional_sponsor | MAMDA-MCMA | 6 | 4 | 16,0 | — | — | bcp;cosumar;lesieur_cristal;sonasid |
+| institutional_sponsor | e& (Etisalat) | 6 | 1 | 4,00 | — | — | maroc_telecom |
+| institutional_sponsor | ArcelorMittal / NSI | 6 | 1 | 4,00 | — | — | sonasid |
+| institutional_sponsor | TAQA | 6 | 1 | 4,00 | — | — | taqa_morocco |
+| institutional_sponsor | CDG | 5 | 3 | 12,0 | — | — | bank_of_africa;cih_bank;holcim_maroc |
+| institutional_sponsor | Holcim | 5 | 1 | 4,00 | — | — | holcim_maroc |
+| institutional_sponsor | TotalEnergies | 5 | 1 | 4,00 | — | — | totalenergies_marketing_maroc |
+| institutional_sponsor | Mediterrania Capital Partners | 4 | 2 | 8,00 | — | — | akdital;tgcc |
+| institutional_sponsor | Heidelberg Materials | 4 | 1 | 4,00 | — | — | ciments_du_maroc |
+| institutional_sponsor | État Marocain | 4 | 2 | 8,00 | — | — | maroc_telecom;marsa_maroc |
+| institutional_sponsor | Tanger Med | 4 | 1 | 4,00 | — | — | marsa_maroc |
+| ceo_vs_n1_board_test | any_top25_board | 13 | 16 | 52,0 | 10,1 | <0,001 | CEO 13/25 vs N1 16/158 | OR=9.61 |
+| ceo_vs_n1_board_test | external_top25_board | 2 | 1 | 8,00 | 0,60 | 0,049 | CEO 2/25 vs N1 1/158 | OR=13.65 |
+| ceo_vs_n1_board_test | multi_top25_boards_ge2 | 2 | 0 | 8,00 | 0,00 | 0,018 | CEO 2/25 vs N1 0/158 |
+
+### 7.2 Capital institutionnel (`51` rôles / `39` individus uniques)
+| section | group | category | k | n | pct | odds_ratio | fisher_p | detail |
+|---|---|---|---|---|---|---|---|---|
+| fisher_test | CEO_Top25_vs_COMEX_N1 | any_inst_role | 12 | 25 | 48,0 | 28,2 | <0,001 | 12/25 vs 5/158 |
+| fisher_test | CEO_Top25_vs_COMEX_N1 | cgem_patronat | 11 | 25 | 44,0 | 30,2 | <0,001 | 11/25 vs 4/158 |
+| fisher_test | CEO_Top25_vs_COMEX_N1 | government_minister | 1 | 25 | 4,00 | — | 0,137 | 1/25 vs 0/158 |
+| fisher_test | CEO_Top25_vs_COMEX_N1 | regulator_central_bank | 1 | 25 | 4,00 | 6,54 | 0,255 | 1/25 vs 1/158 |
+| fisher_test | CEO_MASI_vs_COMEX_N1 | any_inst_role | 23 | 79 | 29,1 | 12,6 | <0,001 | 23/79 vs 5/158 |
+| fisher_test | CEO_MASI_vs_COMEX_N1 | cgem_patronat | 20 | 79 | 25,3 | 13,1 | <0,001 | 20/79 vs 4/158 |
+| fisher_test | CEO_MASI_vs_COMEX_N1 | government_minister | 3 | 79 | 3,80 | — | 0,036 | 3/79 vs 0/158 |
+| fisher_test | CEO_MASI_vs_COMEX_N1 | regulator_central_bank | 1 | 79 | 1,30 | 2,01 | 1,000 | 1/79 vs 1/158 |
+| fisher_test | EEP_vs_listed_private_MASI | any_inst_role | 12 | 40 | 30,0 | 0,99 | 1,000 | 12/40 vs 19/63 |
+| fisher_test | EEP_vs_listed_private_MASI | cgem_patronat | 3 | 40 | 7,50 | 0,22 | 0,020 | 3/40 vs 17/63 |
+| fisher_test | EEP_vs_listed_private_MASI | government_minister | 2 | 40 | 5,00 | 1,61 | 0,641 | 2/40 vs 2/63 |
+| fisher_test | EEP_vs_listed_private_MASI | regulator_central_bank | 5 | 40 | 12,5 | — | 0,008 | 5/40 vs 0/63 |
+| fisher_test | listed_private_vs_foreign_MASI | any_inst_role | 19 | 63 | 30,2 | 2,16 | 0,491 | 19/63 vs 2/12 |
+| fisher_test | listed_private_vs_foreign_MASI | cgem_patronat | 17 | 63 | 27,0 | 4,07 | 0,273 | 17/63 vs 1/12 |
+| fisher_test | listed_private_vs_foreign_MASI | government_minister | 2 | 63 | 3,20 | 0,36 | 0,412 | 2/63 vs 1/12 |
+| fisher_test | listed_private_vs_foreign_MASI | regulator_central_bank | 0 | 63 | 0,00 | 0,00 | 0,160 | 0/63 vs 1/12 |
+
+### 7.3 Décomposition leave-one-out du surcoût d'âge féminin (`m7_women_age_premium_decomposition.csv`)
+| section | label | regime | accession_mode | n | age_or_coef | dev_vs_male_med | p_value | detail |
+|---|---|---|---|---|---|---|---|---|
+| m3_baseline | ALL_M3_managers | all | all | 143 | 4,82 | — | 0,033 | Coefficient is_fem_f dans OLS M3 (HC3) |
+| regime_medians | eep_public_F_vs_M | eep_public | all | 6 | 51,0 | 3,00 | — | M_med=48.0 | F_n=6 | M_n=55 |
+| regime_medians | listed_private_F_vs_M | listed_private | all | 2 | 48,5 | 2,00 | — | M_med=46.5 | F_n=2 | M_n=48 |
+| regime_medians | foreign_subsidiary_F_vs_M | foreign_subsidiary | all | 0 | — | — | — | M_med=49.0 | F_n=0 | M_n=32 |
+| woman_case_and_loo | Nezha Hayat (fonds_mohammed_vi) | eep_public | state_appointment | 142 | 62,0 | 14,0 | 0,086 | LOO_coef=+3.710 (delta=-1.108) |
+| woman_case_and_loo | Nadia Laraki (anp) | eep_public | state_appointment | 142 | 55,0 | 7,00 | 0,079 | LOO_coef=+4.572 (delta=-0.246) |
+| woman_case_and_loo | Fatima Guennouni (srm_rabat_sale_kenitra) | eep_public | state_appointment | 142 | 53,0 | 5,00 | 0,080 | LOO_coef=+4.573 (delta=-0.244) |
+| woman_case_and_loo | Rachida Benabdallah (agma) | listed_private | internal_promotion | 142 | 52,0 | 5,50 | 0,065 | LOO_coef=+4.802 (delta=-0.015) |
+| woman_case_and_loo | Amina Benkhadra (onhym) | eep_public | state_appointment | 142 | 49,0 | 1,00 | 0,040 | LOO_coef=+5.327 (delta=+0.509) |
+| woman_case_and_loo | Habiba Laklalech (onda) | eep_public | state_appointment | 142 | 49,0 | 1,00 | 0,008 | LOO_coef=+5.881 (delta=+1.064) |
+| woman_case_and_loo | Mounia Boucetta (madaef) | eep_public | internal_promotion | 142 | 47,0 | -1,00 | 0,057 | LOO_coef=+4.220 (delta=-0.597) |
+| woman_case_and_loo | Naoual Ben Amar (label_vie) | listed_private | internal_promotion | 142 | 45,0 | -1,50 | 0,021 | LOO_coef=+5.571 (delta=+0.754) |
+| subgroup_sensitivity | excl_state_appointment_women | private_only_F | non_state | 138 | 4,67 | -0,15 | 0,334 | F_remaining=3 |
+| subgroup_sensitivity | excl_private_women | state_only_F | state_appointment | 140 | 4,96 | 0,14 | 0,092 | F_remaining=5 |
 
 ---
 

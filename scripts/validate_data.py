@@ -69,6 +69,15 @@ EXPECTED_HEADERS = {
         "start_date", "end_date", "is_current_2026", "accession_mode",
         "regime_at_mandate_start", "source_url", "notes",
     ],
+    "board_seats.csv": [
+        "seat_id", "company_id", "director_id", "director_name", "individual_id",
+        "seat_role", "representing_entity", "is_independent", "is_female",
+        "board_type", "reference_year", "source_url", "notes",
+    ],
+    "institutional_roles.csv": [
+        "inst_role_id", "individual_id", "institution_category", "institution_name",
+        "role_title", "start_year", "end_year", "is_current_2026", "source_url", "notes",
+    ],
 }
 
 VALID_SECTORS = {
@@ -1066,6 +1075,56 @@ def validate_canonization_and_overlaps(
                     )
 
 
+def validate_relational_5j(
+    bs_rows: list[dict[str, str]],
+    ir_rows: list[dict[str, str]],
+    companies_by_id: dict[str, dict[str, str]],
+    individuals_by_id: dict[str, dict[str, str]],
+    errors: list[str],
+) -> tuple[int, int]:
+    """Contrôles Packet 5J : intégrité de board_seats.csv et institutional_roles.csv."""
+    valid_seat_roles = {"chair_exec", "chair_non_exec", "vice_chair", "director", "permanent_rep", "independent_director", "state_rep"}
+    valid_board_types = {"conseil_administration", "conseil_surveillance"}
+    valid_inst_cats = {"cgem_patronat", "government_minister", "ministerial_cabinet", "royal_commission_csmd", "regulator_central_bank"}
+    seen_sid: set[str] = set()
+    seen_cd: set[tuple[str, str]] = set()
+    for idx, r in enumerate(bs_rows, start=2):
+        sid = r["seat_id"].strip()
+        if sid in seen_sid or not sid:
+            errors.append(f"[board_seats.csv L{idx}] seat_id invalide/dupliqué : '{sid}'")
+        seen_sid.add(sid)
+        if r["company_id"] not in companies_by_id:
+            errors.append(f"[board_seats.csv L{idx}] ({sid}) company_id inconnu : '{r['company_id']}'")
+        if r["individual_id"].strip() and r["individual_id"].strip() not in individuals_by_id:
+            errors.append(f"[board_seats.csv L{idx}] ({sid}) individual_id inconnu : '{r['individual_id']}'")
+        cd = (r["company_id"], r["director_id"])
+        if cd in seen_cd:
+            errors.append(f"[board_seats.csv L{idx}] ({sid}) doublon (company_id, director_id) : {cd}")
+        seen_cd.add(cd)
+        if r["seat_role"] not in valid_seat_roles:
+            errors.append(f"[board_seats.csv L{idx}] ({sid}) seat_role invalide : '{r['seat_role']}'")
+        if r["board_type"] not in valid_board_types:
+            errors.append(f"[board_seats.csv L{idx}] ({sid}) board_type invalide : '{r['board_type']}'")
+        if not is_deep_url(r["source_url"]):
+            errors.append(f"[board_seats.csv L{idx}] ({sid}) source_url non profonde : '{r['source_url']}'")
+        check_source(r["source_url"], f"board_seats.csv L{idx} {sid}", errors)
+
+    seen_ir: set[str] = set()
+    for idx, r in enumerate(ir_rows, start=2):
+        irid = r["inst_role_id"].strip()
+        if irid in seen_ir or not irid:
+            errors.append(f"[institutional_roles.csv L{idx}] inst_role_id invalide/dupliqué : '{irid}'")
+        seen_ir.add(irid)
+        if r["individual_id"] not in individuals_by_id:
+            errors.append(f"[institutional_roles.csv L{idx}] ({irid}) individual_id inconnu : '{r['individual_id']}'")
+        if r["institution_category"] not in valid_inst_cats:
+            errors.append(f"[institutional_roles.csv L{idx}] ({irid}) institution_category invalide : '{r['institution_category']}'")
+        if not is_deep_url(r["source_url"]):
+            errors.append(f"[institutional_roles.csv L{idx}] ({irid}) source_url non profonde : '{r['source_url']}'")
+        check_source(r["source_url"], f"institutional_roles.csv L{idx} {irid}", errors)
+    return len(bs_rows), len(ir_rows)
+
+
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -1074,6 +1133,8 @@ def main() -> int:
     comp_rows = loaded.get("companies.csv", [])
     ind_rows = loaded.get("individuals.csv", [])
     mand_rows = loaded.get("mandates.csv", [])
+    bs_rows = loaded.get("board_seats.csv", [])
+    ir_rows = loaded.get("institutional_roles.csv", [])
 
     companies_by_id = validate_companies(comp_rows, errors, warnings)
     mandates_by_ind: dict[str, list[dict[str, str]]] = defaultdict(list)
@@ -1085,6 +1146,7 @@ def main() -> int:
     validate_prior_key_employers(individuals_by_id, mandates_by_ind, companies_by_id, errors)
     deep_stats = validate_deep_urls_and_consistency(comp_rows, ind_rows, mand_rows, companies_by_id, individuals_by_id, mandates_by_comp, errors, warnings)
     validate_canonization_and_overlaps(ind_rows, mandates_by_comp, errors)
+    bs_n, ir_n = validate_relational_5j(bs_rows, ir_rows, companies_by_id, individuals_by_id, errors)
     sig_count = validate_signals(set(companies_by_id.keys()), errors, warnings)
     validate_git_hygiene(errors)
 
@@ -1096,6 +1158,7 @@ def main() -> int:
     print(f"companies.csv   : {len(comp_rows)} lignes (panel 2000-2026 : {sum(1 for r in comp_rows if r['in_longitudinal_panel_2000_2026']=='true')}, échantillon N-1 : {sum(1 for r in comp_rows if r['in_n1_control_sample']=='true')})")
     print(f"individuals.csv : {len(ind_rows)} dirigeants uniques")
     print(f"mandates.csv    : {len(mand_rows)} mandats ({cur_m} CEO courants 2026 + {hist_m} CEO historiques 2000-2025 + {n1_m} COMEX_N1 courants)")
+    print(f"board_seats.csv : {bs_n} sièges de conseil | institutional_roles.csv : {ir_n} rôles institutionnels")
     print(f"signals.jsonl   : {sig_count} signaux")
     print(f"Liens profonds  : companies={deep_stats['companies']} | individuals={deep_stats['individuals']} | mandates={deep_stats['mandates']}")
 

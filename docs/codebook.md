@@ -125,3 +125,40 @@ Certaines caractéristiques individuelles sont **structurellement sous-déclaré
 - **`high_school_type` (~`7 %` renseigné)** : le lycée d'origine n'est presque jamais publié dans les documents de référence AMMC ni dans les biographies officielles (hors quelques profils très médiatisés de grandes familles ou de ministres). Variable conservée à titre indicatif uniquement, exclue des régressions multivariées.
 - **Binationalité (`nationality`, ex. `FR;MA`)** : les documents réglementaires marocains mentionnent généralement la seule nationalité marocaine ; les binationalités sont donc systématiquement sous-déclarées dans la presse et les fiches AMMC.
 - **`secondary_degree_or_mba`** : champ complémentaire non exhaustif (MBA, Executive Education, doctorat tardif, second diplôme cité publiquement). L'absence d'entrée ne prouve pas l'absence de diplôme complémentaire ; seuls les diplômes **initiaux** (`primary_school_name`, `graduation_year`) sont utilisés comme variables de contrôle générationnel et de sélection scolaire.
+
+---
+
+## 6. `data/board_seats.csv` (Task Packet 5J — Conseils du Top 25 MASI)
+
+Un enregistrement par couple unique `(company_id, director_id)`. Couvre les conseils d'administration (`conseil_administration`) et conseils de surveillance (`conseil_surveillance`) des 25 sociétés de l'échantillon contrôle MASI (`D-48`).
+
+| Colonne | Valeurs / Format | Description |
+|---|---|---|
+| `seat_id` | slug unique | `<company_id>__<director_id>` |
+| `company_id` | FK `companies.csv` | Entreprise du Top 25 MASI |
+| `director_id` | slug normalisé | Identifiant dédupliqué de l'administrateur (y compris hors `individuals.csv`) |
+| `director_name` | texte | Nom officiel de la personne physique (ou entité si aucun représentant permanent publié) |
+| `individual_id` | FK `individuals.csv` ou `""` | Renseigné lorsque l'administrateur figure dans `individuals.csv` (sans homonymie) |
+| `seat_role` | énumération | `chair_exec`, `chair_non_exec`, `vice_chair`, `director`, `permanent_rep`, `independent_director`, `state_rep` |
+| `representing_entity` | texte canonisé ou `""` | Holding / institutionnel représenté (`Al Mada`, `CDG`, `Holmarcom`, `CIMR`, `MAMDA-MCMA`, etc.) |
+| `is_independent`, `is_female` | trivalent | `true`, `false`, `unknown` |
+| `board_type` | énumération | `conseil_administration`, `conseil_surveillance` |
+| `reference_year` | entier | Millésime de référence (`2024`–`2026`) |
+| `source_url` | URL profonde stricte | Source publique Grade A/B (AMMC / RFA / gouvernance officielle) |
+
+---
+
+## 7. `data/institutional_roles.csv` (Task Packet 5J — Capital institutionnel)
+
+Passages institutionnels publics vérifiés Grade A/B sur le périmètre actif `CEO MASI` + `CEO EEP` + `COMEX_N1` (`D-48`).
+
+| Colonne | Valeurs / Format | Description |
+|---|---|---|
+| `inst_role_id` | slug unique | Identifiant unique du mandat institutionnel |
+| `individual_id` | FK `individuals.csv` | Dirigeant concerné |
+| `institution_category` | énumération | `cgem_patronat`, `government_minister`, `ministerial_cabinet`, `royal_commission_csmd`, `regulator_central_bank` |
+| `institution_name` | texte | Institution (`CGEM`, `GPBM`, `FMA`, `CSMD`, `CESE`, `Bank Al-Maghrib`, ministère, etc.) |
+| `role_title` | texte | Fonction exacte vérifiée |
+| `start_year`, `end_year` | entier ou `""` | Années connues publiquement |
+| `is_current_2026` | booléen | `true` / `false` |
+| `source_url` | URL profonde stricte | Source publique Grade A/B |

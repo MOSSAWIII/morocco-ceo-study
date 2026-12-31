@@ -1,0 +1,53 @@
+section,group,category,k,n,pct,odds_ratio,fisher_p,detail
+prevalence,CEO_Top25,any_inst_role,12,25,48.0,,,
+prevalence,CEO_Top25,cgem_patronat,11,25,44.0,,,
+prevalence,CEO_Top25,government_minister,1,25,4.0,,,
+prevalence,CEO_Top25,ministerial_cabinet,0,25,0.0,,,
+prevalence,CEO_Top25,royal_commission_csmd,0,25,0.0,,,
+prevalence,CEO_Top25,regulator_central_bank,1,25,4.0,,,
+prevalence,CEO_MASI,any_inst_role,23,79,29.1,,,
+prevalence,CEO_MASI,cgem_patronat,20,79,25.3,,,
+prevalence,CEO_MASI,government_minister,3,79,3.8,,,
+prevalence,CEO_MASI,ministerial_cabinet,0,79,0.0,,,
+prevalence,CEO_MASI,royal_commission_csmd,2,79,2.5,,,
+prevalence,CEO_MASI,regulator_central_bank,1,79,1.3,,,
+prevalence,CEO_EEP,any_inst_role,12,40,30.0,,,
+prevalence,CEO_EEP,cgem_patronat,3,40,7.5,,,
+prevalence,CEO_EEP,government_minister,2,40,5.0,,,
+prevalence,CEO_EEP,ministerial_cabinet,3,40,7.5,,,
+prevalence,CEO_EEP,royal_commission_csmd,1,40,2.5,,,
+prevalence,CEO_EEP,regulator_central_bank,5,40,12.5,,,
+prevalence,COMEX_N1,any_inst_role,5,158,3.2,,,
+prevalence,COMEX_N1,cgem_patronat,4,158,2.5,,,
+prevalence,COMEX_N1,government_minister,0,158,0.0,,,
+prevalence,COMEX_N1,ministerial_cabinet,0,158,0.0,,,
+prevalence,COMEX_N1,royal_commission_csmd,0,158,0.0,,,
+prevalence,COMEX_N1,regulator_central_bank,1,158,0.6,,,
+prevalence,CEO_MASI_EEP_listed_private,any_inst_role,19,63,30.2,,,
+prevalence,CEO_MASI_EEP_listed_private,cgem_patronat,17,63,27.0,,,
+prevalence,CEO_MASI_EEP_listed_private,government_minister,2,63,3.2,,,
+prevalence,CEO_MASI_EEP_listed_private,ministerial_cabinet,0,63,0.0,,,
+prevalence,CEO_MASI_EEP_listed_private,royal_commission_csmd,2,63,3.2,,,
+prevalence,CEO_MASI_EEP_listed_private,regulator_central_bank,0,63,0.0,,,
+prevalence,CEO_MASI_EEP_foreign_sub,any_inst_role,2,12,16.7,,,
+prevalence,CEO_MASI_EEP_foreign_sub,cgem_patronat,1,12,8.3,,,
+prevalence,CEO_MASI_EEP_foreign_sub,government_minister,1,12,8.3,,,
+prevalence,CEO_MASI_EEP_foreign_sub,ministerial_cabinet,0,12,0.0,,,
+prevalence,CEO_MASI_EEP_foreign_sub,royal_commission_csmd,0,12,0.0,,,
+prevalence,CEO_MASI_EEP_foreign_sub,regulator_central_bank,1,12,8.3,,,
+fisher_test,CEO_Top25_vs_COMEX_N1,any_inst_role,12,25,48.0,28.25,0.0,12/25 vs 5/158
+fisher_test,CEO_Top25_vs_COMEX_N1,cgem_patronat,11,25,44.0,30.25,0.0,11/25 vs 4/158
+fisher_test,CEO_Top25_vs_COMEX_N1,government_minister,1,25,4.0,,0.13661,1/25 vs 0/158
+fisher_test,CEO_Top25_vs_COMEX_N1,regulator_central_bank,1,25,4.0,6.54,0.25521,1/25 vs 1/158
+fisher_test,CEO_MASI_vs_COMEX_N1,any_inst_role,23,79,29.1,12.57,0.0,23/79 vs 5/158
+fisher_test,CEO_MASI_vs_COMEX_N1,cgem_patronat,20,79,25.3,13.05,0.0,20/79 vs 4/158
+fisher_test,CEO_MASI_vs_COMEX_N1,government_minister,3,79,3.8,,0.0361,3/79 vs 0/158
+fisher_test,CEO_MASI_vs_COMEX_N1,regulator_central_bank,1,79,1.3,2.01,1.0,1/79 vs 1/158
+fisher_test,EEP_vs_listed_private_MASI,any_inst_role,12,40,30.0,0.99,1.0,12/40 vs 19/63
+fisher_test,EEP_vs_listed_private_MASI,cgem_patronat,3,40,7.5,0.22,0.0202,3/40 vs 17/63
+fisher_test,EEP_vs_listed_private_MASI,government_minister,2,40,5.0,1.61,0.64073,2/40 vs 2/63
+fisher_test,EEP_vs_listed_private_MASI,regulator_central_bank,5,40,12.5,,0.00752,5/40 vs 0/63
+fisher_test,listed_private_vs_foreign_MASI,any_inst_role,19,63,30.2,2.16,0.49089,19/63 vs 2/12
+fisher_test,listed_private_vs_foreign_MASI,cgem_patronat,17,63,27.0,4.07,0.27252,17/63 vs 1/12
+fisher_test,listed_private_vs_foreign_MASI,government_minister,2,63,3.2,0.36,0.41191,2/63 vs 1/12
+fisher_test,listed_private_vs_foreign_MASI,regulator_central_bank,0,63,0.0,0.0,0.16,0/63 vs 1/12

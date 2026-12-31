@@ -335,6 +335,21 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
   - **Nuancé (à rapporter avec transparence dans le working paper)** : sous pondération inverse de probabilité d'observation (IPW stabilisé), la pente du vieillissement managérial s'atténue d'environ `15–17 %` (`M1 : +1,96 → +1,66` ans/déc., `p = 0,041` ; `M3 : +1,88 → +1,55` ans/déc., `p = 0,071`).
 - **Invariants vivants ajoutés** : `L2_REGIME_AT_START_COHERENCE` (`HARD`/`SOFT`), `L4_REVENUE_VINTAGE_CORE` (`HARD` : `revenue_year >= 2024` pour toute entreprise active avec CA) et validation des 4 nouvelles tables `m6_*.csv`.
 
+---
+
+## 2026-12-31 — Capital relationnel (Conseils & Institutions) et anatomie des cas déviants (Task Packet 5J)
+
+### D-48 : Nouvelles tables relationnelles `board_seats.csv` et `institutional_roles.csv`
+- **Décision** : Ouvrir deux tables relationnelles normées aux mêmes standards Grade A/B et `all(is_deep_url)` que les 3 CSV centraux :
+  1. **`data/board_seats.csv`** (`267` sièges uniques dédupliqués sur `270` bruts, `25/25` conseils du Top 25 MASI, `223` administrateurs uniques, `84` sièges appariés sans homonymie à `individuals.csv`). Les doubles sièges formels (ex. `bank_of_africa`, `marsa_maroc`) sont consolidés en une ligne unique par `(company_id, director_id)` avec mention explicite en `representing_entity` et `notes`.
+  2. **`data/institutional_roles.csv`** (`51` rôles vérifiés sur `39` dirigeants uniques dans 5 catégories contrôlées : `cgem_patronat`, `government_minister`, `ministerial_cabinet`, `royal_commission_csmd`, `regulator_central_bank`). Exclusions conservatrices des homonymes et faux indices (`loubna_boutaleb` ≠ `Lamia Boutaleb`, `mohamed_agoumi` ACAPS, `ghita_meziane`, `hynd_chkili`).
+- **Résultats clés** : composante géante d'interlocking de **`20/25` (`80,0 %`)** portée par **Al Mada (`22` sièges)**, **Holmarcom (`11`)**, **CIMR (`9` sièges, `7` conseils ; Hassan Boulaknadal = `6` conseils)**, **MAMDA-MCMA (`6`)** et **CDG (`5`)**. L'accès au conseil et au capital institutionnel sépare massivement les `CEO Top 25` des `COMEX_N1` (`board` : `52,0 %` vs `10,1 %`, `OR = 9,61` ; `inst_role` : `48,0 %` vs `3,2 %`, `OR = 28,25`, `p < 0,001`).
+
+### D-49 : Anatomie des cas déviants et décomposition du surcoût d'âge féminin (`module7_relational_and_deviants.py`)
+- **Décision** : Extraire les `69` profils déviants (`m7_deviant_cases_profiles.csv`) et effectuer une décomposition leave-one-out du surcoût d'âge féminin (`m7_women_age_premium_decomposition.csv`, `n = 143` dont `8` femmes managers dans M3).
+- **Constat empirique** : le surcoût féminin (`+4,82` ans, `p = 0,033`) est **à la fois présent dans le privé (`+4,67`) et le public (`+4,96`)** et reste positif dans **100 % des retraits LOO** (`+3,71` à `+5,88` ans), mais perd sa significativité à `5 %` sans `Nezha Hayat` (`62` ans, `p = 0,086`) — une nuance à rapporter explicitement dans le working paper.
+- **Invariants vivants** : `validate_data.py` et `tests/test_data_invariants.py` intègrent désormais `board_seats.csv`, `institutional_roles.csv` (`L3_BOARD_SEATS_INTEGRITY`, `L3_INSTITUTIONAL_ROLES_INTEGRITY`) et les `34` CSV analytiques.
+
 
 
 

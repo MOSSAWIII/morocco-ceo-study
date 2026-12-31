@@ -17,6 +17,7 @@ import module3_last_step_n1_vs_ceo as m3
 import module4_networks as m4
 import module5_free_exploration as m5
 import module6_robustness as m6
+import module7_relational_and_deviants as m7
 from common import REPORTS_DIR, TABLES_DIR, df_to_md, fmt_fr, fmt_p
 
 
@@ -28,7 +29,7 @@ def _fmt_df(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict, r6: dict) -> str:
+def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict, r6: dict, r7: dict) -> str:
     # Pull headline exact numbers directly from module results
     t1 = r1["tests"].set_index("outcome")
     n_own_wins = int((r1["tests"]["dominant_predictor"] == "ownership").sum())
@@ -143,8 +144,8 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict, r6: dict) -> 
     lines = [
         "# Analyse quantitative, tests économétriques et réseaux — Task Packet 5 (`morocco-ceo-study`)",
         "",
-        "**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5I (`regime_at_mandate_start`, poches d'opacité, revenus FY2024/2025, 4 stress-tests économétriques, 0 erreur)  ",
-        "**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 30 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*",
+        "**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5J (conseils d'administration croisés Top 25, capital institutionnel, anatomie des cas déviants, 0 erreur)  ",
+        "**Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 34 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*",
         "",
         "---",
         "",
@@ -318,6 +319,21 @@ def build_report(r1: dict, r2: dict, r3: dict, r4: dict, r5: dict, r6: dict) -> 
         "",
         "---",
         "",
+        "## 7. Capital relationnel et anatomie des cas déviants (Task Packet 5J)",
+        "",
+        "*Tableaux complets :* [m7_board_interlocks.csv](tables/m7_board_interlocks.csv), [m7_institutional_capital.csv](tables/m7_institutional_capital.csv), [m7_deviant_cases_profiles.csv](tables/m7_deviant_cases_profiles.csv), [m7_women_age_premium_decomposition.csv](tables/m7_women_age_premium_decomposition.csv).",
+        "",
+        f"### 7.1 Conseils d'administration croisés Top 25 MASI (`{r7['n_seats']}` sièges, `{r7['n_multi_dirs']}` multi-administrateurs, composante géante `{r7['giant_size']}/25`)",
+        df_to_md(_fmt_df(r7["board_interlocks"][r7["board_interlocks"]["section"].isin(["network_summary", "ceo_vs_n1_board_test", "institutional_sponsor"])].head(22))),
+        "",
+        f"### 7.2 Capital institutionnel (`{r7['n_inst_roles']}` rôles / `{r7['n_inst_unique']}` individus uniques)",
+        df_to_md(_fmt_df(r7["institutional_capital"][r7["institutional_capital"]["section"] == "fisher_test"])),
+        "",
+        "### 7.3 Décomposition leave-one-out du surcoût d'âge féminin (`m7_women_age_premium_decomposition.csv`)",
+        df_to_md(_fmt_df(r7["women_age_decomp"])),
+        "",
+        "---",
+        "",
         "*Prochaine étape suggérée : arbitrage conjoint sur les résultats de ce rapport pour sélectionner les 5 à 7 figures finales du working paper et lancer la rédaction académique (Task Packet 6).*",
     ]
     return "\n".join(lines) + "\n"
@@ -336,9 +352,11 @@ def main() -> int:
     r5 = m5.run()
     print(f"[5/6] module5 OK ({len(r5['women'])} women CEOs, {r5['n_active_companies']} active companies)")
     r6 = m6.run()
-    print(f"[6/6] module6 OK ({r6['n_regime_changed_all']} dynamic regime shifts, {r6['n_root_groups']} independent root groups)")
+    print(f"[6/7] module6 OK ({r6['n_regime_changed_all']} dynamic regime shifts, {r6['n_root_groups']} independent root groups)")
+    r7 = m7.run()
+    print(f"[7/7] module7 OK ({r7['n_seats']} board seats, {r7['n_inst_roles']} inst roles, {r7['n_deviants']} deviant cases)")
 
-    report = build_report(r1, r2, r3, r4, r5, r6)
+    report = build_report(r1, r2, r3, r4, r5, r6, r7)
     out = REPORTS_DIR / "packet5_analysis.md"
     with out.open("w", encoding="utf-8", newline="\n") as f:
         f.write(report)

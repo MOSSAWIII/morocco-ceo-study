@@ -42,9 +42,9 @@ Nestlé,4,2,0.562,foreign_subsidiary,foreign_subsidiary:3;unlisted_family:1,5,0.
 Suez,4,2,0.562,foreign_subsidiary,foreign_subsidiary:3;eep_public:1,1,0.0,3
 Cosumar,4,2,0.562,listed_private,listed_private:3;eep_public:1,3,0.0103,4
 Ministère de l'Habitat et de l'Urbanisme,4,1,0.0,eep_public,eep_public:4,5,0.0,2
-Méditel,3,3,1.099,eep_public,eep_public:1;unlisted_family:1;listed_private:1,5,0.0112,1
-Coca-Cola,3,2,0.637,eep_public,eep_public:2;foreign_subsidiary:1,3,0.0,1
 ONMT,3,2,0.637,eep_public,eep_public:2;foreign_subsidiary:1,3,0.0,1
+Coca-Cola,3,2,0.637,eep_public,eep_public:2;foreign_subsidiary:1,3,0.0,1
+Méditel,3,3,1.099,eep_public,eep_public:1;unlisted_family:1;listed_private:1,5,0.0112,1
 CDER,3,1,0.0,eep_public,eep_public:3,1,0.0,4
 APSF,3,2,0.637,listed_private,listed_private:2;eep_public:1,1,0.0,3
 Hikma,3,1,0.0,foreign_subsidiary,foreign_subsidiary:3,0,0.0,7
@@ -60,8 +60,8 @@ Crédit Agricole,3,1,0.0,listed_private,listed_private:3,0,0.0,9
 Redal,3,2,0.637,eep_public,eep_public:2;foreign_subsidiary:1,0,0.0,10
 Optorg,3,2,0.637,listed_private,listed_private:2;foreign_subsidiary:1,5,0.0196,1
 Ynna Holding,3,1,0.0,listed_private,listed_private:3,0,0.0,12
-Alliances,3,2,0.637,foreign_subsidiary,foreign_subsidiary:2;listed_private:1,2,0.0,4
 Addoha,3,1,0.0,foreign_subsidiary,foreign_subsidiary:3,5,0.0354,4
+Alliances,3,2,0.637,foreign_subsidiary,foreign_subsidiary:2;listed_private:1,2,0.0,4
 CDG Développement,3,1,0.0,eep_public,eep_public:3,7,0.0092,2
 CDG Capital,3,1,0.0,eep_public,eep_public:3,7,0.0052,2
 AMMC,3,2,0.637,eep_public,eep_public:2;mutual_or_cooperative:1,6,0.0055,3
@@ -70,12 +70,12 @@ Agence pour l'Aménagement de la Vallée du Bouregreg,3,1,0.0,eep_public,eep_pub
 RMA Watanya,3,1,0.0,listed_private,listed_private:3,2,0.0066,1
 REIM Partners,3,1,0.0,listed_private,listed_private:3,1,0.0,1
 TotalEnergies,3,2,0.637,eep_public,eep_public:2;foreign_subsidiary:1,2,0.0,4
-Bank Al-Maghrib,2,2,0.693,listed_private,listed_private:1;foreign_subsidiary:1,0,0.0,0
 CNCA,2,2,0.693,listed_private,listed_private:1;eep_public:1,0,0.0,0
 Office des Changes,2,2,0.693,listed_private,listed_private:1;mutual_or_cooperative:1,0,0.0,0
 Inspection Générale des Finances,2,2,0.693,listed_private,listed_private:1;eep_public:1,0,0.0,0
-SAEMOG,2,2,0.693,eep_public,eep_public:1;listed_private:1,0,0.0,0
+Bank Al-Maghrib,2,2,0.693,listed_private,listed_private:1;foreign_subsidiary:1,0,0.0,0
 Diana Holding,2,2,0.693,eep_public,eep_public:1;unlisted_family:1,0,0.0,0
+SAEMOG,2,2,0.693,eep_public,eep_public:1;listed_private:1,0,0.0,0
 ENSMR (ex-ENIM),2,1,0.0,eep_public,eep_public:2,0,0.0,0
 Agence Nationale des Ports (ANP),2,1,0.0,eep_public,eep_public:2,0,0.0,0
 Label'Vie,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;unlisted_family:1,0,0.0,0
@@ -86,8 +86,8 @@ ISCAE,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;eep_public:1,0,0.0,0
 Accenture,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 TotalEnergies Tunisie,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
 Mediterrania Capital Partners,2,1,0.0,listed_private,listed_private:2,0,0.0,0
-Toyota du Maroc,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 Savola,2,2,0.693,listed_private,listed_private:1;eep_public:1,0,0.0,0
+Toyota du Maroc,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 Ministère du Tourisme,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 Maroc Leasing,2,2,0.693,mixed_state_private,mixed_state_private:1;listed_private:1,0,0.0,0
 Leoni,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
@@ -99,8 +99,8 @@ Afriquia SMDC,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 Philip Morris,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;listed_private:1,0,0.0,0
 Managem,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
 ONAREP,2,2,0.693,eep_public,eep_public:1;listed_private:1,0,0.0,0
-Mondelez,2,2,0.693,listed_private,listed_private:1;foreign_subsidiary:1,0,0.0,0
 ADM,2,2,0.693,listed_private,listed_private:1;eep_public:1,0,0.0,0
+Mondelez,2,2,0.693,listed_private,listed_private:1;foreign_subsidiary:1,0,0.0,0
 Barid Al-Maghrib,2,1,0.0,eep_public,eep_public:2,0,0.0,0
 Veolia,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;listed_private:1,0,0.0,0
 BDO Paris,2,2,0.693,unlisted_family,unlisted_family:1;listed_private:1,0,0.0,0
@@ -110,11 +110,11 @@ Wafa IMA Assistance,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 Whirlpool,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;unlisted_family:1,0,0.0,0
 Domaines Agricoles,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
 Omnium des Industries et de la Promotion,2,1,0.0,listed_private,listed_private:2,0,0.0,0
-STMicroelectronics,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
 Amendis,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;eep_public:1,0,0.0,0
+STMicroelectronics,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
 Centrale Laitière,2,1,0.0,listed_private,listed_private:2,0,0.0,0
-APDN,2,1,0.0,eep_public,eep_public:2,0,0.0,0
 Ministère des Transports,2,1,0.0,eep_public,eep_public:2,0,0.0,0
+APDN,2,1,0.0,eep_public,eep_public:2,0,0.0,0
 Sopriam,2,2,0.693,listed_private,listed_private:1;unlisted_family:1,0,0.0,0
 Crédit Lyonnais,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 Club Med,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
@@ -131,8 +131,8 @@ Wafa Bourse,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 Wafabank,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 Accor,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
 Ministère de la Jeunesse et des Sports,2,2,0.693,eep_public,eep_public:1;unlisted_family:1,0,0.0,0
-Alcatel Maroc,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
 Sirmel,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
+Alcatel Maroc,2,1,0.0,foreign_subsidiary,foreign_subsidiary:2,0,0.0,0
 Trésorerie Générale du Royaume,2,1,0.0,eep_public,eep_public:2,0,0.0,0
 KPMG,2,2,0.693,listed_private,listed_private:1;foreign_subsidiary:1,0,0.0,0
 BNP Paribas CIB,2,1,0.0,listed_private,listed_private:2,0,0.0,0
@@ -147,8 +147,8 @@ Sanofi,2,1,0.0,listed_private,listed_private:2,0,0.0,0
 SOMACA,2,2,0.693,eep_public,eep_public:1;foreign_subsidiary:1,0,0.0,0
 MEDZ,2,1,0.0,eep_public,eep_public:2,0,0.0,0
 Lafarge Maroc,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;unlisted_family:1,0,0.0,0
-Ambassade du Maroc en France,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;eep_public:1,0,0.0,0
 Administration des Douanes,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;mixed_state_private:1,0,0.0,0
+Ambassade du Maroc en France,2,2,0.693,foreign_subsidiary,foreign_subsidiary:1;eep_public:1,0,0.0,0
 CDG Capital Gestion,2,1,0.0,eep_public,eep_public:2,0,0.0,0
 SGLN,2,1,0.0,eep_public,eep_public:2,0,0.0,0
 Banque Mondiale,2,1,0.0,eep_public,eep_public:2,0,0.0,0
@@ -164,41 +164,41 @@ BMAO,2,2,0.693,eep_public,eep_public:1;unlisted_family:1,0,0.0,0
 FMDT,2,1,0.0,eep_public,eep_public:2,0,0.0,0
 Banque du Maroc,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 RAMAPAR,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-CNTA,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 CMCB,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+CNTA,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 AGA Ingénierie,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 TEAM-Maroc,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
-Atlanta Assurances,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Alliance Africaine des Assurances,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Atlanta Assurances,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Comeca Group,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Fininvest,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 CBAO (Attijariwafa bank Sénégal),1,1,0.0,listed_private,listed_private:1,0,0.0,0
-RADEEMA,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-RAK (Kénitra),1,1,0.0,eep_public,eep_public:1,0,0.0,0
 RADEEJ,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+RAK (Kénitra),1,1,0.0,eep_public,eep_public:1,0,0.0,0
+RADEEMA,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 ONHYM,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Vinci Energies,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Agence pour le Développement des Provinces du Sud,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 IB Sud,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-IOSP (Compagnie Générale des Eaux),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Digital Equipment France,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+IOSP (Compagnie Générale des Eaux),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Direction Générale des Impôts,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Metropolitan Life Insurance,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 CMS Generation,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Metropolitan Life Insurance,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 CNSS,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Al Mada (Onapar),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 AXA,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Parunion,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Al Mada (Onapar),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 La Centrale des Travaux Africains,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Archos Technology,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Capital Consulting,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 FMSAR,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Saaïdi & Associés,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Ministère de la Privatisation,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Centre de Traitement à Haute Énergie (Amiens),1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Saaïdi & Associés,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Institut National d'Oncologie (Rabat),1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Ministère des Postes et Télécommunications,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Centre de Traitement à Haute Énergie (Amiens),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 ONPT,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Ministère des Postes et Télécommunications,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 S2M,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Hightech Informatique,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Groupe El Alami,1,1,0.0,listed_private,listed_private:1,0,0.0,0
@@ -212,16 +212,16 @@ Bel Maroc,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 SNRT,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 BJ Group,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Paribas,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Upline Alternative Investments,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
+Banque Populaire de Rabat-Kénitra,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
 Upline Investments,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
 Plastic Omnium,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
-Banque Populaire de Rabat-Kénitra,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
-Valeo,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Upline Alternative Investments,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
 Polydesign Systems,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Transfor Papier,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Valeo,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Deutsche Bank,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Barclays Capital,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Amethis,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Deutsche Bank,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Université Paris-Dauphine,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Direction de l'Aviation Civile,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Eurafric,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
@@ -236,35 +236,35 @@ Attijariwafa bank Europe (Paris),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Wafa Assurance,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 SIGMA TECH,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 BNDE,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Wilmar,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Reuters France,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Wilmar,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Maghreb Oxygène,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Ericsson,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 DHL Express,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Imperial Brands,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Ericsson,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 "Schneider Electric (Paris, Londres)",1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 BRPM,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Salafin,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Bossard & Gemini Consulting,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Lafarge,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Bossard & Gemini Consulting,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Palmeraie Développement,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 ING,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-OCP Green Energy,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-FEV,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-HydroJeel,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Air Liquide,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 D2T,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 INNOVX (UM6P),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Air Liquide,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+HydroJeel,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+FEV,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+OCP Green Energy,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 International Education Group,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 BCG,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 ODDO BHF,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Edmond de Rothschild,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Upline Securities,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Mercer Management Consulting,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Almutlaq Group,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Upline Securities,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Team Maroc,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Mutandis,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Almutlaq Group,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 HIST,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Mutandis,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Ministère de l'Économie (FR),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Veolia México,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Société Eau du Grand Lyon,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
@@ -274,52 +274,52 @@ BMCE Capital Conseil,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Ministère de la Pêche,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 IMEG,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Souriau,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Al Wataniya,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Ambassade du Maroc en Espagne,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Al Wataniya,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Chaabi Leasing,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
 UIB Tunisie,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Eqdom,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Les Eaux Minérales d'Oulmès,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Sema Group,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Maroc Telecommerce,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Interbank,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
+Sema Group,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Forafric,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 CITIC Dicastal,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Settavex,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 British American Tobacco,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 FNCA,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Atlamed,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Mediafinance,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-MedCap Partners,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Orga Consultants,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Atlamed,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+MedCap Partners,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Eurofactor,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-VR Factorem,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Natixis Factor,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-RAID (Tanger),1,1,0.0,eep_public,eep_public:1,0,0.0,0
+VR Factorem,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 SPC Tanger,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+RAID (Tanger),1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Brasseries du Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-SBM,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 PepsiCo,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+SBM,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 GlaxoSmithKline Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Sumitomo,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Veolia Transport,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Sumitomo,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Ciments Calcia,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Groupama,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Groupama Assicurazioni,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Groupama,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 EHTP Casablanca,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Colas,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Danone Autriche,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Danone Clover (Afrique du Sud),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Blédina,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Danone France,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Danone Clover (Afrique du Sud),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Danone Mexique,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-GA,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Holcim Liban,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Saint-Gobain,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Danone Autriche,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Holcim Outre-Mer,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Holcim Liban,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+GA,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 3F,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Saham Finances,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Saint-Gobain,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 CNIA Saada,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Saham Finances,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Hamant-Carmignac,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Wilaya Grand Casablanca,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Bureau Veritas Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
@@ -335,75 +335,75 @@ CTM Messagerie,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Locasom,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 SOBRAGA (Gabon),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Equatorial Coca-Cola Bottling Company (ECCBC),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Mondial Assistance,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 MARGEC,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Mondial Assistance,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Matra,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Sicotreil,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 RADEEF,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Axim Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 TSYPROM,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+DIORH Consulting,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Stellantis,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Centrale Danone,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-DIORH Consulting,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 AIC Métallurgie,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 SFBT (Tunisie),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Orange,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Heracles General Cement,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Bain & Company,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Inwi Money,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Wana Corporate (inwi),1,1,0.0,eep_public,eep_public:1,0,0.0,0
 FC Communication,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Inwi Money,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 SMIT,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-AXA Direct Korea,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-AXA Global Direct,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-AXA XL Asia,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Forvis Mazars,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Direct Seguros,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+AXA XL Asia,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+AXA Direct Korea,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+AXA Global Direct,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 SATCO,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Sabancı Holding,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Akçansa,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Avenir Global Investment Advisors,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Sabancı Holding,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Crédit Agricole Indosuez,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Avenir Global Investment Advisors,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 British Petroleum (BP),1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Shell,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
-Schlumberger,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Siger,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Schlumberger,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Marfin,1,1,0.0,mutual_or_cooperative,mutual_or_cooperative:1,0,0.0,0
 Lustucru,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Cema Bois de l'Atlas,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Groupe Safari,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
+Cema Bois de l'Atlas,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Capgemini,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Attijariwafa bank Europe,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Institut Marocain des Administrateurs,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Jaïda,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Institut Marocain des Administrateurs,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Fondation CDG,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Ooredoo,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-MTN Cameroun,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Deutsche Telekom,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 T-Mobile,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+MTN Cameroun,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Danone Algérie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Danone Afrique du Sud,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Danone Nigeria,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Danone Algérie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Petromin International,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
-G4S,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Veolia Water Middle East,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+G4S,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Société Générale CIB,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Dar Tawfir,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Tetra Pak,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Marchica Med Afrique,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Stafim (Peugeot Tunisie),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Lear Corporation,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-A.R.D. Consultants,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Groupe Dennis,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Briqueterie Jbel Annour,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Groupe Dennis,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+A.R.D. Consultants,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+CEA,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 La Mancha,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Areva,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-CEA,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Artémis Conseil,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Bosch Morocco,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Cuatrecasas,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-AXA Assurance Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Artémis Conseil,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Manpower,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+AXA Assurance Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 McKinsey,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Westinghouse Electric Corporation,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Dial Technologies,1,1,0.0,listed_private,listed_private:1,0,0.0,0
@@ -416,55 +416,55 @@ Es Saada,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Corral Petroleum Holdings,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Sogerma Maroc Aviation (Airbus),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Wafa Foncière,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-"AP-HP (Henri Mondor, Necker, Pitié-Salpêtrière)",1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Clinique Abdelmoumen,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Gustave Roussy,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-MEDRC,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-SEMIDE/EMWIS,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-WECEN,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-RCREEE,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Clinique Abdelmoumen,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+"AP-HP (Henri Mondor, Necker, Pitié-Salpêtrière)",1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Université de Valence,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+MEDRC,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+RCREEE,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+WECEN,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+SEMIDE/EMWIS,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Innovative Trade Resources,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Truffle Capital,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-OSEAD,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Auplata,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+OSEAD,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Truffle Capital,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Total Marketing & Services (Europe de l'Est),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Équipe Cousteau (Calypso),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Brasseries du Burkina (Groupe Castel),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 "Sodibo (Groupe Castel, Burkina Faso)",1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Société des Brasseries du Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Brasseries du Burkina (Groupe Castel),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Équipe Cousteau (Calypso),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 CNPF,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-FrieslandCampina,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Pharmalys Laboratories SA,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-BancWest,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+FrieslandCampina,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Bank of the West,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+BancWest,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 BNP Paribas Suisse,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Steria,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Microsoft Maroc / Afrique du Nord,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Ministère des Pêches maritimes,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
-Steria,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Maroc Telecom,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Université Al Akhawayn,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Chambre des Représentants,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Al-Safi Danone,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-United Naghi Group,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Nadec,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Extra,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+United Naghi Group,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Exane BNP Paribas,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-e& (Etisalat),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Vodafone,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Waha Capital,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-ADNOC,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+e& (Etisalat),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Abu Dhabi Fund for Development,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Masdar,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+ADNOC,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Waha Capital,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Abu Dhabi Department of Economic Development,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Borouge,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Masdar,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Université Hassan II de Casablanca,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Upline Courtage (groupe BCP),1,1,0.0,mutual_or_cooperative,mutual_or_cooperative:1,0,0.0,0
 Taawouniyate Taamine Takafuli,1,1,0.0,mutual_or_cooperative,mutual_or_cooperative:1,0,0.0,0
 Indosuez (CFI),1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Holcim Azerbaïdjan,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 LafargeHolcim Grèce,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 LafargeHolcim Russia,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Holcim Azerbaïdjan,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 AMDI (Agence Marocaine de Développement des Investissements),1,1,0.0,eep_public,eep_public:1,0,0.0,0
 CFG Capital,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Ipsen,1,1,0.0,listed_private,listed_private:1,0,0.0,0
@@ -477,24 +477,24 @@ Industrielle Alliance,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Rabat Région Mobilité,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Société du Tramway de Rabat-Salé,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Tribeca Asset Management,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Auplata Mining Group,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Caterpillar,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Auplata Mining Group,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Bel,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Creditanstalt Investment Bank,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Essroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Interbulk,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-FyM,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Asia Cement,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+FyM,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Essroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Zellidja,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Armée française,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Vivo Energy Maurice,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Armée française,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Delmas Gabon,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Groupe Petrom,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Nomura International,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Isaaf Mondial Assistance,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 KPMG Consulting France,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Kudelski Group,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Isaaf Mondial Assistance,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Nokia Networks,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Kudelski Group,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Novartis,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 MSD,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Bayer Schering,1,1,0.0,listed_private,listed_private:1,0,0.0,0
@@ -506,32 +506,32 @@ Ministère des Habous et des Affaires islamiques,1,1,0.0,listed_private,listed_p
 ERAC Marrakech-Tensift,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 BNP Paribas Personal Finance,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 RADEM,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Alistitmar Chaabi,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
 Chaabi LLD,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
-Parenin,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Alistitmar Chaabi,1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
 Citibank Tunisie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Parenin,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 INPPLC,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Renault Tanger Exploitation,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Renault Espagne,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Ministère de l'Industrie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Renault Tanger Exploitation,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Alcatel,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Ministère de l'Industrie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Fonds Mohammed VI pour l'Investissement,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Fipar-Holding,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Ministère de l'Environnement,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Université Mohammed V,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Manufacture de Fès,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Saïda Star Auto,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Bois de l'Atlas,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Carsud,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Bois de l'Atlas,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Dallah Al Baraka,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Saïda Star Auto,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Manufacture de Fès,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Afriquia Logistique,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 ACAS,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 SCA,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Société des Ciments Français,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 RADEEL,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-New Marina Casablanca,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Madaëf,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Société de Développement de Saïdia,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Madaëf,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+New Marina Casablanca,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Médiafinance,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 ONCF,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Maroc Soir,1,1,0.0,eep_public,eep_public:1,0,0.0,0
@@ -540,31 +540,31 @@ Wafa Takaful,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Sophanord,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Moussahama,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Famo,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-CFC Audit Systèmes,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 La Marocaine des Jeux et des Sports,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+CFC Audit Systèmes,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Africa Re,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Maroc Hôtels & Villages,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 SCET-SCOM,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-DTZ Asset Management,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 A6 Gestion,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+DTZ Asset Management,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Dyar Al Madina,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Bymaro (Bouygues),1,1,0.0,eep_public,eep_public:1,0,0.0,0
 IBM France,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 CNIA,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Union Gabonaise de Banque (UGB),1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Chloride,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 El Mawassir,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Cotamac,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Maestro,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Safripac,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Chloride,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Nacinox,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-DEM Group,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Maestro,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Cotamac,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Safripac,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Tractafric Motors,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Draper Lab,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Draper Laboratory,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Rensselaer Polytechnic Institute,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Cabinet Royal,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+DEM Group,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Bechtel,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Draper Laboratory,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Cabinet Royal,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Rensselaer Polytechnic Institute,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Draper Lab,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 SOMEPI,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Régie des Tabacs,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Afriquia Lubrifiants,1,1,0.0,listed_private,listed_private:1,0,0.0,0
@@ -576,29 +576,29 @@ Ministère des Affaires étrangères,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 BMCI Salaf,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 ONEE,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Decisio Consulting,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Beko,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Electrolux,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
+Beko,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Sothema,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Ministère du Commerce extérieur,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Ministère de l'Équipement et de l'Eau,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Tawssil,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Zuari Cement,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-SNEC,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Groupe Al Omrane,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Interlames du Maroc,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+SNEC,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 SMESI,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Reminex,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 HSBC France,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Marriott International,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Actif Invest,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Banco Inversión Marbella,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Banco Atlántico,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Bravo y Garayalde,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Banco Inversión Marbella,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 FMPS,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Lycée Moulay Youssef,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 RTM,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Canal+ Horizons,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 CCM,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Lycée Moulay Youssef,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Office National de l'Électricité (ONE),1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Groupe BPCE,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 FEC,1,1,0.0,eep_public,eep_public:1,0,0.0,0
@@ -609,67 +609,67 @@ Veolia Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Bank of Africa (BMCE),1,1,0.0,mixed_state_private,mixed_state_private:1,0,0.0,0
 Marsa Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Groupe Avril,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Cetelem,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+UCB,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 TEB (BNP Paribas Turquie),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 UkrSibbank,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-UCB,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Cetelem,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Cimencam (Cameroun),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Lafarge Turquie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Cimencam (Cameroun),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 CFAO Automotive Algérie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Ibn Sina Pharma,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Unilever Tunisie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Sanofi Algérie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Ibn Sina Pharma,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 NCRM (Groupe Medtech),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Dimatit,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Maghreb Steel,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Groupe Sekkat,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Ingelec,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
+Maghreb Steel,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 CMI,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Ministère de l'Emploi,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Ambassade du Maroc en Russie,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Ministère de l'Emploi,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Innovatron Ingénierie,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 BDO Maroc,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 ArcelorMittal,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Arcelor,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Arbed,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Clinique Socrates,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Sovac (DZ),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+FCA Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 SMEIA,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Bugshan Automotive Group,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-FCA Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Philips,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Thomson,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Alliance Africaine d'Assurances,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Philips,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Sovac (DZ),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Compagnie Africaine d'Assurances,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Alliance Africaine d'Assurances,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Wilaya Casablanca-Settat,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Unimer,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Altadis,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Nareva,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Aesis Advisory,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-CFCA,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Nareva,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Renault,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+CFCA,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Corporate Value Associates,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 ADEREE,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 AMSSNuR,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 CID,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 CGEM (ex-VP),1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Groupe Safari-Sofipar-Cofimar,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
-Laboratoires El Adwya,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Princesse El Materi Holding,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Groupe Princesse El Materi,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Olka Group,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Laboratoires El Adwya,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Avendis,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Olka Group,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Fromageries Bel,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Régie publicitaire SNRT,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Holsatek,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Dar El Berrad,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Air Liquide Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Sacilor,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Dar El Berrad,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 MAN Truck & Bus France,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+"CUCA S.A. (Groupe Castel, Angola)",1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 "SOBEBRA (Groupe Castel, Bénin)",1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Delmas (Angola),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 "Maersk Line (Togo, Sénégal)",1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-"CUCA S.A. (Groupe Castel, Angola)",1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Bamburi Cement,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Sal. Oppenheim,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Dresdner Bank AG,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
@@ -680,59 +680,59 @@ Air Total International,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Nokia,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 MIM Consulting Group,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 FedEx,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Tanger Med,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Ithmar Capital,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Tanger Med,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Total Eren,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+IFC,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Calyon CIB,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Dresdner Kleinwort Benson,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Natixis CIB,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-IFC,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Vattenfall Europe Power Management GmbH,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Somaca,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Leoni (ex-Valeo),1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Exton Consulting,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-AUDA,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Saham Assistance,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+AUDA,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Sanlam Pan Africa Maroc,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Cap des Négociants,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Charaf Corporation SA,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Renault Trucks,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Fiat Group Automobiles (FCA),1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
-Profilium IT Services,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Bechtel France,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Profilium IT Services,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Distrisoft,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Université de Valenciennes,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Concis,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Ministère de la Justice,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Archos Conseil,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 SOMAV,1,1,0.0,eep_public,eep_public:1,0,0.0,0
+Ministère de la Justice,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 CNRS,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Université de Valenciennes,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Global Network System,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-BP Shore (Groupe BCP),1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Bull Ingénierie France,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+BP Shore (Groupe BCP),1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Global Network System,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 AES Corporation,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Ministère de l'Éducation Nationale,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 ENSET Mohammedia,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 CFG Gestion,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Samine,1,1,0.0,listed_private,listed_private:1,0,0.0,0
-Holding Al Omrane,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Dar Al Khibra,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Holding Al Omrane,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 CIOR,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 RAMSA,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Texa,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 Papelera de Tetouan,1,1,0.0,eep_public,eep_public:1,0,0.0,0
-Camai,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Texa,1,1,0.0,eep_public,eep_public:1,0,0.0,0
 SICDA,1,1,0.0,listed_private,listed_private:1,0,0.0,0
+Camai,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Attijari Finances Corp,1,1,0.0,listed_private,listed_private:1,0,0.0,0
 Automobiles Citroën,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-PSA Maghreb,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Peugeot Algérie,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+PSA Maghreb,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
+Dorlian & Associés,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Matis Aerospace,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 MCA & Associés,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
-Dorlian & Associés,1,1,0.0,foreign_subsidiary,foreign_subsidiary:1,0,0.0,0
 Xerox,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 IBM,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Primarios,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Safa Bourse,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
-Intendance des Palais Royaux,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
 Crédit Agricole du Maroc,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
+Intendance des Palais Royaux,1,1,0.0,unlisted_family,unlisted_family:1,0,0.0,0
