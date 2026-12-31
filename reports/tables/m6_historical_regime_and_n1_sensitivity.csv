@@ -1,34 +1,34 @@
 part,spec,metric,n,val_primary,val_secondary,p_value,converged,detail
 regime_diff_summary,all_mandates_vs_panel,n_regime_changed,653,77.0,75.0,,True,all_mandates=77/653 | panel_ceo=75/390
-A_ma_ge_trend,static_2026:listed_private,ma_ge_0007_to_2126_pct,138,8.8,36.4,0.02479,True,CA Z=2.24
+A_ma_ge_trend,static_2026:listed_private,ma_ge_0007_to_2126_pct,149,8.1,34.8,0.03693,True,CA Z=2.09
 A_km_survival_all,static_2026:listed_private,median_tenure_yrs,169,11.69,69.5,,True,events=104 | S10=54.3%
-A_ma_ge_trend,static_2026:eep_public,ma_ge_0007_to_2126_pct,109,13.3,37.9,0.00585,True,CA Z=2.76
+A_ma_ge_trend,static_2026:eep_public,ma_ge_0007_to_2126_pct,111,12.9,40.0,0.00299,True,CA Z=2.97
 A_km_survival_all,static_2026:eep_public,median_tenure_yrs,126,6.58,62.6,,True,events=86 | S10=35.6%
-A_ma_ge_trend,static_2026:foreign_subsidiary,ma_ge_0007_to_2126_pct,63,0.0,0.0,0.30449,True,CA Z=1.03
+A_ma_ge_trend,static_2026:foreign_subsidiary,ma_ge_0007_to_2126_pct,66,0.0,0.0,0.28133,True,CA Z=1.08
 A_km_survival_all,static_2026:foreign_subsidiary,median_tenure_yrs,81,4.5,40.3,,True,events=67 | S10=25.2%
 A_logrank_3reg,static_2026:all_dated,chi2_logrank,376,36.75,,0.0,True,
 A_logrank_3reg,static_2026:entrants_2000_plus,chi2_logrank,311,20.28,,4e-05,True,
-A_ma_ge_trend,dynamic_start:listed_private,ma_ge_0007_to_2126_pct,105,3.6,33.3,0.00147,True,CA Z=3.18
+A_ma_ge_trend,dynamic_start:listed_private,ma_ge_0007_to_2126_pct,110,3.4,31.6,0.00119,True,CA Z=3.24
 A_km_survival_all,dynamic_start:listed_private,median_tenure_yrs,126,9.39,62.6,,True,events=77 | S10=45.9%
-A_ma_ge_trend,dynamic_start:eep_public,ma_ge_0007_to_2126_pct,111,12.9,37.9,0.00411,True,CA Z=2.87
+A_ma_ge_trend,dynamic_start:eep_public,ma_ge_0007_to_2126_pct,113,12.5,40.0,0.00206,True,CA Z=3.08
 A_km_survival_all,dynamic_start:eep_public,median_tenure_yrs,131,7.0,64.3,,True,events=91 | S10=35.8%
-A_ma_ge_trend,dynamic_start:foreign_subsidiary,ma_ge_0007_to_2126_pct,60,0.0,7.1,0.13509,True,CA Z=1.49
+A_ma_ge_trend,dynamic_start:foreign_subsidiary,ma_ge_0007_to_2126_pct,66,0.0,7.1,0.10903,True,CA Z=1.60
 A_km_survival_all,dynamic_start:foreign_subsidiary,median_tenure_yrs,81,4.59,39.8,,True,events=65 | S10=21.5%
 A_logrank_3reg,dynamic_start:all_dated,chi2_logrank,338,25.34,,0.0,True,
 A_logrank_3reg,dynamic_start:entrants_2000_plus,chi2_logrank,295,15.69,,0.00039,True,
-B_n1_firth_sensitivity,baseline_5i,is_ma_f,123,0.117,-2.143,0.00102,True,"events=25 | CI=[0.02,0.66]"
-B_n1_firth_sensitivity,baseline_5i,is_cons,123,0.176,-1.738,0.00255,True,"events=25 | CI=[0.04,0.73]"
-B_n1_firth_sensitivity,baseline_5i,is_fem_f,123,0.248,-1.394,0.01643,True,"events=25 | CI=[0.06,1.05]"
-B_n1_firth_sensitivity,excl_general_management,is_ma_f,106,0.12,-2.117,0.0017,True,"events=20 | CI=[0.02,0.69]"
-B_n1_firth_sensitivity,excl_general_management,is_cons,106,0.224,-1.494,0.01493,True,"events=20 | CI=[0.05,0.99]"
-B_n1_firth_sensitivity,excl_general_management,is_fem_f,106,0.147,-1.919,0.00597,True,"events=20 | CI=[0.02,0.88]"
-B_n1_firth_sensitivity,control_general_management,is_ma_f,123,0.122,-2.105,0.00163,True,"events=25 | CI=[0.02,0.70]"
-B_n1_firth_sensitivity,control_general_management,is_cons,123,0.179,-1.72,0.00263,True,"events=25 | CI=[0.04,0.73]"
-B_n1_firth_sensitivity,control_general_management,is_fem_f,123,0.256,-1.361,0.01948,True,"events=25 | CI=[0.06,1.08]"
-B_n1_firth_sensitivity,control_general_management,is_gm,123,1.251,0.224,0.31466,True,"events=25 | CI=[0.36,4.31]"
-B_n1_comex_size_weight,lpm_unweighted_cluster,is_ma_f,123,-0.25,0.066,0.00016,True,R2=0.141
-B_n1_comex_size_weight,lpm_unweighted_cluster,is_cons,123,-0.232,0.072,0.0014,True,R2=0.141
-B_n1_comex_size_weight,lpm_unweighted_cluster,is_fem_f,123,-0.179,0.063,0.00417,True,R2=0.141
-B_n1_comex_size_weight,lpm_equal_firm_weight_1_over_n,is_ma_f,123,-0.396,0.196,0.04332,True,R2=0.213
-B_n1_comex_size_weight,lpm_equal_firm_weight_1_over_n,is_cons,123,-0.363,0.167,0.02958,True,R2=0.213
-B_n1_comex_size_weight,lpm_equal_firm_weight_1_over_n,is_fem_f,123,-0.271,0.158,0.08582,True,R2=0.213
+B_n1_firth_sensitivity,baseline_5i,is_ma_f,124,0.121,-2.115,0.00118,True,"events=25 | CI=[0.02,0.68]"
+B_n1_firth_sensitivity,baseline_5i,is_cons,124,0.182,-1.704,0.003,True,"events=25 | CI=[0.04,0.75]"
+B_n1_firth_sensitivity,baseline_5i,is_fem_f,124,0.256,-1.362,0.01852,True,"events=25 | CI=[0.06,1.08]"
+B_n1_firth_sensitivity,excl_general_management,is_ma_f,107,0.125,-2.079,0.00203,True,"events=20 | CI=[0.02,0.72]"
+B_n1_firth_sensitivity,excl_general_management,is_cons,107,0.235,-1.448,0.01758,True,"events=20 | CI=[0.05,1.04]"
+B_n1_firth_sensitivity,excl_general_management,is_fem_f,107,0.153,-1.876,0.00702,True,"events=20 | CI=[0.03,0.91]"
+B_n1_firth_sensitivity,control_general_management,is_ma_f,124,0.126,-2.072,0.0019,True,"events=25 | CI=[0.02,0.72]"
+B_n1_firth_sensitivity,control_general_management,is_cons,124,0.185,-1.69,0.00305,True,"events=25 | CI=[0.05,0.75]"
+B_n1_firth_sensitivity,control_general_management,is_fem_f,124,0.266,-1.326,0.02206,True,"events=25 | CI=[0.06,1.12]"
+B_n1_firth_sensitivity,control_general_management,is_gm,124,1.293,0.257,0.3049,True,"events=25 | CI=[0.38,4.44]"
+B_n1_comex_size_weight,lpm_unweighted_cluster,is_ma_f,124,-0.246,0.066,0.00019,True,R2=0.136
+B_n1_comex_size_weight,lpm_unweighted_cluster,is_cons,124,-0.226,0.071,0.00149,True,R2=0.136
+B_n1_comex_size_weight,lpm_unweighted_cluster,is_fem_f,124,-0.175,0.061,0.00422,True,R2=0.136
+B_n1_comex_size_weight,lpm_equal_firm_weight_1_over_n,is_ma_f,124,-0.394,0.196,0.04423,True,R2=0.209
+B_n1_comex_size_weight,lpm_equal_firm_weight_1_over_n,is_cons,124,-0.359,0.167,0.03089,True,R2=0.209
+B_n1_comex_size_weight,lpm_equal_firm_weight_1_over_n,is_fem_f,124,-0.268,0.157,0.08908,True,R2=0.209

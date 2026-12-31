@@ -1,7 +1,7 @@
 spec,feature,label,ceo_k,ceo_n,ceo_pct,n1_k,n1_n,n1_pct,diff_pp,odds_ratio,fisher_p
-specA_top25_matched,fr_ge,Grande École française,13,25,52.0,36,118,30.5,21.5,2.47,0.06169
-specA_top25_matched,ma_ge,Grande École marocaine,1,25,4.0,37,118,31.4,-27.4,0.09,0.00488
-specA_top25_matched,intl_sch,Diplôme international,6,25,24.0,13,118,11.0,13.0,2.55,0.10369
+specA_top25_matched,fr_ge,Grande École française,13,25,52.0,36,120,30.0,22.0,2.53,0.03962
+specA_top25_matched,ma_ge,Grande École marocaine,1,25,4.0,38,120,31.7,-27.7,0.09,0.00278
+specA_top25_matched,intl_sch,Diplôme international,6,25,24.0,13,120,10.8,13.2,2.6,0.1002
 specA_top25_matched,female_f,Femme (genre F),2,25,8.0,37,158,23.4,-15.4,0.28,0.11317
 specA_top25_matched,cons_stint,Passage conseil / IB,2,25,8.0,32,121,26.4,-18.4,0.24,0.06647
 specA_top25_matched,pub_stint,Passage secteur public / EEP,4,25,16.0,21,117,17.9,-1.9,0.87,1.0
@@ -11,9 +11,9 @@ specA_top25_matched,fn_finance,Fonction finance_audit,8,25,32.0,34,158,21.5,10.5
 specA_top25_matched,fn_ops,Fonction operations_engineering,5,25,20.0,46,158,29.1,-9.1,0.61,0.47272
 specA_top25_matched,fn_comm,Fonction commercial_marketing,1,25,4.0,30,158,19.0,-15.0,0.18,0.08347
 specA_top25_matched,fn_gm,Fonction general_management,5,25,20.0,13,158,8.2,11.8,2.79,0.07747
-specB_all_masi,fr_ge,Grande École française,31,70,44.3,36,118,30.5,13.8,1.81,0.06086
-specB_all_masi,ma_ge,Grande École marocaine,9,70,12.9,37,118,31.4,-18.5,0.32,0.00479
-specB_all_masi,intl_sch,Diplôme international,12,70,17.1,13,118,11.0,6.1,1.67,0.26908
+specB_all_masi,fr_ge,Grande École française,31,71,43.7,36,120,30.0,13.7,1.81,0.06143
+specB_all_masi,ma_ge,Grande École marocaine,9,71,12.7,38,120,31.7,-19.0,0.31,0.00313
+specB_all_masi,intl_sch,Diplôme international,12,71,16.9,13,120,10.8,6.1,1.67,0.26912
 specB_all_masi,female_f,Femme (genre F),4,81,4.9,37,158,23.4,-18.5,0.17,0.00022
 specB_all_masi,cons_stint,Passage conseil / IB,7,74,9.5,32,121,26.4,-17.0,0.29,0.00516
 specB_all_masi,pub_stint,Passage secteur public / EEP,15,76,19.7,21,117,17.9,1.8,1.12,0.85035
@@ -23,9 +23,9 @@ specB_all_masi,fn_finance,Fonction finance_audit,16,81,19.8,34,158,21.5,-1.8,0.9
 specB_all_masi,fn_ops,Fonction operations_engineering,15,81,18.5,46,158,29.1,-10.6,0.55,0.0857
 specB_all_masi,fn_comm,Fonction commercial_marketing,4,81,4.9,30,158,19.0,-14.0,0.22,0.00294
 specB_all_masi,fn_gm,Fonction general_management,25,81,30.9,13,158,8.2,22.6,4.98,2e-05
-specC_excl_sonasid_cosumar,fr_ge,Grande École française,13,23,56.5,36,115,31.3,25.2,2.85,0.03069
-specC_excl_sonasid_cosumar,ma_ge,Grande École marocaine,1,23,4.3,36,115,31.3,-27.0,0.1,0.00827
-specC_excl_sonasid_cosumar,intl_sch,Diplôme international,6,23,26.1,12,115,10.4,15.7,3.03,0.08141
+specC_excl_sonasid_cosumar,fr_ge,Grande École française,13,23,56.5,36,117,30.8,25.8,2.92,0.0296
+specC_excl_sonasid_cosumar,ma_ge,Grande École marocaine,1,23,4.3,37,117,31.6,-27.3,0.1,0.00486
+specC_excl_sonasid_cosumar,intl_sch,Diplôme international,6,23,26.1,12,117,10.3,15.8,3.09,0.07994
 specC_excl_sonasid_cosumar,female_f,Femme (genre F),2,23,8.7,30,140,21.4,-12.7,0.35,0.255
 specC_excl_sonasid_cosumar,cons_stint,Passage conseil / IB,2,23,8.7,32,118,27.1,-18.4,0.26,0.06579
 specC_excl_sonasid_cosumar,pub_stint,Passage secteur public / EEP,4,23,17.4,21,114,18.4,-1.0,0.93,1.0

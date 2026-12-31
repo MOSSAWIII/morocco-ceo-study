@@ -1,15 +1,17 @@
 section,label,regime,accession_mode,n,age_or_coef,dev_vs_male_med,p_value,detail
-m3_baseline,ALL_M3_managers,all,all,143,4.817,,0.03337,Coefficient is_fem_f dans OLS M3 (HC3)
-regime_medians,eep_public_F_vs_M,eep_public,all,6,51.0,3.0,,M_med=48.0 | F_n=6 | M_n=55
-regime_medians,listed_private_F_vs_M,listed_private,all,2,48.5,2.0,,M_med=46.5 | F_n=2 | M_n=48
-regime_medians,foreign_subsidiary_F_vs_M,foreign_subsidiary,all,0,,,,M_med=49.0 | F_n=0 | M_n=32
-woman_case_and_loo,Nezha Hayat (fonds_mohammed_vi),eep_public,state_appointment,142,62.0,14.0,0.08604,LOO_coef=+3.710 (delta=-1.108)
-woman_case_and_loo,Nadia Laraki (anp),eep_public,state_appointment,142,55.0,7.0,0.0791,LOO_coef=+4.572 (delta=-0.246)
-woman_case_and_loo,Fatima Guennouni (srm_rabat_sale_kenitra),eep_public,state_appointment,142,53.0,5.0,0.08008,LOO_coef=+4.573 (delta=-0.244)
-woman_case_and_loo,Rachida Benabdallah (agma),listed_private,internal_promotion,142,52.0,5.5,0.06532,LOO_coef=+4.802 (delta=-0.015)
-woman_case_and_loo,Amina Benkhadra (onhym),eep_public,state_appointment,142,49.0,1.0,0.04038,LOO_coef=+5.327 (delta=+0.509)
-woman_case_and_loo,Habiba Laklalech (onda),eep_public,state_appointment,142,49.0,1.0,0.00811,LOO_coef=+5.881 (delta=+1.064)
-woman_case_and_loo,Mounia Boucetta (madaef),eep_public,internal_promotion,142,47.0,-1.0,0.0574,LOO_coef=+4.220 (delta=-0.597)
-woman_case_and_loo,Naoual Ben Amar (label_vie),listed_private,internal_promotion,142,45.0,-1.5,0.02075,LOO_coef=+5.571 (delta=+0.754)
-subgroup_sensitivity,excl_state_appointment_women,private_only_F,non_state,138,4.665,-0.152,0.33391,F_remaining=3
-subgroup_sensitivity,excl_private_women,state_only_F,state_appointment,140,4.957,0.14,0.09247,F_remaining=5
+m3_baseline,ALL_M3_managers,all,all,181,2.8,,0.18308,Coefficient is_fem_f dans OLS M3 (HC3)
+regime_medians,eep_public_F_vs_M,eep_public,all,6,51.0,4.0,,M_med=47.0 | F_n=6 | M_n=65
+regime_medians,listed_private_F_vs_M,listed_private,all,4,47.0,-1.0,,M_med=48.0 | F_n=4 | M_n=67
+regime_medians,foreign_subsidiary_F_vs_M,foreign_subsidiary,all,0,,,,M_med=49.0 | F_n=0 | M_n=39
+woman_case_and_loo,Nezha Hayat (fonds_mohammed_vi),eep_public,state_appointment,180,62.0,15.0,0.36227,LOO_coef=+1.662 (delta=-1.138)
+woman_case_and_loo,Nadia Laraki (anp),eep_public,state_appointment,180,55.0,8.0,0.29968,LOO_coef=+2.382 (delta=-0.418)
+woman_case_and_loo,Fatima Guennouni (srm_rabat_sale_kenitra),eep_public,state_appointment,180,53.0,6.0,0.2937,LOO_coef=+2.367 (delta=-0.433)
+woman_case_and_loo,Rachida Benabdallah (agma),listed_private,internal_promotion,180,52.0,4.0,0.23077,LOO_coef=+2.799 (delta=-0.001)
+woman_case_and_loo,Habiba Laklalech (onda),eep_public,state_appointment,180,49.0,2.0,0.12019,LOO_coef=+3.441 (delta=+0.641)
+woman_case_and_loo,Souad Benbachir Hassani (cfg_bank),listed_private,internal_promotion,180,49.0,1.0,0.24185,LOO_coef=+2.690 (delta=-0.111)
+woman_case_and_loo,Amina Benkhadra (onhym),eep_public,state_appointment,180,49.0,2.0,0.22255,LOO_coef=+2.907 (delta=+0.107)
+woman_case_and_loo,Mounia Boucetta (madaef),eep_public,internal_promotion,180,47.0,0.0,0.23956,LOO_coef=+2.708 (delta=-0.092)
+woman_case_and_loo,Naoual Ben Amar (label_vie),listed_private,internal_promotion,180,45.0,-3.0,0.09894,LOO_coef=+3.565 (delta=+0.765)
+woman_case_and_loo,Soumaya Tazi (immorente_invest),listed_private,external_private_hire,180,40.0,-8.0,0.07365,LOO_coef=+3.688 (delta=+0.888)
+subgroup_sensitivity,excl_state_appointment_women,private_only_F,non_state,176,0.323,-2.477,0.90092,F_remaining=5
+subgroup_sensitivity,excl_private_women,state_only_F,state_appointment,176,5.406,2.606,0.09172,F_remaining=5

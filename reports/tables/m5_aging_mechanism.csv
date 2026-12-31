@@ -1,47 +1,47 @@
 block,metric,n_total,n_valid,median_2000_2007,median_2008_2015,median_2016_2020,median_2021_2026,delta_2126_vs_0007,spearman_rho,p_value,coef,se,r2,adj_r2,detail
-obs_vs_grad,ALL_2000_plus_non_founder,302,149,46.5,47.0,52.0,52.0,5.5,0.191,0.01946,,,,,combined_imp
-obs_vs_grad,birth_only_obs,302,122,47.0,47.0,52.5,54.0,7.0,0.259,0.00393,,,,,start_year - birth_year
-obs_vs_grad,grad_only_proxy23,302,53,47.5,47.0,43.0,51.0,3.5,0.234,0.09109,,,,,start_year - (graduation_year - 23)
-career_length_grad,years_since_graduation,302,53,24.5,24.0,20.0,28.0,3.5,0.234,0.09109,,,,,start_year - graduation_year
-by_regime,listed_private,112,50,46.0,45.5,52.0,51.0,5.0,0.231,0.10661,,,,,
-by_regime,eep_public,109,61,48.0,46.0,53.0,53.0,5.0,0.246,0.05647,,,,,
-by_regime,foreign_subsidiary,69,32,52.0,47.0,57.0,48.0,-4.0,-0.046,0.80309,,,,,
-by_regime,MASI_top25,71,43,49.0,49.0,52.5,54.0,5.0,0.334,0.02878,,,,,
-by_regime,MASI_other,91,31,45.0,43.0,48.5,47.5,2.5,0.089,0.63524,,,,,
-by_accession,internal_promotion,94,39,45.0,47.0,52.0,50.0,5.0,0.361,0.02399,,,,,
-by_accession,external_private_hire,57,26,46.0,50.0,53.0,49.0,3.0,0.147,0.47321,,,,,
-by_accession,state_appointment,96,64,48.0,46.0,53.0,53.0,5.0,0.264,0.03503,,,,,
-by_accession,foreign_parent_transfer,54,20,56.5,47.0,50.5,52.0,-4.5,-0.284,0.22524,,,,,
-by_sector,Banque_Assurance,80,45,46.0,47.5,52.0,54.0,8.0,0.342,0.0214,,,,,
-by_sector,Industrie_BTP_Auto,56,15,49.0,47.0,53.0,43.0,-6.0,-0.187,0.50522,,,,,
-by_sector,Energie_Mines_Telecoms,54,34,49.0,45.0,53.0,51.0,2.0,0.0,0.99897,,,,,
-by_sector,Services_Dist_Transport_Holding,112,55,45.0,47.0,47.0,52.0,7.0,0.303,0.02451,,,,,
-first_vs_serial,first_time_ceo,273,126,46.0,46.5,52.0,52.0,6.0,0.209,0.01889,,,,,
-first_vs_serial,serial_ceo,29,23,50.5,52.0,52.0,57.5,7.0,0.165,0.451,,,,,
+obs_vs_grad,ALL_2000_plus_non_founder,302,189,47.0,47.0,52.0,52.0,5.0,0.165,0.02295,,,,,combined_imp
+obs_vs_grad,birth_only_obs,302,157,47.0,47.0,53.0,53.0,6.0,0.193,0.01524,,,,,start_year - birth_year
+obs_vs_grad,grad_only_proxy23,302,77,48.0,47.0,48.5,52.0,4.0,0.178,0.12073,,,,,start_year - (graduation_year - 23)
+career_length_grad,years_since_graduation,302,77,25.0,24.0,25.5,29.0,4.0,0.178,0.12073,,,,,start_year - graduation_year
+by_regime,listed_private,112,71,47.0,45.5,52.0,52.0,5.0,0.155,0.19715,,,,,
+by_regime,eep_public,109,71,46.0,47.0,49.0,53.0,7.0,0.244,0.04038,,,,,
+by_regime,foreign_subsidiary,69,39,49.5,47.0,56.0,48.0,-1.5,-0.019,0.90974,,,,,
+by_regime,MASI_top25,71,51,49.0,48.5,52.5,54.5,5.5,0.274,0.05193,,,,,
+by_regime,MASI_other,91,48,49.5,45.0,48.5,50.0,0.5,0.025,0.86469,,,,,
+by_accession,internal_promotion,94,58,46.0,47.0,52.5,52.0,6.0,0.319,0.01455,,,,,
+by_accession,external_private_hire,58,33,46.0,47.5,52.5,45.0,-1.0,0.02,0.91106,,,,,
+by_accession,state_appointment,96,71,47.0,47.0,49.0,53.0,6.0,0.242,0.04164,,,,,
+by_accession,foreign_parent_transfer,54,27,55.5,44.0,50.5,52.0,-3.5,-0.211,0.29013,,,,,
+by_sector,Banque_Assurance,80,53,46.0,48.0,52.0,53.5,7.5,0.312,0.02302,,,,,
+by_sector,Industrie_BTP_Auto,56,31,50.0,45.0,51.0,43.0,-7.0,-0.06,0.7477,,,,,
+by_sector,Energie_Mines_Telecoms,54,41,49.0,47.0,53.0,51.0,2.0,0.051,0.75028,,,,,
+by_sector,Services_Dist_Transport_Holding,112,64,47.0,47.0,47.0,53.5,6.5,0.255,0.0418,,,,,
+first_vs_serial,first_time_ceo,273,164,46.0,47.0,52.0,52.0,6.0,0.168,0.03156,,,,,
+first_vs_serial,serial_ceo,29,25,51.0,52.0,52.0,61.0,10.0,0.244,0.23925,,,,,
 first_vs_serial,serial_share_pct,302,29,9.2,12.3,5.8,9.8,0.6,,,,,,,% mandats occupés par un dirigeant ayant déjà dirigé une autre entreprise du panel
-predecessor_links,pred_duration_vs_incoming_age,231,112,4.2,5.8,5.1,4.7,0.5,-0.086,0.36628,,,,,"Corrélation de Spearman (pred_duration_yrs, age_at_start_imp)"
-predecessor_links,pred_exit_age_vs_incoming_age,111,62,56.5,52.0,59.0,58.0,1.5,0.105,0.41553,,,,,"Corrélation de Spearman (pred_exit_age_imp, age_at_start_imp)"
-cohort_birth_year,implied_birth_year_median,302,149,1957.0,1965.0,1965.5,1972.0,15.0,0.659,0.0,,,,,IQR 2000-2007: [1950-1960]; 2008-2015: [1961-1968]; 2016-2020: [1962-1972]; 2021-2026: [1967-1979]
-stock_vs_flow,active_2026,92,52,49.0,46.0,51.0,52.0,3.0,0.199,0.15806,,,,,
-stock_vs_flow,ended_mandates,210,97,46.0,47.0,52.0,56.5,10.5,0.208,0.04118,,,,,
-stock_vs_flow,constant_perimeter_pre2008,248,123,46.5,47.0,52.0,52.0,5.5,0.201,0.02586,,,,,
-ols_decomposition,M1_unadjusted:const,143,143,,,,,,,0.0,46.169,1.146,0.043,0.036,HC3 p=0.00000 | cluster_firm p=0.00000
-ols_decomposition,M1_unadjusted:start_year_dec,143,143,,,,,,,0.01445,1.957,0.8,0.043,0.036,HC3 p=0.01445 | cluster_firm p=0.02359
-ols_decomposition,M2_regime_accession:const,143,143,,,,,,,0.0,43.579,1.383,0.102,0.062,HC3 p=0.00000 | cluster_firm p=0.00000
-ols_decomposition,M2_regime_accession:start_year_dec,143,143,,,,,,,0.02666,1.779,0.803,0.102,0.062,HC3 p=0.02666 | cluster_firm p=0.04020
-ols_decomposition,M2_regime_accession:is_eep,143,143,,,,,,,0.5732,-5.319,9.442,0.102,0.062,HC3 p=0.57320 | cluster_firm p=0.26665
-ols_decomposition,M2_regime_accession:is_for,143,143,,,,,,,0.61821,1.114,2.235,0.102,0.062,HC3 p=0.61821 | cluster_firm p=0.63153
-ols_decomposition,M2_regime_accession:is_ext,143,143,,,,,,,0.07716,3.421,1.936,0.102,0.062,HC3 p=0.07716 | cluster_firm p=0.02941
-ols_decomposition,M2_regime_accession:is_state,143,143,,,,,,,0.35983,8.61,9.403,0.102,0.062,HC3 p=0.35983 | cluster_firm p=0.06921
-ols_decomposition,M2_regime_accession:is_fpt,143,143,,,,,,,0.16025,3.826,2.725,0.102,0.062,HC3 p=0.16025 | cluster_firm p=0.19486
-ols_decomposition,M3_full_controls:const,143,143,,,,,,,0.0,41.392,2.211,0.203,0.143,HC3 p=0.00000 | cluster_firm p=0.00000
-ols_decomposition,M3_full_controls:start_year_dec,143,143,,,,,,,0.01087,2.21,0.868,0.203,0.143,HC3 p=0.01087 | cluster_firm p=0.01100
-ols_decomposition,M3_full_controls:is_serial,143,143,,,,,,,0.00627,4.585,1.678,0.203,0.143,HC3 p=0.00627 | cluster_firm p=0.00226
-ols_decomposition,M3_full_controls:is_ma_ge_f,143,143,,,,,,,0.03841,-3.422,1.653,0.203,0.143,HC3 p=0.03841 | cluster_firm p=0.02524
-ols_decomposition,M3_full_controls:is_fem_f,143,143,,,,,,,0.03337,4.817,2.264,0.203,0.143,HC3 p=0.03337 | cluster_firm p=0.01328
-ols_decomposition,M3_full_controls:is_const_pre2008,143,143,,,,,,,0.30319,1.943,1.887,0.203,0.143,HC3 p=0.30319 | cluster_firm p=0.32277
-ols_decomposition,M3_full_controls:is_eep,143,143,,,,,,,0.66937,-3.059,7.164,0.203,0.143,HC3 p=0.66937 | cluster_firm p=0.42826
-ols_decomposition,M3_full_controls:is_for,143,143,,,,,,,0.93159,0.187,2.175,0.203,0.143,HC3 p=0.93159 | cluster_firm p=0.93281
-ols_decomposition,M3_full_controls:is_ext,143,143,,,,,,,0.16768,2.772,2.009,0.203,0.143,HC3 p=0.16768 | cluster_firm p=0.15549
-ols_decomposition,M3_full_controls:is_state,143,143,,,,,,,0.38679,6.192,7.154,0.203,0.143,HC3 p=0.38679 | cluster_firm p=0.10959
-ols_decomposition,M3_full_controls:is_fpt,143,143,,,,,,,0.09708,4.523,2.726,0.203,0.143,HC3 p=0.09708 | cluster_firm p=0.13200
+predecessor_links,pred_duration_vs_incoming_age,231,142,4.2,5.8,5.1,4.7,0.5,-0.127,0.13229,,,,,"Corrélation de Spearman (pred_duration_yrs, age_at_start_imp)"
+predecessor_links,pred_exit_age_vs_incoming_age,144,93,56.0,52.5,59.0,57.5,1.5,0.214,0.03972,,,,,"Corrélation de Spearman (pred_exit_age_imp, age_at_start_imp)"
+cohort_birth_year,implied_birth_year_median,302,189,1956.0,1965.0,1966.0,1972.0,16.0,0.635,0.0,,,,,IQR 2000-2007: [1950-1960]; 2008-2015: [1961-1968]; 2016-2020: [1962-1972]; 2021-2026: [1967-1980]
+stock_vs_flow,active_2026,92,56,49.0,46.0,49.0,51.5,2.5,0.187,0.16841,,,,,
+stock_vs_flow,ended_mandates,210,133,47.0,47.0,52.0,55.0,8.0,0.197,0.02309,,,,,
+stock_vs_flow,constant_perimeter_pre2008,248,155,47.0,47.0,52.5,52.0,5.0,0.194,0.01531,,,,,
+ols_decomposition,M1_unadjusted:const,181,181,,,,,,,0.0,46.345,1.073,0.033,0.028,HC3 p=0.00000 | cluster_firm p=0.00000
+ols_decomposition,M1_unadjusted:start_year_dec,181,181,,,,,,,0.01861,1.834,0.779,0.033,0.028,HC3 p=0.01861 | cluster_firm p=0.03007
+ols_decomposition,M2_regime_accession:const,181,181,,,,,,,0.0,45.277,1.476,0.046,0.013,HC3 p=0.00000 | cluster_firm p=0.00000
+ols_decomposition,M2_regime_accession:start_year_dec,181,181,,,,,,,0.0262,1.762,0.792,0.046,0.013,HC3 p=0.02620 | cluster_firm p=0.04029
+ols_decomposition,M2_regime_accession:is_eep,181,181,,,,,,,0.88072,-0.486,3.237,0.046,0.013,HC3 p=0.88072 | cluster_firm p=0.85426
+ols_decomposition,M2_regime_accession:is_for,181,181,,,,,,,0.47914,1.272,1.797,0.046,0.013,HC3 p=0.47914 | cluster_firm p=0.50980
+ols_decomposition,M2_regime_accession:is_ext,181,181,,,,,,,0.68352,0.787,1.932,0.046,0.013,HC3 p=0.68352 | cluster_firm p=0.62230
+ols_decomposition,M2_regime_accession:is_state,181,181,,,,,,,0.54996,1.868,3.125,0.046,0.013,HC3 p=0.54996 | cluster_firm p=0.46894
+ols_decomposition,M2_regime_accession:is_fpt,181,181,,,,,,,0.42176,1.632,2.031,0.046,0.013,HC3 p=0.42176 | cluster_firm p=0.46674
+ols_decomposition,M3_full_controls:const,181,181,,,,,,,0.0,40.628,2.106,0.147,0.096,HC3 p=0.00000 | cluster_firm p=0.00000
+ols_decomposition,M3_full_controls:start_year_dec,181,181,,,,,,,0.0024,2.538,0.836,0.147,0.096,HC3 p=0.00240 | cluster_firm p=0.00235
+ols_decomposition,M3_full_controls:is_serial,181,181,,,,,,,0.00217,5.239,1.709,0.147,0.096,HC3 p=0.00217 | cluster_firm p=0.00098
+ols_decomposition,M3_full_controls:is_ma_ge_f,181,181,,,,,,,0.14319,-2.159,1.475,0.147,0.096,HC3 p=0.14319 | cluster_firm p=0.11914
+ols_decomposition,M3_full_controls:is_fem_f,181,181,,,,,,,0.18308,2.8,2.103,0.147,0.096,HC3 p=0.18308 | cluster_firm p=0.11791
+ols_decomposition,M3_full_controls:is_const_pre2008,181,181,,,,,,,0.01002,4.252,1.651,0.147,0.096,HC3 p=0.01002 | cluster_firm p=0.02079
+ols_decomposition,M3_full_controls:is_eep,181,181,,,,,,,0.6051,1.397,2.702,0.147,0.096,HC3 p=0.60510 | cluster_firm p=0.48699
+ols_decomposition,M3_full_controls:is_for,181,181,,,,,,,0.90673,0.209,1.783,0.147,0.096,HC3 p=0.90673 | cluster_firm p=0.91003
+ols_decomposition,M3_full_controls:is_ext,181,181,,,,,,,0.96959,-0.073,1.904,0.147,0.096,HC3 p=0.96959 | cluster_firm p=0.96807
+ols_decomposition,M3_full_controls:is_state,181,181,,,,,,,0.99861,-0.005,2.632,0.147,0.096,HC3 p=0.99861 | cluster_firm p=0.99813
+ols_decomposition,M3_full_controls:is_fpt,181,181,,,,,,,0.30025,2.094,2.021,0.147,0.096,HC3 p=0.30025 | cluster_firm p=0.34393

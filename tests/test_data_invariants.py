@@ -497,6 +497,8 @@ def check_level3(comps: list[dict], inds: list[dict], mands: list[dict], sigs: l
                 out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", irid, f"individual_id inconnu: {r['individual_id']}"))
             if r["institution_category"] not in valid_ic:
                 out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", irid, f"catégorie invalide: {r['institution_category']}"))
+            if r.get("timing_vs_ceo", "") not in {"pre_ceo", "same_year", "post_ceo", "n1_only", "unknown"}:
+                out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", irid, f"timing_vs_ceo invalide: {r.get('timing_vs_ceo', '')}"))
             if r["start_year"] and r["end_year"] and int(r["start_year"]) > int(r["end_year"]):
                 out.append(Finding(3, "L3_INSTITUTIONAL_ROLES_INTEGRITY", "HARD", irid, f"start_year > end_year ({r['start_year']} > {r['end_year']})"))
             if not _is_deep_url(r["source_url"]) or GENERIC_RANK_RE.search(r["source_url"]):
@@ -535,11 +537,13 @@ def check_level4(comps: list[dict]) -> list[Finding]:
                 out.append(Finding(4, "L4_REVENUE_PLAUSIBILITY", "HARD", cid, f"revenue_mad_millions={v} <= 0"))
             if not mt:
                 out.append(Finding(4, "L4_REVENUE_PLAUSIBILITY", "HARD", cid, f"revenue_metric_type manquant pour revenue={v}"))
-            if mt == "Actifs":
-                if c["sector"] not in ("Banque", "Assurance", "Holding diversifié"):
+            if mt in ("Actifs", "Cotisations"):
+                if mt == "Actifs" and c["sector"] not in ("Banque", "Assurance", "Holding diversifié"):
                     out.append(Finding(4, "L4_MACRO_PARTITIONS", "HARD", cid, f"Actifs sur secteur non financier '{c['sector']}'"))
-                if v > 500000:
+                if mt == "Actifs" and v > 500000:
                     out.append(Finding(4, "L4_REVENUE_PLAUSIBILITY", "SOFT", cid, f"Actifs extrêmes={v} MDH"))
+                if mt == "Cotisations" and c["is_public_agency"] != "true":
+                    out.append(Finding(4, "L4_MACRO_PARTITIONS", "HARD", cid, f"Cotisations sur entité non-agence publique"))
             else:
                 if v < 10 or v > 100000:
                     out.append(Finding(4, "L4_REVENUE_PLAUSIBILITY", "SOFT", cid, f"{mt} extrême={v} MDH ({c['revenue_year']})"))
@@ -560,11 +564,12 @@ def check_level4(comps: list[dict]) -> list[Finding]:
     n1_n = sum(1 for c in comps if c["in_n1_control_sample"] == "true")
     if n1_n != 25:
         out.append(Finding(4, "L4_MACRO_PARTITIONS", "HARD", "n1_control_sample", f"effectif N-1={n1_n} != 25"))
-    # Living invariant 5I: every active company with revenue must have vintage >= 2024
+    # Living invariant 5I/5M: active MASI must have vintage >= 2024 (HARD); non-MASI FY2023 is SOFT (if latest public)
     for c in active:
         ry = c["revenue_year"].strip()
         if c["revenue_mad_millions"].strip() and (not ry or int(ry) < 2024):
-            out.append(Finding(4, "L4_REVENUE_VINTAGE_CORE", "HARD", c["company_id"], f"millésime CA obsolète: revenue_year='{ry}' < 2024"))
+            sev = "HARD" if c["is_masi_2026"] == "true" else "SOFT"
+            out.append(Finding(4, "L4_REVENUE_VINTAGE_CORE", sev, c["company_id"], f"millésime CA obsolète: revenue_year='{ry}' < 2024"))
     return out
 
 
@@ -595,11 +600,11 @@ def check_level5(comps: list[dict], inds: list[dict], mands: list[dict]) -> list
             if col in df.columns and df[col].isna().any():
                 out.append(Finding(5, "L5_NO_INF_OR_BAD_NAN", "HARD", f"{fname}.{col}", "NaN inattendu dans colonne de comptage"))
 
-    # Guarantee Actifs (CDG 382k, CIMR 102k) are excluded from m5_size_effects.csv flow quartiles
+    # Guarantee Actifs & Cotisations are excluded from m5_size_effects.csv flow quartiles
     max_flow = max(
         float(c["revenue_mad_millions"])
         for c in comps
-        if c["status_2026"] == "active" and c["revenue_mad_millions"].strip() and c["revenue_metric_type"] != "Actifs"
+        if c["status_2026"] == "active" and c["revenue_mad_millions"].strip() and c["revenue_metric_type"] not in ("Actifs", "Cotisations")
     )
     df_sz = pd.read_csv(TABLES_DIR / "m5_size_effects.csv")
     q4 = df_sz[df_sz["quartile"] == "Q4_plus_grand"]

@@ -76,7 +76,7 @@ EXPECTED_HEADERS = {
     ],
     "institutional_roles.csv": [
         "inst_role_id", "individual_id", "institution_category", "institution_name",
-        "role_title", "start_year", "end_year", "is_current_2026", "source_url", "notes",
+        "role_title", "start_year", "end_year", "is_current_2026", "timing_vs_ceo", "source_url", "notes",
     ],
 }
 
@@ -89,10 +89,25 @@ VALID_OWNERSHIP_REGIMES = {
     "listed_private", "eep_public", "unlisted_family", "foreign_subsidiary",
     "mixed_state_private", "mutual_or_cooperative",
 }
-VALID_REVENUE_METRICS = {"", "CA", "PNB", "Primes", "Actifs"}
+VALID_REVENUE_METRICS = {"", "CA", "PNB", "Primes", "Cotisations", "Actifs"}
 VALID_GOVERNANCE_STRUCTURES = {"", "moniste_cumule", "moniste_dissocie", "dualiste", "eep_conseil_admin", "autre"}
 VALID_BOARD_CONTROL_TYPES = {"", "family", "state", "institutional_private", "foreign_parent", "dispersed"}
-VALID_COMEX_AVAILABILITY = {"", "true", "false", "unknown"}
+VALID_COMEX_AVAILABILITY = {"true", "false", "unknown", "not_in_n1_sample"}
+VALID_TIMING_VS_CEO = {"pre_ceo", "same_year", "post_ceo", "n1_only", "unknown"}
+VALID_SIGNAL_TYPES = {
+    "leadership_transition",
+    "governance_change",
+    "ownership_ma_change",
+    "revolving_door",
+    "n1_pipeline_event",
+    "board_interlock",
+    "institutional_role",
+    "short_interim_excluded",
+    "data_quality_fix",
+    "data_gap_opacity",
+    "methodology_note",
+    "sector_macro_trend",
+}
 VALID_STATUS_2026 = {"active", "merged", "delisted"}
 VALID_BOOLS = {"true", "false"}
 VALID_TRIVALENTS = {"true", "false", "unknown"}
@@ -190,6 +205,8 @@ def levenshtein_le2(a: str, b: str) -> int:
 def compute_completeness(ind: dict[str, str], mandates_for_ind: list[dict[str, str]]) -> float:
     checks = [
         ind["gender"] in {"M", "F"},
+        ind["birth_year"].strip() != "",
+        ind["graduation_year"].strip() != "",
         ind["primary_school_name"].strip() != "",
         ind["primary_school_category"] != "unknown",
         ind["primary_study_country"] != "unknown",
@@ -581,6 +598,8 @@ def validate_signals(valid_company_ids: set[str], errors: list[str], warnings: l
                 errors.append(f"[signals.jsonl L{idx}] Clé '{k}' vide")
         if not DATE_FULL_RE.match(str(obj["date"]).strip()):
             errors.append(f"[signals.jsonl L{idx}] Date invalide : '{obj['date']}'")
+        if str(obj["signal_type"]).strip() not in VALID_SIGNAL_TYPES:
+            errors.append(f"[signals.jsonl L{idx}] signal_type hors taxonomie canonique : '{obj['signal_type']}'")
         check_source(str(obj["source"]), f"signals.jsonl L{idx}", errors)
         eid = str(obj["entity_id"]).strip()
         if eid not in valid_company_ids and not re.match(r"^(sector|market|masi|eep|panel|source|macro)_", eid):
@@ -1119,6 +1138,8 @@ def validate_relational_5j(
             errors.append(f"[institutional_roles.csv L{idx}] ({irid}) individual_id inconnu : '{r['individual_id']}'")
         if r["institution_category"] not in valid_inst_cats:
             errors.append(f"[institutional_roles.csv L{idx}] ({irid}) institution_category invalide : '{r['institution_category']}'")
+        if r["timing_vs_ceo"] not in VALID_TIMING_VS_CEO:
+            errors.append(f"[institutional_roles.csv L{idx}] ({irid}) timing_vs_ceo invalide : '{r['timing_vs_ceo']}'")
         if not is_deep_url(r["source_url"]):
             errors.append(f"[institutional_roles.csv L{idx}] ({irid}) source_url non profonde : '{r['source_url']}'")
         check_source(r["source_url"], f"institutional_roles.csv L{idx} {irid}", errors)

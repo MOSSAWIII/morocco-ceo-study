@@ -43,11 +43,11 @@ Un enregistrement par entité économique suivie (groupe consolidant, filiale co
 | `in_longitudinal_panel_2000_2026` | booléen | `true`, `false` | Oui | `true` pour toutes les sociétés MASI 2026, EEP stratégiques, ex-cotées/OPR et entités disparues depuis 2000. |
 | `in_n1_control_sample` | booléen | `true`, `false` | Oui | `true` pour les 25–30 grandes sociétés cotées MASI retenues pour le groupe de contrôle COMEX/DGD (Packet 4). Implique `is_masi_2026 = true`. |
 | `revenue_mad_millions` | nombre positif ou `""` | Décimal `.` > 0 | Non | Dernier CA consolidé (ou PNB / primes émises / actifs) vérifié en millions de MAD. |
-| `revenue_metric_type` | énumération ou `""` | `CA`, `PNB`, `Primes`, `Actifs`, `""` | Conditionnel | Obligatoire si `revenue_mad_millions` est renseigné. |
+| `revenue_metric_type` | énumération ou `""` | `CA`, `PNB`, `Primes`, `Cotisations`, `Actifs`, `""` | Conditionnel | Obligatoire si `revenue_mad_millions` est renseigné (`Cotisations` réservé aux caisses sociales publiques CNSS/CMR ; isolé des quartiles industriels `CA`/`PNB`/`Primes` avec `Actifs`). |
 | `revenue_year` | entier ou `""` | `1995` à `2026`, `""` | Conditionnel | Exercice fiscal de la métrique publiée. Obligatoire si `revenue_mad_millions` est renseigné. |
 | `governance_structure` | énumération ou `""` | `moniste_cumule`, `moniste_dissocie`, `dualiste`, `eep_conseil_admin`, `autre`, `""` | Non | Architecture de gouvernance effective au 30/12/2026. |
 | `board_control_type` | énumération ou `""` | `family`, `state`, `institutional_private`, `foreign_parent`, `dispersed`, `""` | Non | Nature du contrôle exercé au conseil d'administration ou de surveillance. |
-| `comex_n1_public_available` | énumération ou `""` | `true`, `false`, `unknown`, `""` | Non | Disponibilité publique nominative du COMEX/CODIR/DGD (évaluée sur le Top 30 MASI). |
+| `comex_n1_public_available` | énumération | `true`, `false`, `unknown`, `not_in_n1_sample` | Oui | Disponibilité publique nominative du COMEX/CODIR/DGD (évaluée sur le Top 30 MASI ; `not_in_n1_sample` pour les entités hors périmètre d'audit N-1). |
 | `status_2026` | énumération | `active`, `merged`, `delisted` | Oui | `active` (inclut les OPR actives), `merged` (fusionnée/absorbée), `delisted` (liquidée/radiée/transférée). |
 | `source_url` | URL ou réf. précise | Non vide | Oui | Source principale vérifiable. |
 | `notes` | texte | Libre, factuel et neutre | Non | Ticker BVC, dates d'IPO/OPR/fusion, nuances actionnariales ou de gouvernance. |
@@ -85,7 +85,7 @@ Un enregistrement par dirigeant exécutif unique (une même personne dirigeant p
 | `international_career` | trivalent | `true`, `false`, `unknown` | Expérience **professionnelle** significative documentée hors du Maroc (les études supérieures à l'étranger seules ne suffisent pas, `D-42`). |
 | `dominant_function_pre_ceo` | énumération | `finance_audit`, `operations_engineering`, `commercial_marketing`, `strategy_consulting`, `general_management`, `public_administration`, `legal_hr`, `entrepreneur_founder`, `unknown` | Filière fonctionnelle dominante avant l'accès au poste de numéro 1. |
 | `prior_key_employers` | texte | Liste séparée par `;` (normalisée) ou `""` | Principaux employeurs **antérieurs** documentés (incubateurs). Ne jamais y faire figurer l'employeur courant 2026 ni le dernier mandat historique (contrôle bloquant `[EMPLOYEUR_COURANT_DANS_PRIOR]` dans `scripts/validate_data.py`). |
-| `data_completeness_score` | décimal `0.00`–`1.00` | Calculé automatiquement sur 10 critères | Score de complétude : 8 champs individuels (`gender`, `primary_school_name`, `primary_school_category`, `primary_study_country`, `dominant_function_pre_ceo`, `public_sector_stint`, `consulting_or_ib_stint`, `international_career`) + 2 champs du mandat principal courant (`start_date` renseigné, `accession_mode` ≠ `unknown`). |
+| `data_completeness_score` | décimal `0.00`–`1.00` | Calculé automatiquement sur **12 critères** (`D-52`) | Score de complétude recalibré au Packet 5M : 10 champs individuels (`gender`, `birth_year`, `graduation_year`, `primary_school_name`, `primary_school_category`, `primary_study_country`, `dominant_function_pre_ceo`, `public_sector_stint`, `consulting_or_ib_stint`, `international_career`) + 2 champs du mandat principal (`start_date` renseigné, `accession_mode` ≠ `unknown`). |
 | `source_urls` | texte | URL(s) canonique(s) séparées par `;` | Sources publiques vérifiables de la notice biographique (non vide). |
 | `notes` | texte | Factuel et neutre | Précisions utiles ou lacunes documentées. Le marqueur `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]` signale une fiche fouillée sérieusement (protocole `/allint` public) sans trace publique fiable d'établissement de formation initiale. |
 
@@ -115,6 +115,8 @@ Un enregistrement par couple `(company_id, individual_id, rôle/période)`. Couv
 ## 4. `data/signals.jsonl`
 
 Un objet JSON valide par ligne consignant les signaux faibles, mutations structurelles et cas limites observés sur le terrain. Clés obligatoires : `date` (`YYYY-MM-DD`), `entity_id`, `signal_type`, `detail`, `source`.
+
+Depuis le Packet 5M (`D-52`), `signal_type` est verrouillé sur une **taxonomie fermée de 12 types canoniques** : `leadership_transition`, `governance_change`, `ownership_ma_change`, `revolving_door`, `n1_pipeline_event`, `board_interlock`, `institutional_role`, `short_interim_excluded`, `data_quality_fix`, `data_gap_opacity`, `methodology_note`, `sector_macro_trend`.
 
 ---
 
@@ -161,4 +163,5 @@ Passages institutionnels publics vérifiés Grade A/B sur le périmètre actif `
 | `role_title` | texte | Fonction exacte vérifiée |
 | `start_year`, `end_year` | entier ou `""` | Années connues publiquement |
 | `is_current_2026` | booléen | `true` / `false` |
+| `timing_vs_ceo` | énumération | `pre_ceo`, `same_year`, `post_ceo`, `n1_only`, `unknown` (calculé automatiquement : `start_year` vs première année `CEO` connue dans `mandates.csv`, `D-52`) |
 | `source_url` | URL profonde stricte | Source publique Grade A/B |

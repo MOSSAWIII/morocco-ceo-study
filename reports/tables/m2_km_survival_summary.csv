@@ -5,7 +5,7 @@ all_dated_panel,ownership_regime,foreign_subsidiary,81,67,14,4.5,3.42,5.5,40.3,2
 all_dated_panel,ownership_regime,listed_private,169,104,65,11.69,8.41,16.5,69.5,54.3,9.79
 all_dated_panel,ownership_regime,mixed_state_private,10,8,2,6.01,3.92,7.25,62.5,12.5,6.22
 all_dated_panel,accession_group,founder_or_family_heir,50,20,30,36.45,32.97,61.87,91.7,84.9,13.41
-all_dated_panel,accession_group,salaried_manager,161,114,47,6.33,4.71,8.67,55.0,36.9,7.83
+all_dated_panel,accession_group,salaried_manager,163,115,48,6.33,4.78,8.83,55.3,37.4,7.89
 all_dated_panel,accession_group,state_appointment,116,78,38,7.04,6.42,9.97,66.8,38.8,8.37
 all_dated_panel,accession_group,foreign_parent_transfer,59,52,7,4.48,3.21,5.08,39.5,18.2,5.34
 entrants_2000_plus,overall,ALL,323,217,106,5.92,4.95,7.0,55.3,33.7,7.5
@@ -14,6 +14,6 @@ entrants_2000_plus,ownership_regime,foreign_subsidiary,71,57,14,4.02,3.21,4.66,3
 entrants_2000_plus,ownership_regime,listed_private,131,83,48,6.69,5.42,10.04,62.0,41.6,8.34
 entrants_2000_plus,ownership_regime,mixed_state_private,10,8,2,6.01,3.92,7.25,62.5,12.5,6.22
 entrants_2000_plus,accession_group,founder_or_family_heir,21,7,14,,10.0,,79.4,65.0,11.51
-entrants_2000_plus,accession_group,salaried_manager,151,104,47,6.01,4.7,8.25,54.6,34.9,7.6
+entrants_2000_plus,accession_group,salaried_manager,152,104,48,6.01,4.7,8.25,54.6,34.9,7.6
 entrants_2000_plus,accession_group,state_appointment,96,58,38,7.04,5.63,10.38,64.4,38.4,8.26
 entrants_2000_plus,accession_group,foreign_parent_transfer,54,48,6,3.75,3.0,4.75,33.3,11.7,4.64

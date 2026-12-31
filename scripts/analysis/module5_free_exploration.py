@@ -45,9 +45,9 @@ def run() -> dict:
     df = build_merged(companies, individuals, mandates)
     cur = df[(df["role_type"] == "CEO") & (df["is_current_b"])].copy()
 
-    # --- 5A. Firm size effects (log revenue) on active CEOs (FLOWS ONLY: exclude Actifs) ---
+    # --- 5A. Firm size effects (log revenue) on active CEOs (FLOWS ONLY: exclude Actifs & Cotisations) ---
     sized = cur.dropna(subset=["revenue_num"]).copy()
-    sized = sized[(sized["revenue_num"] > 0) & (sized["revenue_metric_type"] != "Actifs")].copy()
+    sized = sized[(sized["revenue_num"] > 0) & (~sized["revenue_metric_type"].isin(["Actifs", "Cotisations"]))].copy()
     sized["log_rev"] = np.log10(sized["revenue_num"])
     sized["rev_q"] = pd.qcut(sized["revenue_num"], 4, labels=["Q1_plus_petit", "Q2", "Q3", "Q4_plus_grand"])
     sized["is_dissoc"] = sized["governance_structure"] == "moniste_dissocie"

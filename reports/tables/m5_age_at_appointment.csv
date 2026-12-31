@@ -1,31 +1,31 @@
 dimension,group,n_obs,median_obs,mean_obs,n_imp,median_imp,mean_imp,test_name,test_stat,test_p
-ownership_regime,listed_private,66.0,45.0,44.0,83,45.0,43.9,,,
-ownership_regime,eep_public,64.0,48.5,48.4,71,48.0,48.3,,,
-ownership_regime,foreign_subsidiary,32.0,49.0,49.5,40,49.0,48.9,,,
-ownership_regime,TEST_KRUSKAL,168.0,,,200,,,Kruskal-Wallis,9.66,0.00799
-accession_group,founder_or_family_heir,24.0,37.0,38.5,29,35.0,37.6,,,
-accession_group,salaried_manager,54.0,46.0,47.0,71,47.0,47.3,,,
-accession_group,state_appointment,70.0,48.5,48.3,77,48.0,48.3,,,
-accession_group,foreign_parent_transfer,20.0,54.5,52.1,23,52.0,50.5,,,
-accession_group,TEST_KRUSKAL,168.0,,,200,,,Kruskal-Wallis,26.43,1e-05
-school_bucket,fr_grande_ecole,101.0,46.0,46.7,111,46.0,46.6,,,
-school_bucket,ma_grande_ecole,20.0,44.5,44.4,30,45.0,45.2,,,
-school_bucket,intl,9.0,49.0,46.2,16,45.0,44.3,,,
-school_bucket,fr_university,21.0,50.0,47.0,25,50.0,46.6,,,
+ownership_regime,listed_private,86.0,45.0,44.3,111,45.0,44.5,,,
+ownership_regime,eep_public,73.0,48.0,48.4,81,47.0,48.1,,,
+ownership_regime,foreign_subsidiary,41.0,49.0,49.2,47,48.0,48.9,,,
+ownership_regime,TEST_KRUSKAL,208.0,,,247,,,Kruskal-Wallis,8.25,0.01615
+accession_group,founder_or_family_heir,29.0,38.0,38.3,34,36.5,37.8,,,
+accession_group,salaried_manager,77.0,47.0,47.2,99,47.0,47.5,,,
+accession_group,state_appointment,76.0,48.0,48.4,84,47.5,48.1,,,
+accession_group,foreign_parent_transfer,26.0,52.0,51.5,30,51.5,50.1,,,
+accession_group,TEST_KRUSKAL,208.0,,,247,,,Kruskal-Wallis,29.16,0.0
+school_bucket,fr_grande_ecole,122.0,47.0,47.1,140,47.0,47.2,,,
+school_bucket,ma_grande_ecole,28.0,46.5,45.6,41,46.0,45.0,,,
+school_bucket,intl,16.0,45.0,44.6,21,45.0,44.0,,,
+school_bucket,fr_university,27.0,49.0,46.6,29,49.0,46.2,,,
 school_bucket,ma_university,5.0,53.0,54.0,6,53.0,53.3,,,
-school_bucket,TEST_MW_fr_vs_ma_ge,,,,141,,-1.4,Mann-Whitney (ma-fr),1818.5,0.44034
-cohort,<2000,37.0,41.0,41.2,40,40.5,40.2,,,
-cohort,2000-2007,51.0,46.0,47.1,52,46.0,46.8,,,
-cohort,2008-2015,45.0,45.0,46.1,48,46.5,46.4,,,
-cohort,2016-2020,18.0,52.5,52.6,25,52.0,50.9,,,
-cohort,2021-2026,17.0,55.0,55.2,35,52.0,51.2,,,
-cohort,TEST_SPEARMAN_start_year,168.0,,,200,,,Spearman rho,0.347,0.0
-cohort_2000_plus_non_founder,2000-2007,49.0,47.0,47.6,50,46.5,47.3,,,
-cohort_2000_plus_non_founder,2008-2015,41.0,47.0,46.9,44,47.0,47.1,,,
-cohort_2000_plus_non_founder,2016-2020,16.0,52.5,52.8,22,52.0,51.1,,,
-cohort_2000_plus_non_founder,2021-2026,16.0,54.0,54.7,33,52.0,51.2,,,
-cohort_2000_plus_non_founder,TEST_SPEARMAN_2000_plus_non_founder_imp,122.0,,,149,,,Spearman rho (imp),0.191,0.01946
-cohort_2000_plus_non_founder,TEST_SPEARMAN_2000_plus_non_founder_obs,122.0,,,122,,,Spearman rho (obs),0.259,0.00393
-gender,F,8.0,50.5,51.5,11,49.0,50.5,,,
-gender,M,160.0,46.5,46.7,189,46.0,46.4,,,
-gender,TEST_MW_F_vs_M,,,,200,,4.0,Mann-Whitney (F-M),1304.0,0.15677
+school_bucket,TEST_MW_fr_vs_ma_ge,,,,181,,-2.2,Mann-Whitney (ma-fr),3172.5,0.30564
+cohort,<2000,39.0,41.0,40.5,44,39.0,39.3,,,
+cohort,2000-2007,61.0,47.0,47.5,64,47.0,47.3,,,
+cohort,2008-2015,60.0,46.5,46.3,66,47.0,46.5,,,
+cohort,2016-2020,25.0,53.0,52.3,31,52.0,50.6,,,
+cohort,2021-2026,23.0,53.0,52.1,42,52.0,51.1,,,
+cohort,TEST_SPEARMAN_start_year,208.0,,,247,,,Spearman rho,0.329,0.0
+cohort_2000_plus_non_founder,2000-2007,59.0,47.0,48.0,62,47.0,47.7,,,
+cohort_2000_plus_non_founder,2008-2015,54.0,47.0,46.9,60,47.0,47.0,,,
+cohort_2000_plus_non_founder,2016-2020,23.0,53.0,52.3,28,52.0,50.7,,,
+cohort_2000_plus_non_founder,2021-2026,21.0,53.0,52.2,39,52.0,51.4,,,
+cohort_2000_plus_non_founder,TEST_SPEARMAN_2000_plus_non_founder_imp,157.0,,,189,,,Spearman rho (imp),0.165,0.02295
+cohort_2000_plus_non_founder,TEST_SPEARMAN_2000_plus_non_founder_obs,157.0,,,157,,,Spearman rho (obs),0.193,0.01524
+gender,F,8.0,50.5,51.5,13,49.0,49.5,,,
+gender,M,200.0,47.0,46.8,234,47.0,46.6,,,
+gender,TEST_MW_F_vs_M,,,,247,,3.0,Mann-Whitney (F-M),1794.0,0.27676

@@ -350,6 +350,30 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
 - **Constat empirique** : le surcoût féminin (`+4,82` ans, `p = 0,033`) est **à la fois présent dans le privé (`+4,67`) et le public (`+4,96`)** et reste positif dans **100 % des retraits LOO** (`+3,71` à `+5,88` ans), mais perd sa significativité à `5 %` sans `Nezha Hayat` (`62` ans, `p = 0,086`) — une nuance à rapporter explicitement dans le working paper.
 - **Invariants vivants** : `validate_data.py` et `tests/test_data_invariants.py` intègrent désormais `board_seats.csv`, `institutional_roles.csv` (`L3_BOARD_SEATS_INTEGRITY`, `L3_INSTITUTIONAL_ROLES_INTEGRITY`) et les `34` CSV analytiques.
 
+---
+
+## 2026-12-31 — Collecte open-web de fond et assainissement structurel (Task Packet 5M)
+
+### D-50 : Protocole de collecte open-web multilingue parallèle (`5M-1` à `5M-5`)
+- **Décision** : Lancer 5 sous-agents de recherche open-web multilingue (français, arabe, anglais, espagnol, allemand, italien, turc, japonais, néerlandais + scan local des PDF AMMC `data/raw/`) ciblant exclusivement les trous visibles dans `00_eda_brut_exploration.ipynb` (écoles `unknown`, `birth_year`, `graduation_year`, revenus d'entreprises actives, gouvernances historiques, dates/accessions manquantes et `institutional_roles.start_year`), avec fusion déterministe stricte (URLs profondes Grade A/B uniquement, canonisation, contrôles biologiques et chronologiques, zéro estimation).
+- **Résultats de fusion** : `+19` revenus d'entreprises actives (`10` FY2025, `5` FY2024, `4` FY2023 hors MASI documentés en exceptions `SOFT`), **`20/20` gouvernances historiques** complétées, `+17` écoles vérifiées (retrait de `15` `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]` et nettoyage des phrases obsolètes), **`+57` `birth_year`**, **`+35` `graduation_year`**, `+19` `start_date` `COMEX_N1`, `+3` `accession_mode` CEO, `+9` flags binaires, `+3` `prior_key_employers`, `+1` nationalité, `0` rejet.
+
+### D-51 : Corrections factuelles et garde-fous anti-homonymie/symétrie détectés au Packet 5M
+- **Décision** :
+  1. **`ali_berbich` (`zalar_holding`)** : remplacement d'`IAV Hassan II` (non sourcé) par **`ESTP Paris`** (`fr_grande_ecole_ing`, `FR`) + `MBA Finance, Columbia University`, vérifié dans `NI_EO_Zalagh_035_2014.pdf` p. 66 (`birth_year = 1972`).
+  2. **`aziz_cherkaoui` (`salafin`)** : rejet de `birth_year = 1969` (incompatible avec `DEUG Reims 1984` / `Maîtrise Grenoble 1987`), remis à `""` en conservant `graduation_year = 1987`.
+  3. **Exclusions conservatrices** : `hamid_tawfiki` (`X1983` = année d'entrée, pas de diplomation), `ahmed_amin_benjelloun_touimi` (`1991` = doctorat déjà consigné dans `secondary_degree_or_mba`), `hadj_fahim` (pays `FR`/`MA` d'`École du Génie Rural` non confirmé), et `bilal_benhima` / `mohammed_koutit` ramenés à `international_career = false` (études en France sans travail à l'étranger attesté, règle `D-42`).
+  4. **Nouvelle modalité `Cotisations`** (`CNSS` `36 460` MDH, `CMR` `35 600` MDH) ajoutée à `VALID_REVENUE_METRICS` et exclue des quartiles industriels `m5_size_effects.csv` au même titre que `Actifs`.
+
+### D-52 : Assainissement structurel (`timing_vs_ceo`, taxonomie `signals.jsonl`, score 12 critères, `not_in_n1_sample`)
+- **Décision** :
+  1. **`data/institutional_roles.csv`** : ajout de `timing_vs_ceo` (`pre_ceo`, `same_year`, `post_ceo`, `n1_only`, `unknown`) calculé de façon déterministe (`17` `pre_ceo`, `3` `same_year`, `19` `post_ceo`, `5` `n1_only`, `7` `unknown`).
+  2. **`data/signals.jsonl`** : canonisation des `126` `signal_type` libres en **12 types canoniques** verrouillés dans `validate_data.py` (`VALID_SIGNAL_TYPES`).
+  3. **`data_completeness_score`** : recalibré de `10` à **`12` critères** (ajout de `birth_year` et `graduation_year`) afin de ne plus plafonner à `1,00` lorsque l'âge et la promotion manquent (`moyenne = 0,757`, `61` fiches à `1,00`).
+  4. **`comex_n1_public_available`** : remplacement des `222` cellules vides hors périmètre d'audit N-1 par **`not_in_n1_sample`**.
+- **Invariants vivants 5M** : `L4_REVENUE_VINTAGE_CORE` maintenu `HARD` pour le MASI actif (`>= 2024`) et `SOFT` pour les 4 actifs hors MASI dont le dernier CA public vérifié est `FY2023` (`longometal_afrique`, `salam_gaz`, `sefamar`, `timar`), acquittés dans `data/invariant_exceptions.json`.
+
+
 
 
 

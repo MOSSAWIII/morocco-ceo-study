@@ -124,5 +124,40 @@
     "reason": "Passation annoncée au 01/01/2027 : Yves Peyrot des Gachons reste en poste jusqu'au 31/12/2026 (au-delà du cutoff 30/12/2026) avant d'être remplacé par Matthieu Tenenbaum.",
     "source_url": "https://lematin.ma/automobile/matthieu-tenenbaum-prend-les-renes-de-stellantis-maroc/383650",
     "verified_date": "2026-12-31"
+  },
+  {
+    "rule_id": "L2_AGE_AT_START",
+    "entity_id": "cartier_saada_moulay_hassan_debbarh_mounir_1994_ceo",
+    "reason": "Diplômé ESC Marrakech 1993 / ESC Toulouse 1994 ; DG historique de Cartier Saada pendant 31 ans (1994–2025, AMMC RFA 2025-26), prise de poste précoce dans une entreprise familiale/marchande.",
+    "source_url": "https://medias24.com/2025/12/11/cartier-saada-hicham-meziane-nomme-nouveau-directeur-general-1593711/",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "rule_id": "L4_REVENUE_VINTAGE_CORE",
+    "entity_id": "longometal_afrique",
+    "reason": "Entité active hors MASI dont le dernier chiffre d'affaires public vérifié en open-web (Packet 5M) est FY2023 (782.11 MDH).",
+    "source_url": "https://www.maroc1000.net/Secteur-d'activit%C3%A9_METAUX",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "rule_id": "L4_REVENUE_VINTAGE_CORE",
+    "entity_id": "salam_gaz",
+    "reason": "Entité active hors MASI dont le dernier chiffre d'affaires public vérifié en open-web (Packet 5M) est FY2023 (4900 MDH).",
+    "source_url": "https://librentreprise.ma/2024/05/28/salam-gaz-ventes-en-baisse-et-benefice-en-hausse/",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "rule_id": "L4_REVENUE_VINTAGE_CORE",
+    "entity_id": "sefamar",
+    "reason": "Entité active hors MASI dont le dernier chiffre d'affaires public vérifié en open-web (Packet 5M) est FY2023 (810.59 MDH).",
+    "source_url": "https://www.maroc1000.net/Variation-r%C3%A9sultat-d'exploitation/Page21",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "rule_id": "L4_REVENUE_VINTAGE_CORE",
+    "entity_id": "timar",
+    "reason": "Entité active hors MASI dont le dernier chiffre d'affaires public vérifié en open-web (Packet 5M) est FY2023 (625 MDH).",
+    "source_url": "https://www.ammc.ma/sites/default/files/CP_Timar_T4_23.pdf",
+    "verified_date": "2026-12-31"
   }
 ]

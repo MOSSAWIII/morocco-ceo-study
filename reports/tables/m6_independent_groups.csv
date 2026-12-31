@@ -1,34 +1,34 @@
 section,scheme,metric,n_entities,n_groups,pct_or_val,detail
-profile_shares,all_active_unweighted,fr_ge,165,133,43.6,
-profile_shares,all_active_unweighted,ma_ge,165,133,18.8,
+profile_shares,all_active_unweighted,fr_ge,167,135,43.7,
+profile_shares,all_active_unweighted,ma_ge,167,135,18.6,
 profile_shares,all_active_unweighted,female,226,183,8.8,
-profile_shares,all_active_unweighted,cons_stint,152,120,13.2,
-profile_shares,all_active_unweighted,public_stint,165,131,38.8,
+profile_shares,all_active_unweighted,cons_stint,153,121,13.1,
+profile_shares,all_active_unweighted,public_stint,166,132,38.6,
 profile_shares,all_active_unweighted,intl_career,151,125,66.2,
-profile_shares,all_active_unweighted,family_or_founder,212,169,30.7,
-profile_shares,all_active_unweighted,state_appointment,212,169,18.4,
-profile_shares,independent_root_groups_only,fr_ge,132,132,39.4,
-profile_shares,independent_root_groups_only,ma_ge,132,132,19.7,
+profile_shares,all_active_unweighted,family_or_founder,214,171,30.4,
+profile_shares,all_active_unweighted,state_appointment,214,171,18.2,
+profile_shares,independent_root_groups_only,fr_ge,134,134,39.6,
+profile_shares,independent_root_groups_only,ma_ge,134,134,19.4,
 profile_shares,independent_root_groups_only,female,183,183,9.3,
-profile_shares,independent_root_groups_only,cons_stint,119,119,13.4,
-profile_shares,independent_root_groups_only,public_stint,130,130,40.0,
+profile_shares,independent_root_groups_only,cons_stint,120,120,13.3,
+profile_shares,independent_root_groups_only,public_stint,131,131,39.7,
 profile_shares,independent_root_groups_only,intl_career,121,121,66.9,
-profile_shares,independent_root_groups_only,family_or_founder,169,169,33.1,
-profile_shares,independent_root_groups_only,state_appointment,169,169,20.7,
-profile_shares,inverse_group_size_1_over_k,fr_ge,165,133,40.1,
-profile_shares,inverse_group_size_1_over_k,ma_ge,165,133,21.3,
+profile_shares,independent_root_groups_only,family_or_founder,171,171,32.7,
+profile_shares,independent_root_groups_only,state_appointment,171,171,20.5,
+profile_shares,inverse_group_size_1_over_k,fr_ge,167,135,40.3,
+profile_shares,inverse_group_size_1_over_k,ma_ge,167,135,21.0,
 profile_shares,inverse_group_size_1_over_k,female,226,183,8.3,
-profile_shares,inverse_group_size_1_over_k,cons_stint,152,120,13.5,
-profile_shares,inverse_group_size_1_over_k,public_stint,165,131,40.2,
+profile_shares,inverse_group_size_1_over_k,cons_stint,153,121,13.4,
+profile_shares,inverse_group_size_1_over_k,public_stint,166,132,39.9,
 profile_shares,inverse_group_size_1_over_k,intl_career,151,125,67.5,
-profile_shares,inverse_group_size_1_over_k,family_or_founder,212,169,31.2,
-profile_shares,inverse_group_size_1_over_k,state_appointment,212,169,20.4,
-own_vs_sector_cramers_v,all_active_unweighted,ma_ge_cramers_v,162,130,0.26,V_own=0.260 (p=0.0030) vs V_sec=0.127 (p=0.2430)
-own_vs_sector_cramers_v,all_active_unweighted,state_appt_cramers_v,206,164,0.932,V_own=0.932 (p=0.0000) vs V_sec=0.479 (p=0.0000)
-own_vs_sector_cramers_v,all_active_unweighted,family_founder_cramers_v,206,164,0.561,V_own=0.561 (p=0.0000) vs V_sec=0.329 (p=0.0004)
-own_vs_sector_cramers_v,independent_root_groups_only,ma_ge_cramers_v,129,129,0.268,V_own=0.268 (p=0.0066) vs V_sec=0.125 (p=0.2789)
-own_vs_sector_cramers_v,independent_root_groups_only,state_appt_cramers_v,164,164,0.975,V_own=0.975 (p=0.0000) vs V_sec=0.552 (p=0.0000)
-own_vs_sector_cramers_v,independent_root_groups_only,family_founder_cramers_v,164,164,0.665,V_own=0.665 (p=0.0000) vs V_sec=0.315 (p=0.0035)
+profile_shares,inverse_group_size_1_over_k,family_or_founder,214,171,30.8,
+profile_shares,inverse_group_size_1_over_k,state_appointment,214,171,20.1,
+own_vs_sector_cramers_v,all_active_unweighted,ma_ge_cramers_v,164,132,0.297,V_own=0.297 (p=0.0006) vs V_sec=0.149 (p=0.1891)
+own_vs_sector_cramers_v,all_active_unweighted,state_appt_cramers_v,208,166,0.932,V_own=0.932 (p=0.0000) vs V_sec=0.481 (p=0.0000)
+own_vs_sector_cramers_v,all_active_unweighted,family_founder_cramers_v,208,166,0.56,V_own=0.560 (p=0.0000) vs V_sec=0.328 (p=0.0004)
+own_vs_sector_cramers_v,independent_root_groups_only,ma_ge_cramers_v,131,131,0.313,V_own=0.313 (p=0.0013) vs V_sec=0.173 (p=0.1751)
+own_vs_sector_cramers_v,independent_root_groups_only,state_appt_cramers_v,166,166,0.975,V_own=0.975 (p=0.0000) vs V_sec=0.554 (p=0.0000)
+own_vs_sector_cramers_v,independent_root_groups_only,family_founder_cramers_v,166,166,0.661,V_own=0.661 (p=0.0000) vs V_sec=0.316 (p=0.0031)
 top_group_footprints,al_mada,n_active_ceo_mandates,10,1,4.4,al_mada;attijariwafa_bank;electroplanet;inwi;managem;marjane_holding;nareva;safi_energy_company;smi;wafa_assurance
 top_group_footprints,o_capital_group,n_active_ceo_mandates,6,1,2.7,bank_of_africa;ctm;maghrebail;o_capital_group;rma_assurance;salafin
 top_group_footprints,holmarcom,n_active_ceo_mandates,5,1,2.2,atlantasanad;bmci;credit_du_maroc;holmarcom;les_eaux_minerales_d_oulmes

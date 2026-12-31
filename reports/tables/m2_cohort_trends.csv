@@ -1,17 +1,17 @@
 scope,variable,label,n_obs,ca_z,ca_p,logit_or_per_decade,logit_p_cluster
-full_panel,ma_ge_known,Grande École marocaine,318,3.83,0.00013,1.68,0.00275
-full_panel,fr_ge_known,Grande École française,318,-2.84,0.00448,0.8,0.05303
-full_panel,intl_known,Diplôme international,318,2.71,0.00672,1.81,0.00384
+full_panel,ma_ge_known,Grande École marocaine,334,3.93,8e-05,1.68,0.00222
+full_panel,fr_ge_known,Grande École française,334,-2.79,0.00522,0.82,0.06191
+full_panel,intl_known,Diplôme international,334,2.77,0.00561,1.82,0.00333
 full_panel,female_f,Femme (genre F),388,3.42,0.00062,2.21,0.042
-full_panel,cons_known,Passage conseil / IB,341,2.96,0.00305,1.8,0.0002
-full_panel,is_salaried_acc,Accession manager salarié,386,2.94,0.00327,1.37,0.00116
-full_panel,is_state_acc,Accession nomination publique,386,-0.06,0.94872,1.02,0.80161
-full_panel,is_fam_acc,Accession fondateur/héritier,386,-5.66,0.0,0.4,0.0
-constant_perimeter_pre2008,ma_ge_known,Grande École marocaine,268,2.99,0.00275,1.49,0.02397
-constant_perimeter_pre2008,fr_ge_known,Grande École française,268,-2.3,0.02164,0.85,0.17135
-constant_perimeter_pre2008,intl_known,Diplôme international,268,3.11,0.00188,1.98,0.00252
+full_panel,cons_known,Passage conseil / IB,343,2.95,0.00316,1.79,0.0002
+full_panel,is_salaried_acc,Accession manager salarié,388,2.92,0.00349,1.34,0.0019
+full_panel,is_state_acc,Accession nomination publique,388,-0.06,0.94951,1.03,0.76345
+full_panel,is_fam_acc,Accession fondateur/héritier,388,-5.64,0.0,0.42,0.0
+constant_perimeter_pre2008,ma_ge_known,Grande École marocaine,283,2.93,0.00335,1.46,0.02495
+constant_perimeter_pre2008,fr_ge_known,Grande École française,283,-2.12,0.0342,0.87,0.23443
+constant_perimeter_pre2008,intl_known,Diplôme international,283,3.17,0.0015,1.99,0.00224
 constant_perimeter_pre2008,female_f,Femme (genre F),328,2.61,0.00897,1.78,0.18175
-constant_perimeter_pre2008,cons_known,Passage conseil / IB,291,2.72,0.00649,1.86,0.00067
-constant_perimeter_pre2008,is_salaried_acc,Accession manager salarié,326,3.85,0.00012,1.53,0.00013
-constant_perimeter_pre2008,is_state_acc,Accession nomination publique,326,-2.27,0.02324,0.85,0.07795
-constant_perimeter_pre2008,is_fam_acc,Accession fondateur/héritier,326,-5.33,0.0,0.38,1e-05
+constant_perimeter_pre2008,cons_known,Passage conseil / IB,293,2.71,0.00682,1.85,0.00068
+constant_perimeter_pre2008,is_salaried_acc,Accession manager salarié,328,3.83,0.00013,1.49,0.00023
+constant_perimeter_pre2008,is_state_acc,Accession nomination publique,328,-2.27,0.02337,0.85,0.08682
+constant_perimeter_pre2008,is_fam_acc,Accession fondateur/héritier,328,-5.32,0.0,0.39,0.0

@@ -1,9 +1,9 @@
 governance_structure,n_active_2026,n_panel_dated,median_age_start_imp,fr_ge_pct,ma_ge_pct,female_pct,family_or_founder_pct,cons_stint_pct,km_median_tenure_yrs,km_s5_pct,km_s10_pct,test_stat,test_p
-moniste_cumule,80,96,44.0,46.8,8.1,10.0,69.2,6.2,11.7,70.9,59.6,,
-moniste_dissocie,94,120,45.0,41.7,18.3,5.3,9.5,22.2,5.0,49.0,32.1,,
-dualiste,15,40,51.5,35.7,21.4,6.7,6.7,6.7,6.21,66.0,36.3,,
-eep_conseil_admin,32,86,48.0,40.7,44.4,18.8,0.0,15.4,7.45,70.0,41.2,,
-TEST_KRUSKAL_age_start,221,342,,,,,,,,,,3.718,0.29352
-TEST_LOGRANK_tenure,221,342,,,,,,,,,,30.72,0.0
-TEST_CHI2_female,221,342,,,,,,,,,,0.105,0.14234
-TEST_CHI2_ma_ge,221,342,,,,,,,,,,0.286,0.00101
+moniste_cumule,80,110,43.5,46.0,7.9,10.0,68.4,6.2,10.91,69.0,56.1,,
+moniste_dissocie,94,143,45.0,43.3,16.7,5.3,9.4,21.7,5.08,50.5,32.6,,
+dualiste,15,40,51.0,35.7,21.4,6.7,6.7,6.7,6.21,66.0,36.3,,
+eep_conseil_admin,32,94,48.0,39.3,46.4,18.8,0.0,15.4,7.07,65.4,38.2,,
+TEST_KRUSKAL_age_start,221,387,,,,,,,,,,4.643,0.19992
+TEST_LOGRANK_tenure,221,387,,,,,,,,,,30.208,0.0
+TEST_CHI2_female,221,387,,,,,,,,,,0.105,0.14234
+TEST_CHI2_ma_ge,221,387,,,,,,,,,,0.313,0.00026

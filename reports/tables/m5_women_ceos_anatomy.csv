@@ -1,16 +1,16 @@
 row_type,masi_scope,ownership_regime,accession_channel,n_women,n_total,female_rate_pct,odds_ratio,fisher_p
 crosstab,Hors_MASI,eep_public,merit_managerial,1,3,33.3,,
 crosstab,Hors_MASI,eep_public,state_appointment,5,35,14.3,,
-crosstab,Hors_MASI,foreign_subsidiary,merit_managerial,4,34,11.8,,
-crosstab,Hors_MASI,foreign_subsidiary,unknown,0,7,0.0,,
+crosstab,Hors_MASI,foreign_subsidiary,merit_managerial,4,35,11.4,,
+crosstab,Hors_MASI,foreign_subsidiary,unknown,0,6,0.0,,
 crosstab,Hors_MASI,unlisted_family,family_or_founder,5,34,14.7,,
 crosstab,Hors_MASI,unlisted_family,merit_managerial,1,21,4.8,,
 crosstab,Hors_MASI,unlisted_family,unknown,0,5,0.0,,
 crosstab,MASI,foreign_subsidiary,merit_managerial,0,11,0.0,,
 crosstab,MASI,listed_private,family_or_founder,2,30,6.7,,
-crosstab,MASI,listed_private,merit_managerial,1,34,2.9,,
+crosstab,MASI,listed_private,merit_managerial,1,35,2.9,,
 crosstab,MASI,mixed_state_private,merit_managerial,1,2,50.0,,
 fisher_test,all_active_non_masi_vs_masi,Hors_MASI vs MASI (tous CEO),16/145 vs 4/81,16,145,11.0,2.39,0.14723
-fisher_test,within_merit_non_masi_vs_masi,Hors_MASI vs MASI (managers méritocratiques seuls),6/61 vs 2/47,6,61,9.8,2.45,0.46156
+fisher_test,within_merit_non_masi_vs_masi,Hors_MASI vs MASI (managers méritocratiques seuls),6/62 vs 2/48,6,62,9.7,2.46,0.46189
 fisher_test,within_women_state_fam_non_masi_vs_masi,Parmi 20 femmes : État/famille Hors_MASI vs MASI,10/16 vs 2/4,10,16,62.5,1.67,1.0
-fisher_test,all_active_state_fam_vs_merit,Tous CEO : État/famille vs méritocratiques,12/104 vs 8/108,12,104,11.5,1.63,0.35243
+fisher_test,all_active_state_fam_vs_merit,Tous CEO : État/famille vs méritocratiques,12/104 vs 8/110,12,104,11.5,1.66,0.35

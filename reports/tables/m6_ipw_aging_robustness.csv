@@ -1,28 +1,28 @@
 section,model_or_scenario,n,n_obs_age,obs_rate_pct,slope_yrs_per_dec,se,p_value,detail
-coverage_by_period,2000-2007,84,48,57.1,,,,med_age_obs=46.5
-coverage_by_period,2008-2015,77,43,55.8,,,,med_age_obs=47.0
-coverage_by_period,2016-2020,49,20,40.8,,,,med_age_obs=52.0
-coverage_by_period,2021-2026,80,32,40.0,,,,med_age_obs=52.0
-selection_logit,const,290,143,49.3,-0.343,0.345,0.32142,OR=0.71
-selection_logit,start_year_dec,290,143,49.3,-0.362,0.16,0.02347,OR=0.70
-selection_logit,is_eep,290,143,49.3,0.42,0.283,0.13823,OR=1.52
-selection_logit,is_for,290,143,49.3,0.254,0.325,0.43427,OR=1.29
-selection_logit,is_ma_ge_f,290,143,49.3,0.92,0.376,0.01446,OR=2.51
-selection_logit,is_fr_ge_f,290,143,49.3,0.925,0.277,0.00084,OR=2.52
-selection_logit,is_fem_f,290,143,49.3,0.079,0.56,0.88709,OR=1.08
-unweighted_vs_ipw,M1_unadjusted:unweighted,143,143,49.3,1.957,0.8,0.01445,R2=0.043
-unweighted_vs_ipw,M1_unadjusted:ipw_stabilized,143,143,49.3,1.656,0.809,0.04068,"R2=0.032 | w_range=[0.68,2.15]"
-unweighted_vs_ipw,M2_regime_accession:unweighted,143,143,49.3,1.779,0.803,0.02666,R2=0.102
-unweighted_vs_ipw,M2_regime_accession:ipw_stabilized,143,143,49.3,1.503,0.818,0.06607,"R2=0.089 | w_range=[0.68,2.15]"
-unweighted_vs_ipw,M3_full_controls:unweighted,143,143,49.3,1.878,0.839,0.02523,R2=0.151
-unweighted_vs_ipw,M3_full_controls:ipw_stabilized,143,143,49.3,1.552,0.86,0.07119,"R2=0.128 | w_range=[0.68,2.15]"
-mnar_bounds_2021_2026,delta=-6.0y,290,143,40.0,0.971,0.412,0.01841,missing_2126_imputed_at=46.0y
-mnar_bounds_2021_2026,delta=-5.0y,290,143,40.0,1.228,0.404,0.00237,missing_2126_imputed_at=47.0y
-mnar_bounds_2021_2026,delta=-4.0y,290,143,40.0,1.485,0.398,0.00019,missing_2126_imputed_at=48.0y
-mnar_bounds_2021_2026,delta=-3.0y,290,143,40.0,1.742,0.393,1e-05,missing_2126_imputed_at=49.0y
-mnar_bounds_2021_2026,delta=-2.0y,290,143,40.0,1.999,0.391,0.0,missing_2126_imputed_at=50.0y
-mnar_bounds_2021_2026,delta=-1.0y,290,143,40.0,2.256,0.39,0.0,missing_2126_imputed_at=51.0y
-mnar_bounds_2021_2026,delta=+0.0y,290,143,40.0,2.514,0.391,0.0,missing_2126_imputed_at=52.0y
-mnar_bounds_2021_2026,delta=+2.0y,290,143,40.0,3.028,0.399,0.0,missing_2126_imputed_at=54.0y
-mnar_bounds_2021_2026,delta=+4.0y,290,143,40.0,3.542,0.413,0.0,missing_2126_imputed_at=56.0y
-mnar_tipping_point,delta_star_p005,290,143,40.0,-6.75,,0.05,"Managers 2021-2026 non observés devraient être 6.75 ans plus jeunes pour p>=0,05"
+coverage_by_period,2000-2007,84,60,71.4,,,,med_age_obs=47.0
+coverage_by_period,2008-2015,77,57,74.0,,,,med_age_obs=47.0
+coverage_by_period,2016-2020,49,26,53.1,,,,med_age_obs=52.0
+coverage_by_period,2021-2026,80,38,47.5,,,,med_age_obs=52.0
+selection_logit,const,290,181,62.4,0.6,0.372,0.10726,OR=1.82
+selection_logit,start_year_dec,290,181,62.4,-0.552,0.17,0.00119,OR=0.58
+selection_logit,is_eep,290,181,62.4,0.022,0.299,0.94089,OR=1.02
+selection_logit,is_for,290,181,62.4,-0.051,0.337,0.88028,OR=0.95
+selection_logit,is_ma_ge_f,290,181,62.4,1.158,0.396,0.00342,OR=3.18
+selection_logit,is_fr_ge_f,290,181,62.4,1.02,0.287,0.00038,OR=2.77
+selection_logit,is_fem_f,290,181,62.4,0.241,0.597,0.68631,OR=1.27
+unweighted_vs_ipw,M1_unadjusted:unweighted,181,181,62.4,1.834,0.779,0.01861,R2=0.033
+unweighted_vs_ipw,M1_unadjusted:ipw_stabilized,181,181,62.4,1.563,0.834,0.06102,"R2=0.024 | w_range=[0.73,2.14]"
+unweighted_vs_ipw,M2_regime_accession:unweighted,181,181,62.4,1.762,0.792,0.0262,R2=0.046
+unweighted_vs_ipw,M2_regime_accession:ipw_stabilized,181,181,62.4,1.466,0.838,0.08018,"R2=0.042 | w_range=[0.73,2.14]"
+unweighted_vs_ipw,M3_full_controls:unweighted,181,181,62.4,1.978,0.858,0.02109,R2=0.064
+unweighted_vs_ipw,M3_full_controls:ipw_stabilized,181,181,62.4,1.568,0.907,0.08361,"R2=0.053 | w_range=[0.73,2.14]"
+mnar_bounds_2021_2026,delta=-6.0y,290,181,47.5,0.915,0.473,0.053,missing_2126_imputed_at=46.0y
+mnar_bounds_2021_2026,delta=-5.0y,290,181,47.5,1.142,0.467,0.01445,missing_2126_imputed_at=47.0y
+mnar_bounds_2021_2026,delta=-4.0y,290,181,47.5,1.368,0.462,0.00306,missing_2126_imputed_at=48.0y
+mnar_bounds_2021_2026,delta=-3.0y,290,181,47.5,1.595,0.459,0.00051,missing_2126_imputed_at=49.0y
+mnar_bounds_2021_2026,delta=-2.0y,290,181,47.5,1.821,0.457,7e-05,missing_2126_imputed_at=50.0y
+mnar_bounds_2021_2026,delta=-1.0y,290,181,47.5,2.047,0.456,1e-05,missing_2126_imputed_at=51.0y
+mnar_bounds_2021_2026,delta=+0.0y,290,181,47.5,2.274,0.458,0.0,missing_2126_imputed_at=52.0y
+mnar_bounds_2021_2026,delta=+2.0y,290,181,47.5,2.727,0.465,0.0,missing_2126_imputed_at=54.0y
+mnar_bounds_2021_2026,delta=+4.0y,290,181,47.5,3.179,0.478,0.0,missing_2126_imputed_at=56.0y
+mnar_tipping_point,delta_star_p005,290,181,47.5,-6.0,,0.05,"Managers 2021-2026 non observés devraient être 6.00 ans plus jeunes pour p>=0,05"

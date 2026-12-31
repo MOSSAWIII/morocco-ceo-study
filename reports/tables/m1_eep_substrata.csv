@@ -1,5 +1,5 @@
 eep_substratum,n_mandates,entities,school_cov_n,fr_ge_pct,ma_ge_pct,public_stint_pct,consulting_ib_pct,intl_career_pct,female_n,female_pct,mean_score10
-eep_listed_masi,2,cih_bank;marsa_maroc,2,50.0,0.0,50.0,0.0,50.0,0,0.0,1.0
-eep_unlisted_commercial,32,32 entités,27,37.0,44.4,93.8,19.2,50.0,5,15.6,0.91
-eep_public_agency,6,amdl;amee;cmr;cnss;marchica_med;sonarges,5,40.0,40.0,83.3,0.0,20.0,1,16.7,0.93
-ALL_EEP,40,40 entités,34,38.2,41.2,90.0,14.7,45.2,6,15.0,0.92
+eep_listed_masi,2,cih_bank;marsa_maroc,2,50.0,0.0,50.0,0.0,50.0,0,0.0,0.92
+eep_unlisted_commercial,32,32 entités,28,35.7,46.4,93.8,19.2,50.0,5,15.6,0.85
+eep_public_agency,6,amdl;amee;cmr;cnss;marchica_med;sonarges,5,40.0,40.0,83.3,0.0,20.0,1,16.7,0.85
+ALL_EEP,40,40 entités,35,37.1,42.9,90.0,14.7,45.2,6,15.0,0.85
