@@ -1,17 +1,17 @@
 scope,variable,label,n_obs,ca_z,ca_p,logit_or_per_decade,logit_p_cluster
-full_panel,ma_ge_known,Grande École marocaine,318,3.94,8e-05,1.71,0.00172
-full_panel,fr_ge_known,Grande École française,318,-2.74,0.00612,0.81,0.06091
-full_panel,intl_known,Diplôme international,318,2.63,0.00856,1.77,0.00518
-full_panel,female_f,Femme (genre F),387,3.42,0.00063,2.21,0.0415
+full_panel,ma_ge_known,Grande École marocaine,319,3.94,8e-05,1.71,0.00178
+full_panel,fr_ge_known,Grande École française,319,-2.74,0.00612,0.81,0.06332
+full_panel,intl_known,Diplôme international,319,2.63,0.00848,1.77,0.00531
+full_panel,female_f,Femme (genre F),388,3.42,0.00062,2.21,0.04186
 full_panel,cons_known,Passage conseil / IB,342,2.24,0.02511,1.48,0.0024
-full_panel,is_salaried_acc,Accession manager salarié,381,2.91,0.0036,1.37,0.00129
-full_panel,is_state_acc,Accession nomination publique,381,-0.0,0.99882,1.03,0.752
-full_panel,is_fam_acc,Accession fondateur/héritier,381,-5.66,0.0,0.4,0.0
+full_panel,is_salaried_acc,Accession manager salarié,382,2.91,0.00363,1.37,0.00125
+full_panel,is_state_acc,Accession nomination publique,382,-0.0,0.99933,1.03,0.75654
+full_panel,is_fam_acc,Accession fondateur/héritier,382,-5.66,0.0,0.4,0.0
 constant_perimeter_pre2008,ma_ge_known,Grande École marocaine,269,3.02,0.0025,1.5,0.02142
 constant_perimeter_pre2008,fr_ge_known,Grande École française,269,-2.19,0.02817,0.86,0.20059
 constant_perimeter_pre2008,intl_known,Diplôme international,269,3.13,0.00174,1.97,0.00236
 constant_perimeter_pre2008,female_f,Femme (genre F),328,2.61,0.00897,1.78,0.18111
 constant_perimeter_pre2008,cons_known,Passage conseil / IB,292,1.96,0.04976,1.47,0.00448
-constant_perimeter_pre2008,is_salaried_acc,Accession manager salarié,323,3.8,0.00014,1.53,0.00014
-constant_perimeter_pre2008,is_state_acc,Accession nomination publique,323,-2.18,0.02963,0.86,0.09378
-constant_perimeter_pre2008,is_fam_acc,Accession fondateur/héritier,323,-5.35,0.0,0.37,1e-05
+constant_perimeter_pre2008,is_salaried_acc,Accession manager salarié,324,3.81,0.00014,1.53,0.00013
+constant_perimeter_pre2008,is_state_acc,Accession nomination publique,324,-2.18,0.02919,0.85,0.09138
+constant_perimeter_pre2008,is_fam_acc,Accession fondateur/héritier,324,-5.36,0.0,0.37,1e-05

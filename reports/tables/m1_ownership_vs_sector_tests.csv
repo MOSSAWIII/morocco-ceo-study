@@ -1,10 +1,10 @@
 outcome,label,n_obs,n_events,cramer_v_own_raw,cramer_v_own_corr,p_chi2_own,cramer_v_sec_raw,cramer_v_sec_corr,p_chi2_sec,mcfadden_r2_own,mcfadden_r2_sec,mcfadden_r2_both,aic_own,aic_sec,aic_both,p_lr_own_given_sec,p_lr_sec_given_own,dominant_predictor
 fr_ge_known,Grande École française,165,74,0.088,0.0,0.73545,0.273,0.141,0.19568,0.006,0.057,0.073,233.7,234.0,236.5,0.32119,0.08586,sector
 ma_ge_known,Grande École marocaine,165,32,0.29,0.257,0.00313,0.257,0.105,0.28544,0.077,0.066,0.199,157.8,171.6,156.0,8e-05,0.01897,ownership
-is_family_or_founder,Fondateur ou héritier familial,204,65,0.573,0.562,0.0,0.361,0.294,0.00164,0.332,0.11,0.402,178.5,247.2,178.7,0.0,0.03738,ownership
-is_state_appt,Nomination publique,204,38,0.937,0.932,0.0,0.493,0.447,0.0,0.842,0.272,0.913,38.9,162.8,43.1,0.0,0.13109,ownership
+is_family_or_founder,Fondateur ou héritier familial,204,65,0.573,0.562,0.0,0.353,0.284,0.0025,0.332,0.106,0.402,178.5,248.3,178.8,0.0,0.0385,ownership
+is_state_appt,Nomination publique,204,38,0.937,0.932,0.0,0.496,0.45,0.0,0.842,0.274,0.913,38.9,162.3,43.1,0.0,0.13109,ownership
 is_pub_stint,Passage secteur public / EEP,158,62,0.613,0.599,0.0,0.47,0.406,6e-05,0.298,0.174,0.352,156.6,194.9,163.2,0.0,0.24863,ownership
 is_cons_stint,Passage conseil / IB,145,19,0.114,0.0,0.59853,0.294,0.155,0.18436,0.016,0.107,0.135,118.8,120.6,123.4,0.36573,0.14452,sector
-is_intl_car,Carrière internationale,148,100,0.411,0.387,2e-05,0.372,0.278,0.01531,0.166,0.123,0.248,163.5,183.6,166.2,3e-05,0.08317,ownership
-is_female,Femme (genre F),221,20,0.124,0.043,0.33216,0.221,0.09,0.28694,0.026,0.096,0.139,138.7,141.3,141.6,0.12501,0.08677,sector
+is_intl_car,Carrière internationale,147,99,0.408,0.383,2e-05,0.371,0.276,0.01673,0.163,0.122,0.245,163.5,183.0,166.2,4e-05,0.08364,ownership
+is_female,Femme (genre F),220,19,0.13,0.056,0.29604,0.225,0.098,0.26648,0.028,0.099,0.152,133.8,136.6,135.7,0.07332,0.06533,sector
 is_ops_eng,Fonction ops / ingénierie,209,52,0.246,0.216,0.00538,0.474,0.427,0.0,0.055,0.227,0.261,229.6,201.3,199.4,0.0464,0.0,sector

@@ -120,7 +120,11 @@ def check_source(src: str, ctx: str, errors: list[str]) -> None:
         errors.append(f"[{ctx}] source vide")
         return
     for tok in FORBIDDEN_SOURCE_TOKENS:
-        if tok.lower() in s.lower():
+        if tok.isalpha():
+            hit = re.search(rf"\b{re.escape(tok)}\b", s, flags=re.IGNORECASE) is not None
+        else:
+            hit = tok.lower() in s.lower()
+        if hit:
             errors.append(f"[{ctx}] source contient un jeton interdit ('{tok}') : {s}")
 
 
@@ -847,6 +851,181 @@ def validate_deep_urls_and_consistency(
     }
 
 
+NON_CANONICAL_SCHOOLS = {
+    "École Mohammadia d'Ingénieurs (EMI)",
+    "Al Akhawayn University",
+    "ENSAM (Arts et Métiers)",
+    "CentraleSupélec (ex-ECP)",
+    "Supélec",
+    "CNAM",
+    "EDHEC",
+    "ENIM Rabat",
+    "ENSEEIHT",
+    "ESC Toulouse (TBS Education)",
+    "Paris School of Business",
+    "ESIEA",
+    "ESLSCA Paris",
+    "École des Ponts et Chaussées",
+    "École des Travaux Publics (ETP Paris)",
+    "Télécom SudParis",
+    "Université de Pau",
+    "Université Paris Dauphine-PSL",
+    "Université Paris XII",
+    "Université Paul Sabatier (Toulouse)",
+    "Université des Sciences et Techniques de Lille",
+    "Institut d'Informatique et d'Entreprise (IIE Paris)",
+    "ENAC (Paris)",
+}
+
+NON_CANONICAL_EMPLOYERS = {
+    "Caisse de Dépôt et de Gestion (CDG)",
+    "CDG (Conseil et Ingénierie)",
+    "CDG Capital Gestion (CD2G)",
+    "Groupe OCP",
+    "Groupe ONA",
+    "SNI/Al Mada",
+    "Al Mada",
+    "Banque Centrale Populaire (BCP)",
+    "Banque Commerciale du Maroc (BCM)",
+    "BCM (Attijariwafa bank)",
+    "Bank of Africa (ex-BMCE)",
+    "Bank of Africa (ex-BMCE Bank)",
+    "BMCE Bank (Bank of Africa)",
+    "BMCI (BNP Paribas)",
+    "BNP",
+    "BNP Paribas (Suisse)",
+    "Société Générale (Paris)",
+    "Société Générale Paris (DR Afrique de l'Ouest)",
+    "Société Générale Assurances (Paris, 2014-2018)",
+    "Société Générale Maroc (SGMB)",
+    "Société Générale Marocaine des Banques (SGMB)",
+    "Crédit du Maroc (ex-PCS)",
+    "CIH",
+    "CFG Group",
+    "Casablanca Finance Group (CFG)",
+    "CFG Bank (Casablanca Finance Group)",
+    "Groupe Saham",
+    "Groupe Wafabank",
+    "RMA",
+    "BMCE Bank / BMCE Capital",
+    "Attijari bank Tunisie",
+    "Attijariwafa bank Egypt",
+    "HeidelbergCement",
+    "Ernst & Young (EY)",
+    "PwC France",
+    "Deloitte & Touche",
+    "Deloitte & Touche Maroc",
+    "Arthur Andersen (Paris)",
+    "Groupe Suez",
+    "Industries Marocaines Modernes (Procter & Gamble)",
+    "The Coca-Cola Company",
+    "Philip Morris International",
+    "Mondelez International",
+    "Groupe Bel",
+    "CEA (France)",
+    "Toyota du Maroc (Abdul Latif Jameel)",
+    "Groupe Label'Vie",
+    "Les Domaines Agricoles",
+    "Centrale Laitière (Danone)",
+    "Exton Consulting Maroc",
+    "Alcatel Alsthom Maroc",
+    "Total Tunisie (TotalFinaElf)",
+    "Total Tunisie",
+    "Groupe PSA",
+    "PSA Peugeot Citroën",
+    "PSA / Citroën (France, depuis 1996)",
+    "PSA Maghreb (2017-2021)",
+    "Peugeot Algérie (2015-2017)",
+    "Sopriam (Directeur marque Peugeot, dès nov. 2018)",
+    "Bugshan Automotive Group (depuis 2020)",
+    "Charaf Corporation SA (dès avril 2000)",
+    "Banque Mondiale (SFI)",
+    "Banque mondiale",
+    "Méditélécom",
+    "Médi Telecom (Méditel)",
+    "La Samir",
+    "SAMIR (1978-2001, Directeur Production)",
+    "Managem (1986-2018)",
+    "Omnium des Industries et de la Promotion (OIP)",
+    "JESA / TEAM-Maroc",
+    "Optorg / Tractafric Motors",
+    "CMA CGM / Delmas (Angola)",
+    "COMANAV",
+    "MedZ",
+    "TMSA (Tanger Med)",
+    "AUDA (CDG)",
+    "Ministère de l'Industrie et du Commerce",
+    "Ministère de l'Équipement et du Transport (MET)",
+    "Ministère de l'Équipement et des Transports",
+    "Ministère de la Jeunesse et des Sports (Secrétaire Général)",
+    "Ministère de l'Habitat",
+    "Inspection générale des finances",
+    "Gouvernement du Maroc (Ministre)",
+    "Agence du Bouregreg",
+    "CDVM (AMMC, 2009-2016)",
+    "Office des Changes (2016-2024)",
+    "ADII",
+    "ONMT (Benelux, France)",
+    "depuis 2018)",
+    "banque d'investissement / marchés de capitaux",
+    "Grande distribution (Maroc et international, >25 ans)",
+    "Coopérative agricole (conditionnement d'agrumes)",
+}
+
+
+def validate_canonization_and_overlaps(
+    ind_rows: list[dict[str, str]],
+    mandates_by_comp: dict[str, list[dict[str, str]]],
+    errors: list[str],
+) -> None:
+    """Contrôles #20 à #23 (Task Packet 5C) : canonisation écoles, employeurs, nationalités, chevauchements CEO."""
+    # #20 [ECOLE_CANON]
+    for r in ind_rows:
+        iid = r["individual_id"]
+        sn = r["primary_school_name"].strip()
+        if any(sep in sn for sep in (";", "/", "+")):
+            errors.append(f"[ECOLE_CANON] ({iid}) primary_school_name multi-écoles interdit : '{sn}'")
+        if sn in NON_CANONICAL_SCHOOLS:
+            errors.append(f"[ECOLE_CANON] ({iid}) variante d'école non canonique : '{sn}'")
+
+    # #21 [EMPLOYEUR_CANON]
+    for r in ind_rows:
+        iid = r["individual_id"]
+        toks = [t.strip() for t in r["prior_key_employers"].split(";") if t.strip()]
+        seen_low: set[str] = set()
+        for t in toks:
+            if t in NON_CANONICAL_EMPLOYERS:
+                errors.append(f"[EMPLOYEUR_CANON] ({iid}) variante d'employeur non canonique : '{t}'")
+            tl = t.lower()
+            if tl in seen_low:
+                errors.append(f"[EMPLOYEUR_CANON] ({iid}) doublon interne dans prior_key_employers : '{t}'")
+            seen_low.add(tl)
+
+    # #22 [NATIONALITE_CANON]
+    for r in ind_rows:
+        iid = r["individual_id"]
+        nat = r["nationality"].strip()
+        if ";" in nat:
+            parts = [p.strip() for p in nat.split(";") if p.strip()]
+            if parts != sorted(set(p.upper() for p in parts)):
+                errors.append(f"[NATIONALITE_CANON] ({iid}) double nationalité non triée ISO-2 : '{nat}'")
+
+    # #23 [CHEVAUCHEMENT_STRICT_CEO]
+    for cid, ms in sorted(mandates_by_comp.items()):
+        dated = sorted(
+            [m for m in ms if m["role_type"] == "CEO" and m["start_date"].strip()],
+            key=lambda x: x["start_date"],
+        )
+        for i in range(len(dated) - 1):
+            m1, m2 = dated[i], dated[i + 1]
+            if m1["end_date"].strip() and m1["end_date"] > m2["start_date"]:
+                if "[CO_DG]" not in m1.get("notes", "") and "[CO_DG]" not in m2.get("notes", ""):
+                    errors.append(
+                        f"[CHEVAUCHEMENT_STRICT_CEO] ({cid}) {m1['individual_id']} ({m1['start_date']}..{m1['end_date']}) > "
+                        f"{m2['individual_id']} ({m2['start_date']}..{m2['end_date']})"
+                    )
+
+
 def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
@@ -865,6 +1044,7 @@ def main() -> int:
     mandates_by_comp, _ = validate_mandates(mand_rows, companies_by_id, individuals_by_id, errors, warnings)
     validate_prior_key_employers(individuals_by_id, mandates_by_ind, companies_by_id, errors)
     deep_stats = validate_deep_urls_and_consistency(comp_rows, ind_rows, mand_rows, companies_by_id, individuals_by_id, mandates_by_comp, errors, warnings)
+    validate_canonization_and_overlaps(ind_rows, mandates_by_comp, errors)
     sig_count = validate_signals(set(companies_by_id.keys()), errors, warnings)
     validate_git_hygiene(errors)
 

@@ -5,12 +5,11 @@ sothema,Sothema,listed_private,Santé,true,lamia_tazi,Lamia Tazi,family_heir,Uni
 bcp,Banque Centrale Populaire,mixed_state_private,Banque,true,naziha_belkeziz,Naziha Belkeziz,internal_promotion,Université Hassan II de Casablanca,ma_university,finance_audit,2024-11-05
 atlantic_re,Atlantic Re (ex-SCR),eep_public,Assurance,false,ouafae_mriouah,Ouafae Mriouah,internal_promotion,EMI Rabat,ma_grande_ecole_ing,finance_audit,2023-07
 fonds_mohammed_vi,Fonds Mohammed VI pour l'Investissement,eep_public,Holding diversifié,false,nezha_hayat,Nezha Hayat,state_appointment,ESSEC Business School,fr_grande_ecole_com,finance_audit,2025-05-12
-marchica_med,Marchica Med,eep_public,BTP & Immobilier,false,loubna_boutaleb,Loubna Boutaleb,state_appointment,EMI Rabat,ma_grande_ecole_ing,operations_engineering,2023-10
+marchica_med,Marchica Med,eep_public,BTP & Immobilier,false,loubna_boutaleb,Loubna Boutaleb,state_appointment,EMI Rabat,ma_grande_ecole_ing,operations_engineering,2023-10-19
 onhym,ONHYM (Office National des Hydrocarbures et des Mines),eep_public,Énergie & Mines,false,amina_benkhadra,Amina Benkhadra,state_appointment,École des Mines de Nancy,fr_grande_ecole_ing,public_administration,2003
 srm_rabat_sale_kenitra,SRM Rabat-Salé-Kénitra,eep_public,Énergie & Mines,false,fatima_guennouni,Fatima Guennouni,state_appointment,EMI Rabat,ma_grande_ecole_ing,operations_engineering,2025-05
 srm_tanger_tetouan_al_hoceima,SRM Tanger-Tétouan-Al Hoceima,eep_public,Énergie & Mines,false,bouchra_drissi_kamili,Bouchra Drissi Kamili,state_appointment,,unknown,public_administration,2025-09
 aircelle_maroc,Safran Nacelles Morocco (ex-Aircelle),foreign_subsidiary,Industrie & Auto,false,wassima_el_moutaouakil,Wassima El Moutaouakil,internal_promotion,ENSAM Meknès,ma_grande_ecole_ing,operations_engineering,2026-04
-bgn_energy_maroc,BGN Energy Maroc,foreign_subsidiary,Énergie & Mines,false,olla_saleh_mohammad,Olla Saleh Mohammad,foreign_parent_transfer,,unknown,unknown,
 safran_aircraft_engine_services_morocco,Safran Aircraft Engine Services Morocco,foreign_subsidiary,Industrie & Auto,false,zahira_bouaouda,Zahira Bouaouda,internal_promotion,ISCAE,ma_grande_ecole_com,finance_audit,2024-09
 smt_tabacs,Société Marocaine des Tabacs (SMT),foreign_subsidiary,Distribution & Agroalimentaire,false,alina_vicovan,Alina Vicovan,foreign_parent_transfer,Open University Business School,intl_europe_other,general_management,2024-03
 toyota_du_maroc,Toyota du Maroc,foreign_subsidiary,Distribution & Agroalimentaire,false,salma_moukbil,Salma Moukbil,internal_promotion,Université Al Akhawayn (AUI),ma_university,commercial_marketing,2018-02

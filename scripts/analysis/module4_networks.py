@@ -11,53 +11,10 @@ import pandas as pd
 
 from common import TABLES_DIR, build_merged, ensure_tables_dir, load_all, norm_text
 
-# Light normalization of display variants for prior_key_employers network analysis only
-EMP_CANON = {
-    "ocp": "OCP", "ocp group": "OCP", "groupe ocp": "OCP", "office cherifien des phosphates": "OCP",
-    "cdg": "CDG", "caisse de depot et de gestion": "CDG",
-    "attijariwafa bank": "Attijariwafa Bank", "attijariwafa": "Attijariwafa Bank", "awb": "Attijariwafa Bank",
-    "bcm": "BCM (ex-Attijariwafa)", "banque commerciale du maroc": "BCM (ex-Attijariwafa)",
-    "wafabank": "Wafabank",
-    "bcp": "BCP", "banque centrale populaire": "BCP", "groupe banque populaire": "BCP",
-    "bmci": "BMCI", "bnp paribas": "BNP Paribas",
-    "societe generale": "Société Générale", "sgmb": "Société Générale Maroc",
-    "bank of africa": "Bank of Africa", "bmce bank": "Bank of Africa", "bmce": "Bank of Africa", "bank of africa ex bmce": "Bank of Africa",
-    "credit du maroc": "Crédit du Maroc", "cdm": "Crédit du Maroc",
-    "cih bank": "CIH Bank", "cih": "CIH Bank",
-    "ona": "ONA", "sni": "SNI / Al Mada", "sni al mada": "SNI / Al Mada", "al mada": "SNI / Al Mada",
-    "akwa group": "Akwa Group", "groupe akwa": "Akwa Group", "akwa": "Akwa Group",
-    "royal air maroc": "Royal Air Maroc", "ram": "Royal Air Maroc",
-    "one": "ONE (ex-ONEE)", "onep": "ONEP (ex-ONEE)", "onee": "ONEE",
-    "odep": "ODEP (ex-Marsa Maroc)",
-    "procter gamble": "Procter & Gamble", "p g": "Procter & Gamble",
-    "pwc": "PwC", "pricewaterhousecoopers": "PwC",
-    "ey": "EY", "ernst young": "EY",
-    "deloitte": "Deloitte", "deloitte touche maroc": "Deloitte",
-    "kpmg": "KPMG",
-    "mckinsey": "McKinsey", "mckinsey company": "McKinsey",
-    "bcg": "BCG", "boston consulting group": "BCG",
-    "ministere des finances": "Ministère des Finances", "ministere de l economie et des finances": "Ministère des Finances",
-    "ministere de l interieur": "Ministère de l'Intérieur",
-    "ministere de l equipement": "Ministère de l'Équipement",
-    "ministere du commerce et de l industrie": "Ministère du Commerce et de l'Industrie",
-    "lafargeholcim": "LafargeHolcim", "holcim": "LafargeHolcim", "lafarge": "LafargeHolcim",
-    "totalenergies": "TotalEnergies",
-    "danone": "Danone",
-    "unilever": "Unilever",
-    "nestle": "Nestlé",
-    "bmce capital": "BMCE Capital",
-    "cfg group": "CFG Bank / Group", "cfg bank": "CFG Bank / Group",
-    "maroc telecom": "Maroc Telecom", "iam": "Maroc Telecom",
-    "adm": "ADM", "autoroutes du maroc": "ADM",
-}
-
-
 def canon_emp(raw: str) -> str:
-    s = re.sub(r"\([^)]*\)?", "", raw).strip()
-    n = norm_text(s)
-    if n in EMP_CANON:
-        return EMP_CANON[n]
-    return s
+    # Employers are canonized directly in data/individuals.csv (Task Packet 5C / D-36).
+    # Preserve distinct subsidiaries & historical entities without stripping parentheses.
+    return re.sub(r"\s+", " ", raw).strip()
 
 
 def run() -> dict:

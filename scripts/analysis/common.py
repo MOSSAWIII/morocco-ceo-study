@@ -58,11 +58,19 @@ def load_all() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, list[dict]]:
         "in_longitudinal_panel_2000_2026", "in_n1_control_sample",
     ):
         companies[col + "_b"] = companies[col] == "true"
-    companies["cluster_id"] = np.where(
-        companies["parent_group_id"].str.strip() != "",
-        companies["parent_group_id"].str.strip(),
-        companies["company_id"],
-    )
+    parent_map = dict(zip(companies["company_id"].str.strip(), companies["parent_group_id"].str.strip()))
+
+    def _resolve_root(cid: str) -> str:
+        cur = cid
+        seen: set[str] = set()
+        while True:
+            pg = parent_map.get(cur, "")
+            if not pg or pg not in parent_map or pg in seen:
+                return cur
+            seen.add(cur)
+            cur = pg
+
+    companies["cluster_id"] = companies["company_id"].str.strip().map(_resolve_root)
 
     individuals["birth_year_num"] = pd.to_numeric(individuals["birth_year"], errors="coerce")
     individuals["score10"] = pd.to_numeric(individuals["data_completeness_score"], errors="coerce")
