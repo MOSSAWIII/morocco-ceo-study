@@ -175,6 +175,20 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
   3. **Remplacement de `onda_dalil_guendouz_1999_ceo`** par `onda_ahmed_el_biaz_1990_ceo` (`ahmed_el_biaz`, ENAC Paris, DG de l'ONDA jusqu'au `2003-09-15`) ; `dalil_guendouz` n'a exercé qu'un mandat unique à l'ONDA (`2010-02` à `2014-01-20`).
 - **Justification** : Corriger trois erreurs factuelles héritées des Packets 2–3 découvertes lors de la vérification croisée multi-sources Track F (également documentées dans `data/signals.jsonl`).
 
+---
+
+## 2026-12-31 — Enrichissement multi-canaux (Task Packet 4C)
+
+### D-28 : Passe d'enrichissement par nouveaux canaux et gestion locale des PDF AMMC
+- **Décision** : Compléter les poches résiduelles du Packet 4B via quatre nouveaux canaux distincts (en deux vagues parallèles de 3 lots `c1`–`c3` puis `c4`–`c6`, après reprise suite à une interruption quota HTTP 429 lors du premier lancement à 6 sous-agents simultanés) :
+  1. **PDF AMMC / BVC / émetteurs parsés localement (`pdf_ammc`)** : téléchargement dans `data/raw/ammc_pdfs/` (strictement ignoré par `.gitignore`, jamais suivi ni commité dans Git) et extraction via PyMuPDF (`fitz`) / `pypdf` des **46** documents repérés (**35** PDF complets et valides parsés).
+  2. **Requêtes en script arabe (`arabic_press`)** sur `mapexpress.ma`, `hespress.com`, `ar.le360.ma`, `alyaoum24.com`, `al3omk.com`, `snrtnews.com`, `tangerpress.com`, `meknespress.com`.
+  3. **Profils professionnels publics et annuaires alumni indexés (`public_profiles_alumni`)** avec règle stricte de double ancre (nom + entreprise exacte) et zéro donnée privée.
+  4. **Registres publics européens et Wayback Machine (`european_registries_wayback`)** (`pappers.fr`, `societe.com`, `opencorporates.com`, `northdata.com`, `web.archive.org`, URD maisons mères), limités aux seuls attributs professionnels publics et année de naissance 4 chiffres (conformité loi 09-08 / RGPD).
+- **Levée de `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]`** : toute fiche précédemment marquée comme sans biographie publique dont `primary_school_category` est désormais renseignée voit son marqueur retiré automatiquement et proprement de `notes` (**12 fiches débloquées**). Le contrôle bloquant #14 (`[EMPLOYEUR_COURANT_DANS_PRIOR]`) reste maintenu à `0` erreur.
+- **Justification** : Distinguer rigoureusement l'absence d'accès aux documents primaires (AMMC, arabe, alumni) de l'opacité biographique structurelle réelle (groupes familiaux non cotés, filiales étrangères discrètes, émetteurs MASI ne publiant pas de CV COMEX dans leurs RFA).
+
+
 
 
 
