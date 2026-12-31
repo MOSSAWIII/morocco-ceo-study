@@ -1,6 +1,6 @@
 # Analyse quantitative, tests économétriques et réseaux — Task Packet 5 (`morocco-ceo-study`)
 
-**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5E (variables générationnelles 5D intégrées, 0 erreur)  
+**Date d'exécution :** 31 décembre 2026 | **Source :** Task Packet 5F (invariants multi-granularités validés + correctifs taille/âge, 0 erreur)  
 **Reproductibilité :** `python scripts/analysis/run_all.py` → exporte 25 tableaux CSV dans `reports/tables/` et génère intégralement ce rapport. *(Aucune figure finale produite dans ce packet.)*
 
 ---
@@ -8,60 +8,60 @@
 ## Synthèse critique : robuste, fragile et inattendu
 
 ### A. Résultats statistiquement robustes (confirmés sur contrôles de sensibilité)
-- **L'actionnariat domine le secteur en 2026** : sur `5` des `9` variables testées (4 régimes principaux, `n = 220` mandats), `ownership_regime` affiche un pseudo-R² de McFadden supérieur à `sector` regroupé. Variables où l'actionnariat l'emporte nettement : nomination publique (`R² = 0,84` vs `0,27`, `p LR = <0,001`), fondateur/héritier (`R² = 0,33` vs `0,11`, `p LR = <0,001`), passage public (`p LR = <0,001`), carrière internationale (`p LR = <0,001`) et Grande École marocaine (`p LR = <0,001`). À l'inverse, `sector` domine nettement pour `ops/ingénierie` (`p LR(sect.|act.) = <0,001`).
-- **Percée des Grandes Écoles marocaines** — panel complet (`CA p = <0,001`, `OR/décennie = 1,68`, `p cluster = 0,003`) vs périmètre constant pré-2008 (`CA p = 0,003`, `OR/décennie = 1,50`, `p cluster = 0,024`).
-- **La longévité du mandat dépend fortement du mode d'accession** : test log-rank 4 groupes (`chi2 = 89,06`, `p = <0,001` sur tous mandats datés ; `chi2 = 42,06`, `p = <0,001` sur entrants `>= 2000`).
-- **Écarts de survie par régime de propriété (3 régimes)** : `chi2 = 36,12`, `p = <0,001` (tous mandats datés) vs `chi2 = 17,50`, `p = <0,001` (contrôle sans troncature gauche `>= 2000`).
+- **L'actionnariat domine le secteur en 2026** : sur `5` des `9` variables testées (4 régimes principaux, `n = 219` mandats), `ownership_regime` affiche un pseudo-R² de McFadden supérieur à `sector` regroupé. Variables où l'actionnariat l'emporte nettement : nomination publique (`R² = 0,84` vs `0,28`, `p LR = <0,001`), fondateur/héritier (`R² = 0,34` vs `0,10`, `p LR = <0,001`), passage public (`p LR = <0,001`), carrière internationale (`p LR = <0,001`) et Grande École marocaine (`p LR = <0,001`). À l'inverse, `sector` domine nettement pour `ops/ingénierie` (`p LR(sect.|act.) = <0,001`).
+- **Percée des Grandes Écoles marocaines** — panel complet (`CA p = <0,001`, `OR/décennie = 1,68`, `p cluster = 0,003`) vs périmètre constant pré-2008 (`CA p = 0,003`, `OR/décennie = 1,49`, `p cluster = 0,024`).
+- **Hausse du passage conseil / IB chez les CEO** — panel complet (`CA p = 0,015`, `OR/décennie = 1,53`, `p cluster = 0,001`) vs périmètre constant pré-2008 (`CA p = 0,031`, `OR/décennie = 1,53`, `p cluster = 0,002`).
+- **La longévité du mandat dépend fortement du mode d'accession** : test log-rank 4 groupes (`chi2 = 87,02`, `p = <0,001` sur tous mandats datés ; `chi2 = 40,77`, `p = <0,001` sur entrants `>= 2000`).
+- **Écarts de survie par régime de propriété (3 régimes)** : `chi2 = 36,39`, `p = <0,001` (tous mandats datés) vs `chi2 = 17,85`, `p = <0,001` (contrôle sans troncature gauche `>= 2000`).
 - **Écart Grande École marocaine (CEO vs N-1)** : Top 25 CEO `4,0 %` vs N-1 `31,9 %` — Fisher `p = 0,003` (Spec A appariée), `p = 0,003` (Spec B MASI élargi), `p = 0,005` (Spec C hors `sonasid`/`cosumar`).
 - **Exclusion de `legal_hr` au poste de CEO** : Top 25 CEO `0,0 %` vs N-1 `14,6 %` — Fisher `p = 0,048` (Spec A appariée), `p = <0,001` (Spec B MASI élargi), `p = 0,046` (Spec C hors `sonasid`/`cosumar`).
 - **Effet multivarié Firth `ma_ge` (Spec A)** : `OR = 0,12`, `p PLRT = 0,004`.
 
 ### B. Résultats fragiles, sensibles ou non significatifs
-- **Recul des Grandes Écoles françaises** — panel complet (`CA p = 0,004`, `OR/décennie = 0,80`, `p cluster = 0,053`) vs périmètre constant pré-2008 (`CA p = 0,022`, `OR/décennie = 0,85`, `p cluster = 0,173`).
-- **Féminisation des nominations CEO** — panel complet (`CA p = <0,001`, `OR/décennie = 2,21`, `p cluster = 0,042`) vs périmètre constant pré-2008 (`CA p = 0,009`, `OR/décennie = 1,78`, `p cluster = 0,181`).
-- **Hausse du passage conseil / IB chez les CEO** — panel complet (`CA p = 0,028`, `OR/décennie = 1,47`, `p cluster = 0,003`) vs périmètre constant pré-2008 (`CA p = 0,055`, `OR/décennie = 1,46`, `p cluster = 0,005`).
+- **Recul des Grandes Écoles françaises** — panel complet (`CA p = 0,004`, `OR/décennie = 0,80`, `p cluster = 0,053`) vs périmètre constant pré-2008 (`CA p = 0,022`, `OR/décennie = 0,85`, `p cluster = 0,171`).
+- **Féminisation des nominations CEO** — panel complet (`CA p = <0,001`, `OR/décennie = 2,21`, `p cluster = 0,042`) vs périmètre constant pré-2008 (`CA p = 0,009`, `OR/décennie = 1,78`, `p cluster = 0,182`).
 - **Écart Grande École française (CEO vs N-1)** : Top 25 CEO `52,0 %` vs N-1 `31,1 %` — Fisher `p = 0,064` (Spec A appariée), `p = 0,084` (Spec B MASI élargi), `p = 0,032` (Spec C hors `sonasid`/`cosumar`).
-- **Paradoxe conseil / IB (N-1 > CEO)** : Top 25 CEO `12,0 %` vs N-1 `27,6 %` — Fisher `p = 0,130` (Spec A appariée), `p = 0,012` (Spec B MASI élargi), `p = 0,192` (Spec C hors `sonasid`/`cosumar`).
+- **Paradoxe conseil / IB (N-1 > CEO)** : Top 25 CEO `12,0 %` vs N-1 `27,6 %` — Fisher `p = 0,130` (Spec A appariée), `p = 0,007` (Spec B MASI élargi), `p = 0,192` (Spec C hors `sonasid`/`cosumar`).
 - **Sous-représentation des femmes au sommet vs N-1** : Top 25 CEO `8,0 %` vs N-1 `23,4 %` — Fisher `p = 0,113` (Spec A appariée), `p = <0,001` (Spec B MASI élargi), `p = 0,255` (Spec C hors `sonasid`/`cosumar`).
 
 ### C. Pistes inattendues de l'exploration libre
-- **La majorité des femmes CEO en 2026 dirigent hors du MASI** : **`16 / 20`** femmes CEO (`80,0 %`) sont à la tête d'EEP, de groupes familiaux non cotés ou de filiales étrangères, contre seulement **`4`** dans l'indice MASI. Parmi les seuls managers méritocratiques (hors État/famille) : `6/59 vs 2/47` (Fisher `p = 0,296`) ; parmi les `20` femmes, État/famille représente `10/16 vs 2/4` (Fisher `p = 1,000`).
-- **Contrôle générationnel (`cohort_grad_proxy`, Spec A à échantillon constant `n = 70`)** : `cohort_grad_dec` (+10 ans plus jeune) affiche `OR = 0,23` (`p PLRT = <0,001`) ; avant → après ajout de l'âge : `ma_ge` `OR = 0,13 → 0,22` (`p = 0,015 → 0,105`), `cons_stint` `OR = 0,22 → 0,43` (`p = 0,010 → 0,157`).
-- **Âge à la prise de poste CEO (`2000–2026`, proxy `implied_birth_year`)** : différenciation nette selon le mode d'accession (Kruskal-Wallis `H = 22,48`, `p = <0,001`), et corrélation temporelle Spearman `(start_year, age)` : `rho = 0,349` (`p = <0,001`, `n = 198`).
-- **L'opacité biographique dépend du régime, pas de la taille** : la corrélation de Spearman entre `log10(CA)` et `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]` est non significative (`rho = -0,080`, `p = 0,286`), de même que celle avec `moniste_dissocie` (`rho = 0,093`, `p = 0,213`).
-- **Réseau des élites : forte homophilie de circulation, fort ancrage dans quelques incubateurs** : parmi les **`43`** dirigeants multi-mandats, **`59,6 %`** des `52` transitions chronologiques restent dans le même régime de propriété (assortativité `r = 0,275`, modularité `Q = 0,817`), et le graphe projeté des `714` employeurs antérieurs nettoyés présente une modularité `Q = 0,455`.
-- **Re-concentration scolaire plutôt que diversification (2000–2026)** : sur le panel, l'indice HHI des écoles passe de `598` (`2000–2007`, dominée par Ponts/X/Mines Paris) à **`737`** (`2021–2026`, polarisée autour d'EMI Rabat et CentraleSupélec).
-- **Effet architecture de gouvernance** : sur `232` entreprises actives en 2026, le modèle **`moniste_dissocie`** domine (`99`), devant **`moniste_cumule`** (`80`), tandis que le modèle **`dualiste`** devient résiduel (`15` sociétés actives) après les bascules documentées dans `signals.jsonl` (`190` signaux).
+- **La majorité des femmes CEO en 2026 dirigent hors du MASI** : **`16 / 20`** femmes CEO (`80,0 %`) sont à la tête d'EEP, de groupes familiaux non cotés ou de filiales étrangères, contre seulement **`4`** dans l'indice MASI. Parmi les seuls managers méritocratiques (hors État/famille) : `6/58 vs 2/47` (Fisher `p = 0,292`) ; parmi les `20` femmes, État/famille représente `10/16 vs 2/4` (Fisher `p = 1,000`).
+- **Contrôle générationnel (`cohort_grad_proxy`, Spec A à échantillon constant `n = 70`)** : `cohort_grad_dec` (+10 ans plus jeune) affiche `OR = 0,24` (`p PLRT = <0,001`) ; avant → après ajout de l'âge : `ma_ge` `OR = 0,13 → 0,24` (`p = 0,015 → 0,125`), `cons_stint` `OR = 0,22 → 0,46` (`p = 0,010 → 0,172`).
+- **Âge à la prise de poste CEO (`2000–2026`, proxy `implied_birth_year`)** : différenciation nette selon le mode d'accession (Kruskal-Wallis `H = 24,56`, `p = <0,001`), corrélation temporelle globale `rho = 0,348` (`p = <0,001`, `n = 198`) ; contrôle **entrants `>= 2000` hors fondateurs/héritiers** : `rho = 0,207` (`p = 0,011`, `n = 148`).
+- **L'opacité biographique dépend du régime, pas de la taille** : la corrélation de Spearman entre `log10(CA)` et `[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]` est non significative (`rho = -0,065`, `p = 0,390`), de même que celle avec `moniste_dissocie` (`rho = 0,124`, `p = 0,101`).
+- **Réseau des élites : forte homophilie de circulation, fort ancrage dans quelques incubateurs** : parmi les **`43`** dirigeants multi-mandats, **`61,5 %`** des `52` transitions chronologiques restent dans le même régime de propriété (assortativité `r = 0,297`, modularité `Q = 0,817`), et le graphe projeté des `714` employeurs antérieurs nettoyés présente une modularité `Q = 0,455`.
+- **Re-concentration scolaire plutôt que diversification (2000–2026)** : sur le panel, l'indice HHI des écoles passe de `611` (`2000–2007`, dominée par Ponts/X/Mines Paris) à **`737`** (`2021–2026`, polarisée autour d'EMI Rabat et CentraleSupélec).
+- **Effet architecture de gouvernance** : sur `231` entreprises actives en 2026, le modèle **`moniste_dissocie`** domine (`98`), devant **`moniste_cumule`** (`80`), tandis que le modèle **`dualiste`** devient résiduel (`15` sociétés actives) après les bascules documentées dans `signals.jsonl` (`191` signaux).
 
 ---
 
-## 1. Actionnariat contre secteur en 2026 (`n = 227` mandats / `219` uniques)
+## 1. Actionnariat contre secteur en 2026 (`n = 226` mandats / `219` uniques)
 
 *Tableaux complets :* [m1_profiles_by_regime.csv](tables/m1_profiles_by_regime.csv), [m1_ownership_vs_sector_tests.csv](tables/m1_ownership_vs_sector_tests.csv), [m1_eep_substrata.csv](tables/m1_eep_substrata.csv).
 
 ### 1.1 Profils des CEO courants par `ownership_regime` (couverture explicite)
 | ownership_regime | stratum_type | n_mandates | school_cov_n | school_cov_pct | fr_ge_pct | ma_ge_pct | family_or_founder_pct | state_appointment_pct | public_stint_pct | consulting_ib_pct | intl_career_pct | female_pct |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| listed_private | main_test | 66 | 57 | 86,4 | 43,9 | 15,8 | 46,2 | 0,00 | 19,4 | 10,0 | 57,1 | 4,50 |
+| listed_private | main_test | 66 | 57 | 86,4 | 43,9 | 15,8 | 46,2 | 0,00 | 19,4 | 8,30 | 57,1 | 4,50 |
 | eep_public | main_test | 40 | 34 | 85,0 | 38,2 | 41,2 | 0,00 | 92,5 | 90,0 | 17,6 | 45,2 | 15,0 |
-| unlisted_family | main_test | 60 | 34 | 56,7 | 50,0 | 11,8 | 63,0 | 0,00 | 20,5 | 11,1 | 70,0 | 10,0 |
-| foreign_subsidiary | main_test | 54 | 39 | 72,2 | 48,7 | 10,3 | 2,20 | 2,20 | 35,0 | 22,2 | 94,7 | 7,40 |
+| unlisted_family | main_test | 59 | 33 | 55,9 | 51,5 | 12,1 | 64,2 | 0,00 | 21,1 | 11,4 | 69,0 | 10,2 |
+| foreign_subsidiary | main_test | 54 | 39 | 72,2 | 46,2 | 10,3 | 2,20 | 2,20 | 30,0 | 16,7 | 94,7 | 7,40 |
 | mixed_state_private | small_descriptive | 3 | 1 | 33,3 | 0,00 | 0,00 | 0,00 | 0,00 | 50,0 | 100,0 | 0,00 | 33,3 |
 | mutual_or_cooperative | small_descriptive | 4 | 2 | 50,0 | 0,00 | 0,00 | 0,00 | 33,3 | 50,0 | 66,7 | 0,00 | 0,00 |
-| ALL | all | 227 | 167 | 73,6 | 44,3 | 18,6 | 31,0 | 18,6 | 39,4 | 15,1 | 66,0 | 8,80 |
+| ALL | all | 226 | 166 | 73,5 | 44,0 | 18,7 | 31,1 | 18,7 | 39,0 | 13,9 | 65,8 | 8,80 |
 
 ### 1.2 Duel `ownership_regime` (4 régimes principaux) vs `sector` regroupé
 | label | n_obs | cramer_v_own_corr | cramer_v_sec_corr | mcfadden_r2_own | mcfadden_r2_sec | mcfadden_r2_both | p_lr_own_given_sec | p_lr_sec_given_own | dominant_predictor |
 |---|---|---|---|---|---|---|---|---|---|
-| Grande École française | 164 | 0,00 | 0,15 | 0,01 | 0,06 | 0,07 | 0,338 | 0,077 | sector |
-| Grande École marocaine | 164 | 0,26 | 0,13 | 0,08 | 0,07 | 0,22 | <0,001 | 0,010 | ownership |
-| Fondateur ou héritier familial | 204 | 0,56 | 0,28 | 0,33 | 0,11 | 0,40 | <0,001 | 0,038 | ownership |
-| Nomination publique | 204 | 0,93 | 0,45 | 0,84 | 0,27 | 0,91 | <0,001 | 0,131 | ownership |
-| Passage secteur public / EEP | 161 | 0,59 | 0,39 | 0,29 | 0,17 | 0,34 | <0,001 | 0,286 | ownership |
-| Passage conseil / IB | 148 | 0,00 | 0,18 | 0,02 | 0,11 | 0,14 | 0,367 | 0,116 | sector |
-| Carrière internationale | 148 | 0,36 | 0,25 | 0,14 | 0,10 | 0,21 | <0,001 | 0,149 | ownership |
-| Femme (genre F) | 220 | 0,06 | 0,10 | 0,03 | 0,10 | 0,15 | 0,073 | 0,065 | sector |
-| Fonction ops / ingénierie | 209 | 0,22 | 0,43 | 0,06 | 0,23 | 0,26 | 0,046 | <0,001 | sector |
+| Grande École française | 163 | 0,00 | 0,14 | 0,01 | 0,06 | 0,07 | 0,400 | 0,096 | sector |
+| Grande École marocaine | 163 | 0,26 | 0,14 | 0,08 | 0,07 | 0,22 | <0,001 | 0,009 | ownership |
+| Fondateur ou héritier familial | 203 | 0,57 | 0,28 | 0,34 | 0,10 | 0,41 | <0,001 | 0,036 | ownership |
+| Nomination publique | 203 | 0,93 | 0,45 | 0,84 | 0,28 | 0,91 | <0,001 | 0,131 | ownership |
+| Passage secteur public / EEP | 160 | 0,60 | 0,39 | 0,30 | 0,17 | 0,34 | <0,001 | 0,302 | ownership |
+| Passage conseil / IB | 147 | 0,00 | 0,19 | 0,02 | 0,14 | 0,17 | 0,362 | 0,067 | sector |
+| Carrière internationale | 147 | 0,36 | 0,26 | 0,14 | 0,10 | 0,21 | <0,001 | 0,134 | ownership |
+| Femme (genre F) | 219 | 0,06 | 0,10 | 0,03 | 0,10 | 0,15 | 0,076 | 0,068 | sector |
+| Fonction ops / ingénierie | 208 | 0,24 | 0,42 | 0,07 | 0,23 | 0,27 | 0,025 | <0,001 | sector |
 
 ### 1.3 Hétérogénéité interne des `eep_public` (cotés MASI vs marchands vs agences publiques)
 | eep_substratum | n_mandates | entities | school_cov_n | fr_ge_pct | ma_ge_pct | public_stint_pct | consulting_ib_pct | intl_career_pct | female_n | female_pct | mean_score10 |
@@ -83,8 +83,8 @@
 **Panel complet :**
 | cohort | n_mandates | school_cov_pct | ma_ge_pct | fr_ge_pct | intl_pct | female_pct | cons_ib_pct | acc_salaried_pct | acc_state_pct |
 |---|---|---|---|---|---|---|---|---|---|
-| <2000 | 65 | 78,5 | 7,80 | 58,8 | 3,90 | 1,50 | 3,40 | 14,5 | 30,6 |
-| 2000-2007 | 92 | 85,9 | 8,90 | 69,6 | 7,60 | 1,10 | 16,3 | 50,0 | 32,6 |
+| <2000 | 65 | 78,5 | 7,80 | 58,8 | 3,90 | 1,50 | 1,70 | 14,5 | 30,6 |
+| 2000-2007 | 92 | 85,9 | 8,90 | 69,6 | 7,60 | 1,10 | 16,3 | 48,9 | 32,6 |
 | 2008-2015 | 88 | 86,4 | 17,1 | 55,3 | 9,20 | 2,30 | 18,8 | 43,0 | 29,1 |
 | 2016-2020 | 58 | 82,8 | 22,9 | 41,7 | 20,8 | 8,60 | 17,0 | 50,0 | 15,5 |
 | 2021-2026 | 85 | 75,3 | 29,7 | 45,3 | 15,6 | 10,6 | 19,7 | 46,4 | 36,9 |
@@ -92,8 +92,8 @@
 **Périmètre constant pré-2008 (hors SRM 2024–2025 et créations/IPO post-2007) :**
 | cohort | n_mandates | school_cov_pct | ma_ge_pct | fr_ge_pct | intl_pct | female_pct | cons_ib_pct | acc_salaried_pct | acc_state_pct |
 |---|---|---|---|---|---|---|---|---|---|
-| <2000 | 65 | 78,5 | 7,80 | 58,8 | 3,90 | 1,50 | 3,40 | 14,5 | 30,6 |
-| 2000-2007 | 92 | 85,9 | 8,90 | 69,6 | 7,60 | 1,10 | 16,3 | 50,0 | 32,6 |
+| <2000 | 65 | 78,5 | 7,80 | 58,8 | 3,90 | 1,50 | 1,70 | 14,5 | 30,6 |
+| 2000-2007 | 92 | 85,9 | 8,90 | 69,6 | 7,60 | 1,10 | 16,3 | 48,9 | 32,6 |
 | 2008-2015 | 66 | 84,8 | 17,9 | 53,6 | 8,90 | 1,50 | 18,3 | 45,5 | 24,2 |
 | 2016-2020 | 43 | 81,4 | 20,0 | 45,7 | 22,9 | 7,00 | 14,7 | 48,8 | 11,6 |
 | 2021-2026 | 62 | 75,8 | 25,5 | 46,8 | 19,1 | 8,10 | 18,5 | 55,7 | 21,3 |
@@ -103,20 +103,20 @@
 |---|---|---|---|---|---|---|---|
 | full_panel | ma_ge_known | Grande École marocaine | 318 | 3,83 | <0,001 | 1,68 | 0,003 |
 | full_panel | fr_ge_known | Grande École française | 318 | -2,84 | 0,004 | 0,80 | 0,053 |
-| full_panel | intl_known | Diplôme international | 318 | 2,71 | 0,007 | 1,80 | 0,004 |
+| full_panel | intl_known | Diplôme international | 318 | 2,71 | 0,007 | 1,81 | 0,004 |
 | full_panel | female_f | Femme (genre F) | 388 | 3,42 | <0,001 | 2,21 | 0,042 |
-| full_panel | cons_known | Passage conseil / IB | 343 | 2,20 | 0,028 | 1,47 | 0,003 |
-| full_panel | is_salaried_acc | Accession manager salarié | 382 | 2,90 | 0,004 | 1,37 | 0,001 |
-| full_panel | is_state_acc | Accession nomination publique | 382 | 0,00 | 0,999 | 1,03 | 0,757 |
-| full_panel | is_fam_acc | Accession fondateur/héritier | 382 | -5,66 | <0,001 | 0,40 | <0,001 |
-| constant_perimeter_pre2008 | ma_ge_known | Grande École marocaine | 268 | 2,99 | 0,003 | 1,50 | 0,024 |
-| constant_perimeter_pre2008 | fr_ge_known | Grande École française | 268 | -2,30 | 0,022 | 0,85 | 0,173 |
-| constant_perimeter_pre2008 | intl_known | Diplôme international | 268 | 3,11 | 0,002 | 1,97 | 0,003 |
-| constant_perimeter_pre2008 | female_f | Femme (genre F) | 328 | 2,61 | 0,009 | 1,78 | 0,181 |
-| constant_perimeter_pre2008 | cons_known | Passage conseil / IB | 293 | 1,92 | 0,055 | 1,46 | 0,005 |
-| constant_perimeter_pre2008 | is_salaried_acc | Accession manager salarié | 324 | 3,82 | <0,001 | 1,53 | <0,001 |
+| full_panel | cons_known | Passage conseil / IB | 343 | 2,43 | 0,015 | 1,53 | 0,001 |
+| full_panel | is_salaried_acc | Accession manager salarié | 382 | 2,98 | 0,003 | 1,38 | 0,001 |
+| full_panel | is_state_acc | Accession nomination publique | 382 | 0,00 | 0,999 | 1,03 | 0,759 |
+| full_panel | is_fam_acc | Accession fondateur/héritier | 382 | -5,73 | <0,001 | 0,40 | <0,001 |
+| constant_perimeter_pre2008 | ma_ge_known | Grande École marocaine | 268 | 2,99 | 0,003 | 1,49 | 0,024 |
+| constant_perimeter_pre2008 | fr_ge_known | Grande École française | 268 | -2,30 | 0,022 | 0,85 | 0,171 |
+| constant_perimeter_pre2008 | intl_known | Diplôme international | 268 | 3,11 | 0,002 | 1,98 | 0,003 |
+| constant_perimeter_pre2008 | female_f | Femme (genre F) | 328 | 2,61 | 0,009 | 1,78 | 0,182 |
+| constant_perimeter_pre2008 | cons_known | Passage conseil / IB | 293 | 2,16 | 0,031 | 1,53 | 0,002 |
+| constant_perimeter_pre2008 | is_salaried_acc | Accession manager salarié | 324 | 3,89 | <0,001 | 1,54 | <0,001 |
 | constant_perimeter_pre2008 | is_state_acc | Accession nomination publique | 324 | -2,20 | 0,028 | 0,85 | 0,088 |
-| constant_perimeter_pre2008 | is_fam_acc | Accession fondateur/héritier | 324 | -5,36 | <0,001 | 0,37 | <0,001 |
+| constant_perimeter_pre2008 | is_fam_acc | Accession fondateur/héritier | 324 | -5,41 | <0,001 | 0,37 | <0,001 |
 
 ### 2.3 Percée des Grandes Écoles marocaines ventilée par régime
 | segment | cohort | n_mandates | school_cov_n | ma_ge_n | ma_ge_pct | fr_ge_n | fr_ge_pct |
@@ -149,38 +149,38 @@
 ### 2.4 Durées de mandat : Kaplan-Meier (censure à droite au `2026-12-30`) et sensibilité entrants ≥ 2000
 | sample | factor | group | n | events_ended | censored_2026 | median_years | median_ci_lo | median_ci_hi | surv_5y_pct | surv_10y_pct | rmst_15y |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| all_dated_panel | overall | ALL | 388 | 265 | 123 | 7,07 | 6,33 | 8,67 | 61,6 | 41,6 | 8,42 |
+| all_dated_panel | overall | ALL | 388 | 265 | 123 | 7,07 | 6,33 | 8,67 | 61,3 | 41,6 | 8,41 |
 | all_dated_panel | ownership_regime | eep_public | 126 | 86 | 40 | 6,58 | 5,63 | 7,63 | 62,6 | 35,6 | 7,95 |
-| all_dated_panel | ownership_regime | foreign_subsidiary | 78 | 64 | 14 | 4,50 | 3,33 | 5,08 | 40,0 | 25,9 | 6,24 |
+| all_dated_panel | ownership_regime | foreign_subsidiary | 78 | 64 | 14 | 4,48 | 3,33 | 5,00 | 38,5 | 26,0 | 6,23 |
 | all_dated_panel | ownership_regime | listed_private | 173 | 107 | 66 | 10,9 | 7,71 | 16,2 | 70,1 | 53,8 | 9,78 |
 | all_dated_panel | ownership_regime | mixed_state_private | 10 | 8 | 2 | 6,01 | 3,92 | 7,25 | 62,5 | 12,5 | 6,22 |
-| all_dated_panel | accession_group | founder_or_family_heir | 49 | 19 | 30 | 37,3 | 33,0 | 61,9 | 93,7 | 86,7 | 13,6 |
-| all_dated_panel | accession_group | salaried_manager | 160 | 114 | 46 | 5,87 | 4,71 | 8,25 | 54,6 | 35,6 | 7,70 |
+| all_dated_panel | accession_group | founder_or_family_heir | 50 | 20 | 30 | 36,5 | 33,0 | 61,9 | 91,7 | 84,9 | 13,4 |
+| all_dated_panel | accession_group | salaried_manager | 159 | 113 | 46 | 6,01 | 4,70 | 8,25 | 54,3 | 36,0 | 7,72 |
 | all_dated_panel | accession_group | state_appointment | 114 | 76 | 38 | 7,00 | 6,28 | 9,66 | 66,1 | 37,4 | 8,25 |
 | all_dated_panel | accession_group | foreign_parent_transfer | 59 | 52 | 7 | 4,48 | 3,21 | 5,08 | 39,5 | 18,2 | 5,34 |
-| entrants_2000_plus | overall | ALL | 323 | 217 | 106 | 5,92 | 5,00 | 7,00 | 55,7 | 33,7 | 7,50 |
+| entrants_2000_plus | overall | ALL | 323 | 217 | 106 | 5,92 | 4,95 | 7,00 | 55,3 | 33,7 | 7,50 |
 | entrants_2000_plus | ownership_regime | eep_public | 109 | 69 | 40 | 6,61 | 4,76 | 8,67 | 59,7 | 35,7 | 7,89 |
-| entrants_2000_plus | ownership_regime | foreign_subsidiary | 69 | 55 | 14 | 3,96 | 3,12 | 4,95 | 34,3 | 19,5 | 5,52 |
+| entrants_2000_plus | ownership_regime | foreign_subsidiary | 69 | 55 | 14 | 3,96 | 3,12 | 4,66 | 32,6 | 19,6 | 5,51 |
 | entrants_2000_plus | ownership_regime | listed_private | 134 | 85 | 49 | 6,69 | 5,50 | 10,0 | 62,7 | 40,7 | 8,30 |
 | entrants_2000_plus | ownership_regime | mixed_state_private | 10 | 8 | 2 | 6,01 | 3,92 | 7,25 | 62,5 | 12,5 | 6,22 |
-| entrants_2000_plus | accession_group | founder_or_family_heir | 20 | 6 | 14 | — | 10,0 | — | 83,9 | 68,6 | 11,9 |
-| entrants_2000_plus | accession_group | salaried_manager | 151 | 105 | 46 | 5,87 | 4,70 | 7,71 | 54,6 | 34,0 | 7,52 |
+| entrants_2000_plus | accession_group | founder_or_family_heir | 21 | 7 | 14 | — | 10,0 | — | 79,4 | 65,0 | 11,5 |
+| entrants_2000_plus | accession_group | salaried_manager | 150 | 104 | 46 | 5,87 | 4,66 | 7,71 | 54,2 | 34,4 | 7,54 |
 | entrants_2000_plus | accession_group | state_appointment | 95 | 57 | 38 | 7,04 | 5,08 | 9,97 | 64,0 | 37,5 | 8,20 |
 | entrants_2000_plus | accession_group | foreign_parent_transfer | 54 | 48 | 6 | 3,75 | 3,00 | 4,75 | 33,3 | 11,7 | 4,64 |
 
 **Tests log-rank Mantel-Haenszel :**
 | sample | factor | comparison | n | chi2 | dof | p_value |
 |---|---|---|---|---|---|---|
-| all_dated_panel | ownership_regime_3main | listed_private vs eep_public vs foreign_subsidiary | 377 | 36,1 | 2 | <0,001 |
+| all_dated_panel | ownership_regime_3main | listed_private vs eep_public vs foreign_subsidiary | 377 | 36,4 | 2 | <0,001 |
 | all_dated_panel | ownership_regime_pair | listed_private vs eep_public | 299 | 15,2 | 1 | <0,001 |
-| all_dated_panel | ownership_regime_pair | listed_private vs foreign_subsidiary | 251 | 30,5 | 1 | <0,001 |
-| all_dated_panel | ownership_regime_pair | eep_public vs foreign_subsidiary | 204 | 3,50 | 1 | 0,061 |
-| all_dated_panel | accession_group_4way | 4 grouped accession modes | 382 | 89,1 | 3 | <0,001 |
-| entrants_2000_plus | ownership_regime_3main | listed_private vs eep_public vs foreign_subsidiary | 312 | 17,5 | 2 | <0,001 |
+| all_dated_panel | ownership_regime_pair | listed_private vs foreign_subsidiary | 251 | 30,9 | 1 | <0,001 |
+| all_dated_panel | ownership_regime_pair | eep_public vs foreign_subsidiary | 204 | 3,56 | 1 | 0,059 |
+| all_dated_panel | accession_group_4way | 4 grouped accession modes | 382 | 87,0 | 3 | <0,001 |
+| entrants_2000_plus | ownership_regime_3main | listed_private vs eep_public vs foreign_subsidiary | 312 | 17,8 | 2 | <0,001 |
 | entrants_2000_plus | ownership_regime_pair | listed_private vs eep_public | 243 | 0,24 | 1 | 0,627 |
-| entrants_2000_plus | ownership_regime_pair | listed_private vs foreign_subsidiary | 203 | 15,8 | 1 | <0,001 |
-| entrants_2000_plus | ownership_regime_pair | eep_public vs foreign_subsidiary | 178 | 10,4 | 1 | 0,001 |
-| entrants_2000_plus | accession_group_4way | 4 grouped accession modes | 320 | 42,1 | 3 | <0,001 |
+| entrants_2000_plus | ownership_regime_pair | listed_private vs foreign_subsidiary | 203 | 16,1 | 1 | <0,001 |
+| entrants_2000_plus | ownership_regime_pair | eep_public vs foreign_subsidiary | 178 | 10,6 | 1 | 0,001 |
+| entrants_2000_plus | accession_group_4way | 4 grouped accession modes | 320 | 40,8 | 3 | <0,001 |
 
 ---
 
@@ -198,7 +198,7 @@
 | Femme (genre F) | 2 | 25 | 8,00 | 37 | 158 | 23,4 | -15,4 | 0,28 | 0,113 |
 | Passage conseil / IB | 3 | 25 | 12,0 | 34 | 123 | 27,6 | -15,6 | 0,36 | 0,130 |
 | Passage secteur public / EEP | 4 | 25 | 16,0 | 21 | 117 | 17,9 | -1,90 | 0,87 | 1,000 |
-| Carrière internationale | 14 | 25 | 56,0 | 63 | 122 | 51,6 | 4,40 | 1,19 | 0,827 |
+| Carrière internationale | 14 | 25 | 56,0 | 62 | 122 | 50,8 | 5,20 | 1,23 | 0,667 |
 | Fonction legal_hr | 0 | 25 | 0,00 | 23 | 158 | 14,6 | -14,6 | 0,00 | 0,048 |
 | Fonction finance_audit | 8 | 25 | 32,0 | 34 | 158 | 21,5 | 10,5 | 1,72 | 0,305 |
 | Fonction operations_engineering | 5 | 25 | 20,0 | 46 | 158 | 29,1 | -9,10 | 0,61 | 0,473 |
@@ -214,7 +214,7 @@
 | Femme (genre F) | 2 | 23 | 8,70 | 30 | 140 | 21,4 | -12,7 | 0,35 | 0,255 |
 | Passage conseil / IB | 3 | 23 | 13,0 | 34 | 120 | 28,3 | -15,3 | 0,38 | 0,192 |
 | Passage secteur public / EEP | 4 | 23 | 17,4 | 21 | 114 | 18,4 | -1,00 | 0,93 | 1,000 |
-| Carrière internationale | 12 | 23 | 52,2 | 61 | 118 | 51,7 | 0,50 | 1,02 | 1,000 |
+| Carrière internationale | 12 | 23 | 52,2 | 60 | 118 | 50,8 | 1,30 | 1,05 | 1,000 |
 | Fonction legal_hr | 0 | 23 | 0,00 | 21 | 140 | 15,0 | -15,0 | 0,00 | 0,046 |
 | Fonction finance_audit | 8 | 23 | 34,8 | 32 | 140 | 22,9 | 11,9 | 1,80 | 0,294 |
 | Fonction operations_engineering | 3 | 23 | 13,0 | 38 | 140 | 27,1 | -14,1 | 0,40 | 0,198 |
@@ -255,25 +255,25 @@
 | firth_gen_sub_no_age | 70 | 20 | True | cons_stint | -1,50 | 0,22 | 0,06 | 0,87 | 0,010 | PLRT |
 | firth_gen_sub_no_age | 70 | 20 | True | pub_stint | -0,21 | 0,81 | 0,16 | 4,04 | 0,482 | PLRT |
 | firth_gen_sub_no_age | 70 | 20 | True | fn_legal_hr | -2,05 | 0,13 | 0,01 | 3,15 | 0,099 | PLRT |
-| firth_gen_sub_with_age | 70 | 20 | True | intercept | -0,63 | 0,53 | 0,13 | 2,17 | — | PLRT |
-| firth_gen_sub_with_age | 70 | 20 | True | female_f | 0,58 | 1,78 | 0,26 | 12,1 | 0,577 | PLRT |
-| firth_gen_sub_with_age | 70 | 20 | True | fr_ge | 0,44 | 1,56 | 0,35 | 6,94 | 0,336 | PLRT |
-| firth_gen_sub_with_age | 70 | 20 | True | ma_ge | -1,50 | 0,22 | 0,03 | 1,67 | 0,105 | PLRT |
-| firth_gen_sub_with_age | 70 | 20 | True | cons_stint | -0,83 | 0,43 | 0,10 | 1,88 | 0,157 | PLRT |
-| firth_gen_sub_with_age | 70 | 20 | True | pub_stint | -1,29 | 0,28 | 0,03 | 2,19 | 0,185 | PLRT |
-| firth_gen_sub_with_age | 70 | 20 | True | fn_legal_hr | -1,52 | 0,22 | 0,01 | 5,82 | 0,342 | PLRT |
-| firth_gen_sub_with_age | 70 | 20 | True | cohort_grad_dec | -1,46 | 0,23 | 0,09 | 0,62 | <0,001 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | intercept | -0,73 | 0,48 | 0,12 | 1,96 | — | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | female_f | 0,63 | 1,88 | 0,28 | 12,7 | 0,543 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | fr_ge | 0,53 | 1,70 | 0,38 | 7,52 | 0,295 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | ma_ge | -1,42 | 0,24 | 0,03 | 1,81 | 0,125 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | cons_stint | -0,79 | 0,46 | 0,11 | 1,96 | 0,172 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | pub_stint | -1,22 | 0,30 | 0,04 | 2,28 | 0,200 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | fn_legal_hr | -1,47 | 0,23 | 0,01 | 6,00 | 0,364 | PLRT |
+| firth_gen_sub_with_age | 70 | 20 | True | cohort_grad_dec | -1,42 | 0,24 | 0,09 | 0,65 | <0,001 | PLRT |
 | firth_gen_broad_no_age | 81 | 20 | True | intercept | -0,62 | 0,54 | 0,20 | 1,41 | — | PLRT |
 | firth_gen_broad_no_age | 81 | 20 | True | female_f | -0,09 | 0,92 | 0,17 | 4,79 | 0,547 | PLRT |
 | firth_gen_broad_no_age | 81 | 20 | True | fr_ge_obs | 0,08 | 1,09 | 0,34 | 3,50 | 0,304 | PLRT |
 | firth_gen_broad_no_age | 81 | 20 | True | ma_ge_obs | -1,82 | 0,16 | 0,03 | 1,05 | 0,022 | PLRT |
 | firth_gen_broad_no_age | 81 | 20 | True | legal_hr_obs | -1,72 | 0,18 | 0,01 | 3,67 | 0,144 | PLRT |
-| firth_gen_broad_with_age | 81 | 20 | True | intercept | -1,25 | 0,29 | 0,08 | 0,97 | — | PLRT |
-| firth_gen_broad_with_age | 81 | 20 | True | female_f | 0,54 | 1,72 | 0,29 | 10,1 | 0,521 | PLRT |
-| firth_gen_broad_with_age | 81 | 20 | True | fr_ge_obs | 0,36 | 1,44 | 0,36 | 5,78 | 0,324 | PLRT |
-| firth_gen_broad_with_age | 81 | 20 | True | ma_ge_obs | -1,45 | 0,23 | 0,03 | 1,65 | 0,098 | PLRT |
-| firth_gen_broad_with_age | 81 | 20 | True | legal_hr_obs | -1,18 | 0,31 | 0,01 | 6,68 | 0,460 | PLRT |
-| firth_gen_broad_with_age | 81 | 20 | True | cohort_grad_dec | -1,37 | 0,25 | 0,11 | 0,58 | <0,001 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | intercept | -1,31 | 0,27 | 0,08 | 0,92 | — | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | female_f | 0,58 | 1,79 | 0,30 | 10,5 | 0,500 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | fr_ge_obs | 0,42 | 1,53 | 0,38 | 6,09 | 0,294 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | ma_ge_obs | -1,40 | 0,25 | 0,04 | 1,73 | 0,110 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | legal_hr_obs | -1,16 | 0,31 | 0,01 | 6,76 | 0,470 | PLRT |
+| firth_gen_broad_with_age | 81 | 20 | True | cohort_grad_dec | -1,36 | 0,26 | 0,11 | 0,59 | <0,001 | PLRT |
 
 ### 3.3 Mécanisme (a) : plafond de verre fonctionnel lié au genre
 | function | n1_total | n1_female | n1_female_pct | share_of_n1_women_pct | ceo_masi_2026_n | ceo_masi_2026_share_pct | ceo_masi_hist_n | ceo_masi_hist_share_pct | ceo_masi_hist_female_n |
@@ -297,16 +297,16 @@
 | by_function | operations_engineering | 1 | 28 | 3,60 | 0 | 15 | 0,00 |
 | by_function | finance_audit | 14 | 30 | 46,7 | 5 | 15 | 33,3 |
 | by_function | general_management | 7 | 13 | 53,8 | 0 | 19 | 0,00 |
-| by_start_cohort | <2015 | 7 | 14 | 50,0 | 12 | 106 | 11,3 |
+| by_start_cohort | <2015 | 7 | 13 | 53,8 | 11 | 106 | 10,4 |
 | by_start_cohort | 2015-2020 | 7 | 26 | 26,9 | 11 | 41 | 26,8 |
 | by_start_cohort | 2021-2026 | 17 | 45 | 37,8 | 8 | 41 | 19,5 |
-| by_start_cohort | date_inconnue | 3 | 38 | 7,90 | 0 | 0 | — |
+| by_start_cohort | date_inconnue | 3 | 39 | 7,70 | 0 | 0 | — |
 | birth_year_summary | COMEX_N1 | 10 | 27 | 1970,1 | 15 | 158 | 1971,5 |
 | birth_year_summary | CEO_Top25 | 1 | 14 | 1960,0 | 13 | 25 | 1968,0 |
 | birth_year_summary | CEO_MASI | 2 | 30 | 1962,1 | 28 | 81 | 1965,5 |
 | cohort_grad_proxy_summary | COMEX_N1 | 21 | 61 | 1997,0 | 34 | 158 | 1999,0 |
 | cohort_grad_proxy_summary | CEO_Top25 | 3 | 20 | 1987,0 | 17 | 25 | 1991,0 |
-| cohort_grad_proxy_summary | CEO_MASI | 7 | 48 | 1990,0 | 40 | 81 | 1991,0 |
+| cohort_grad_proxy_summary | CEO_MASI | 6 | 48 | 1990,0 | 41 | 81 | 1997,5 |
 
 ---
 
@@ -314,7 +314,7 @@
 
 *Tableaux complets :* [m4_revolving_door_centralities.csv](tables/m4_revolving_door_centralities.csv), [m4_regime_transition_matrix.csv](tables/m4_regime_transition_matrix.csv), [m4_incubator_network.csv](tables/m4_incubator_network.csv), [m4_incubators_consolidated.csv](tables/m4_incubators_consolidated.csv), [m4_communities.csv](tables/m4_communities.csv).
 
-- **Graphe de circulation inter-entreprises (2000–2026)** : `43` dirigeants multi-mandats | `61` entreprises, `55` arêtes | `18` composantes connexes (composante géante : **`18`** entreprises) | assortativité par régime : **`0,275`** | modularité : **`0,817`** | transitions intra-régime : **`59,6 %`** (`n = 52`).
+- **Graphe de circulation inter-entreprises (2000–2026)** : `43` dirigeants multi-mandats | `61` entreprises, `55` arêtes | `18` composantes connexes (composante géante : **`18`** entreprises) | assortativité par régime : **`0,297`** | modularité : **`0,817`** | transitions intra-régime : **`61,5 %`** (`n = 52`).
 - **Graphe biparti des incubateurs (`prior_key_employers` nettoyés)** : `443` individus, `714` employeurs distincts | projection (degré ≥ 3) : `68` incubateurs, `146` liens, modularité : **`0,455`**.
 
 ### 4.1 Top 12 des entreprises les plus centrales (circulation CEO)
@@ -337,10 +337,10 @@
 | from_regime | eep_public | foreign_subsidiary | listed_private | mixed_state_private | unlisted_family | total_out | same_regime_pct |
 |---|---|---|---|---|---|---|---|
 | eep_public | 9 | 1 | 0 | 0 | 0 | 10 | 90,0 |
-| foreign_subsidiary | 3 | 9 | 3 | 0 | 0 | 15 | 60,0 |
+| foreign_subsidiary | 3 | 10 | 3 | 0 | 0 | 16 | 62,5 |
 | listed_private | 3 | 3 | 12 | 0 | 0 | 18 | 66,7 |
 | mixed_state_private | 1 | 0 | 1 | 0 | 0 | 2 | 0,00 |
-| unlisted_family | 0 | 1 | 5 | 0 | 1 | 7 | 14,3 |
+| unlisted_family | 0 | 0 | 5 | 0 | 1 | 6 | 16,7 |
 
 ### 4.3 Top 18 des incubateurs nationaux et internationaux (vue par entité juridique)
 | incubator | n_alumni | n_regimes_reached | regime_entropy | dominant_regime | proj_betweenness | community_id |
@@ -370,7 +370,7 @@
 | CDG (groupe) | 28 | 8 | 3 | 0,49 | eep_public | 0,10 | 2 |
 | BNP Paribas / BMCI (groupe) | 26 | 10 | 4 | 1,00 | listed_private | 0,10 | 6 |
 | Attijariwafa / Wafa (groupe) | 21 | 11 | 5 | 1,07 | listed_private | 0,08 | 4 |
-| OCP (groupe) | 19 | 2 | 5 | 1,47 | listed_private | 0,06 | 2 |
+| OCP (groupe) | 19 | 2 | 5 | 1,47 | eep_public | 0,06 | 2 |
 | ONA / SNI / Al Mada (groupe) | 18 | 3 | 4 | 1,17 | listed_private | 0,20 | 1 |
 | Société Générale (groupe) | 16 | 4 | 3 | 0,90 | listed_private | 0,02 | 6 |
 | Bank of Africa / BMCE (groupe) | 14 | 2 | 5 | 1,33 | listed_private | 0,07 | 6 |
@@ -386,32 +386,32 @@
 ### 4.4 Communautés détectées (modularité gloutonne)
 | network | community_id | n_nodes | dominant_regime | regime_mix | sample_nodes |
 |---|---|---|---|---|---|
-| revolving_door_ceo | 1 | 10 | listed_private | listed_private:4;foreign_subsidiary:3;eep_public:3 | branoma;cih_bank;cosumar;credit_agricole_du_maroc;lesieur_cristal;managem;ocp_group;ona;sbm;smi |
-| revolving_door_ceo | 2 | 5 | foreign_subsidiary | foreign_subsidiary:2;eep_public:1;listed_private:1;unlisted_family:1 | allianz_maroc;cnia_saada;cnss;saham_group;sanlam_maroc |
-| revolving_door_ceo | 3 | 4 | listed_private | listed_private:2;foreign_subsidiary:1;mixed_state_private:1 | centrale_danone;cmt;maroc_leasing;wafa_assurance |
+| revolving_door_ceo | 1 | 10 | listed_private | listed_private:4;eep_public:3;foreign_subsidiary:3 | branoma;cih_bank;cosumar;credit_agricole_du_maroc;lesieur_cristal;managem;ocp_group;ona;sbm;smi |
+| revolving_door_ceo | 2 | 5 | foreign_subsidiary | foreign_subsidiary:2;eep_public:1;unlisted_family:1;listed_private:1 | allianz_maroc;cnia_saada;cnss;saham_group;sanlam_maroc |
+| revolving_door_ceo | 3 | 4 | listed_private | listed_private:2;mixed_state_private:1;foreign_subsidiary:1 | centrale_danone;cmt;maroc_leasing;wafa_assurance |
 | revolving_door_ceo | 4 | 4 | eep_public | eep_public:4 | one;onee;onep;royal_air_maroc |
 | revolving_door_ceo | 5 | 4 | eep_public | eep_public:3;foreign_subsidiary:1 | barid_al_maghrib;cdg_group;masen;totalenergies_marketing_maroc |
-| revolving_door_ceo | 6 | 3 | mixed_state_private | mixed_state_private:1;eep_public:1;foreign_subsidiary:1 | bcp;fonds_mohammed_vi;maroc_telecom |
+| revolving_door_ceo | 6 | 3 | eep_public | eep_public:1;mixed_state_private:1;foreign_subsidiary:1 | bcp;fonds_mohammed_vi;maroc_telecom |
 | revolving_door_ceo | 7 | 3 | listed_private | listed_private:2;unlisted_family:1 | atlantasanad;holmarcom;les_eaux_minerales_d_oulmes |
-| revolving_door_ceo | 8 | 3 | foreign_subsidiary | foreign_subsidiary:1;eep_public:1;unlisted_family:1 | longometal_afrique;sonasid;tanger_med_group |
+| revolving_door_ceo | 8 | 3 | foreign_subsidiary | foreign_subsidiary:2;eep_public:1 | longometal_afrique;sonasid;tanger_med_group |
 | revolving_door_ceo | 9 | 3 | eep_public | eep_public:3 | agence_bouregreg;al_omrane;marchica_med |
 | revolving_door_ceo | 10 | 2 | listed_private | listed_private:2 | attijariwafa_bank;bcm |
 | revolving_door_ceo | 11 | 2 | listed_private | listed_private:2 | fenie_brossette;zellidja |
 | revolving_door_ceo | 12 | 2 | listed_private | listed_private:2 | auto_nejma;vicenne |
-| revolving_door_ceo | 13 | 2 | listed_private | listed_private:1;foreign_subsidiary:1 | maghrebail;risma |
+| revolving_door_ceo | 13 | 2 | foreign_subsidiary | foreign_subsidiary:1;listed_private:1 | maghrebail;risma |
 | revolving_door_ceo | 14 | 2 | foreign_subsidiary | foreign_subsidiary:2 | holcim_maroc;lafarge_ciments |
 | revolving_door_ceo | 15 | 2 | eep_public | eep_public:2 | marsa_maroc;odep |
 | revolving_door_ceo | 16 | 2 | listed_private | listed_private:1;unlisted_family:1 | bank_of_africa;o_capital_group |
 | revolving_door_ceo | 17 | 2 | unlisted_family | unlisted_family:1;listed_private:1 | sanam_holding;unimer |
 | revolving_door_ceo | 18 | 2 | unlisted_family | unlisted_family:2 | safari_group;smeia |
 | revolving_door_ceo | 19 | 2 | foreign_subsidiary | foreign_subsidiary:2 | sopriam;stellantis_maroc |
-| revolving_door_ceo | 20 | 2 | listed_private | listed_private:1;unlisted_family:1 | best_financiere;label_vie |
-| incubator_projection_deg3 | 1 | 15 | eep_public | eep_public:65;listed_private:23;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:4 | CDG;ONA;Ministère des Finances;BCP;Ministère du Commerce et de l'Industrie;Royal Air Maroc;Ministère de l'Habitat et de l'Urbanisme;CIH Bank;Agence pour l'Aménagement de la Vallée du Bouregreg;CDG Capital |
-| incubator_projection_deg3 | 2 | 13 | listed_private | listed_private:44;eep_public:32;foreign_subsidiary:8;unlisted_family:4;mutual_or_cooperative:3 | BMCI;BNP Paribas;Attijariwafa Bank;Bank of Africa;Société Générale;Crédit du Maroc;Société Générale Maroc;BMCE Capital;Bourse de Casablanca;Suez |
-| incubator_projection_deg3 | 3 | 9 | foreign_subsidiary | foreign_subsidiary:19;listed_private:10;eep_public:7;unlisted_family:4;mixed_state_private:1 | Procter & Gamble;Saham Group;FinanceCom;Nestlé;Danone;Coca-Cola;ONMT;Méditel;Alliances |
-| incubator_projection_deg3 | 4 | 8 | listed_private | listed_private:23;foreign_subsidiary:5;eep_public:2;mixed_state_private:2;mutual_or_cooperative:1 | PwC;CFG Bank;EY;Deloitte;SNI / Al Mada;Optorg;BCM;REIM Partners |
-| incubator_projection_deg3 | 5 | 8 | listed_private | listed_private:19;eep_public:16;unlisted_family:4;foreign_subsidiary:3;mixed_state_private:3 | OCP;Akwa Group;ONE;SAMIR;Cosumar;CDER;Gouvernement du Maroc;SOMED |
-| incubator_projection_deg3 | 6 | 6 | eep_public | eep_public:25;listed_private:4;foreign_subsidiary:3;unlisted_family:3;mixed_state_private:1 | Ministère de l'Intérieur;LafargeHolcim;ODEP;Ministère de l'Équipement;Ministère de l'Équipement et du Transport;Arthur Andersen |
+| revolving_door_ceo | 20 | 2 | unlisted_family | unlisted_family:1;listed_private:1 | best_financiere;label_vie |
+| incubator_projection_deg3 | 1 | 15 | eep_public | eep_public:65;listed_private:23;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:4 | CDG;ONA;Ministère des Finances;BCP;Royal Air Maroc;Ministère du Commerce et de l'Industrie;CIH Bank;Ministère de l'Habitat et de l'Urbanisme;SCR;ANRT |
+| incubator_projection_deg3 | 2 | 13 | listed_private | listed_private:44;eep_public:32;foreign_subsidiary:8;unlisted_family:4;mixed_state_private:3 | BMCI;BNP Paribas;Attijariwafa Bank;Société Générale;Crédit du Maroc;Bank of Africa;Société Générale Maroc;BMCE Capital;Suez;Bourse de Casablanca |
+| incubator_projection_deg3 | 3 | 9 | foreign_subsidiary | foreign_subsidiary:19;listed_private:10;eep_public:7;unlisted_family:4;mixed_state_private:1 | Procter & Gamble;Saham Group;Nestlé;FinanceCom;Danone;Alliances;Méditel;ONMT;Coca-Cola |
+| incubator_projection_deg3 | 4 | 8 | listed_private | listed_private:23;foreign_subsidiary:5;eep_public:2;mixed_state_private:2;mutual_or_cooperative:1 | PwC;CFG Bank;EY;Deloitte;SNI / Al Mada;BCM;Optorg;REIM Partners |
+| incubator_projection_deg3 | 5 | 8 | listed_private | listed_private:19;eep_public:16;unlisted_family:4;foreign_subsidiary:3;mixed_state_private:3 | OCP;Akwa Group;Cosumar;ONE;SAMIR;Gouvernement du Maroc;SOMED;CDER |
+| incubator_projection_deg3 | 6 | 6 | eep_public | eep_public:25;listed_private:4;foreign_subsidiary:3;unlisted_family:3;mixed_state_private:1 | Ministère de l'Intérieur;LafargeHolcim;ODEP;Arthur Andersen;Ministère de l'Équipement;Ministère de l'Équipement et du Transport |
 | incubator_projection_deg3 | 7 | 2 | foreign_subsidiary | foreign_subsidiary:10 | Heidelberg Materials;Italcementi |
 | incubator_projection_deg3 | 8 | 1 | listed_private | listed_private:3 | Hikma |
 | incubator_projection_deg3 | 9 | 1 | listed_private | listed_private:2;foreign_subsidiary:1 | Groupe Premium |
@@ -420,12 +420,12 @@
 | incubator_projection_deg3 | 12 | 1 | foreign_subsidiary | foreign_subsidiary:4 | Groupe Castel |
 | incubator_projection_deg3 | 13 | 1 | listed_private | listed_private:3 | Ynna Holding |
 | incubator_projection_deg3 | 14 | 1 | eep_public | eep_public:2;foreign_subsidiary:1 | TotalEnergies |
-| incubator_consolidated_deg3 | 1 | 11 | foreign_subsidiary | foreign_subsidiary:25;listed_private:24;eep_public:8;unlisted_family:7 | ONA / SNI / Al Mada (groupe);LafargeHolcim (groupe);Danone (groupe);Cosumar;Nestlé;SAMIR;SOMED;AXA (groupe);Alliances;Renault (groupe) |
-| incubator_consolidated_deg3 | 2 | 10 | eep_public | eep_public:63;listed_private:18;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:2 | CDG (groupe);OCP (groupe);Ministère des Finances;Ministère du Commerce et de l'Industrie;ONEE / ONE / ONEP;Akwa Group;Ministère de l'Habitat et de l'Urbanisme;CDER;SCR;CCG |
-| incubator_consolidated_deg3 | 3 | 8 | listed_private | listed_private:15;foreign_subsidiary:13;eep_public:7;unlisted_family:3;mixed_state_private:1 | Procter & Gamble;Saham (groupe);FinanceCom;PSA / Peugeot (groupe);RMA Watanya;Coca-Cola;ONMT;Méditel |
-| incubator_consolidated_deg3 | 4 | 8 | listed_private | listed_private:30;eep_public:19;unlisted_family:5;mixed_state_private:4;foreign_subsidiary:4 | Attijariwafa / Wafa (groupe);BCP (groupe);Crédit du Maroc;Royal Air Maroc;Sanam (groupe);Unilever (groupe);CIH Bank;ANRT |
-| incubator_consolidated_deg3 | 5 | 8 | eep_public | eep_public:30;listed_private:13;foreign_subsidiary:2;unlisted_family:2;mixed_state_private:1 | Ministère de l'Équipement et des Transports (consolidé);CFG Bank (groupe);Ministère de l'Intérieur;ODEP;Arthur Andersen;Agence pour l'Aménagement de la Vallée du Bouregreg;Optorg;BCM |
-| incubator_consolidated_deg3 | 6 | 7 | listed_private | listed_private:36;eep_public:21;foreign_subsidiary:7;unlisted_family:3;mutual_or_cooperative:2 | BNP Paribas / BMCI (groupe);Société Générale (groupe);Bank of Africa / BMCE (groupe);Bourse de Casablanca;Suez;AMMC;APSF |
+| incubator_consolidated_deg3 | 1 | 11 | foreign_subsidiary | foreign_subsidiary:25;listed_private:24;eep_public:8;unlisted_family:7 | ONA / SNI / Al Mada (groupe);LafargeHolcim (groupe);Danone (groupe);Nestlé;Cosumar;SAMIR;Gouvernement du Maroc;Alliances;AXA (groupe);Renault (groupe) |
+| incubator_consolidated_deg3 | 2 | 10 | eep_public | eep_public:63;listed_private:18;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:2 | CDG (groupe);OCP (groupe);Ministère des Finances;Ministère du Commerce et de l'Industrie;Akwa Group;ONEE / ONE / ONEP;Ministère de l'Habitat et de l'Urbanisme;SCR;CDER;CCG |
+| incubator_consolidated_deg3 | 3 | 8 | listed_private | listed_private:15;foreign_subsidiary:13;eep_public:7;unlisted_family:3;mixed_state_private:1 | Procter & Gamble;Saham (groupe);FinanceCom;Méditel;ONMT;Coca-Cola;PSA / Peugeot (groupe);RMA Watanya |
+| incubator_consolidated_deg3 | 4 | 8 | listed_private | listed_private:30;eep_public:19;unlisted_family:5;foreign_subsidiary:4;mixed_state_private:4 | Attijariwafa / Wafa (groupe);BCP (groupe);Crédit du Maroc;Royal Air Maroc;CIH Bank;Unilever (groupe);Sanam (groupe);ANRT |
+| incubator_consolidated_deg3 | 5 | 8 | eep_public | eep_public:30;listed_private:13;foreign_subsidiary:2;unlisted_family:2;mixed_state_private:1 | Ministère de l'Équipement et des Transports (consolidé);Ministère de l'Intérieur;CFG Bank (groupe);ODEP;Arthur Andersen;BCM;Optorg;Agence pour l'Aménagement de la Vallée du Bouregreg |
+| incubator_consolidated_deg3 | 6 | 7 | listed_private | listed_private:36;eep_public:21;foreign_subsidiary:7;unlisted_family:3;mutual_or_cooperative:2 | BNP Paribas / BMCI (groupe);Société Générale (groupe);Bank of Africa / BMCE (groupe);Suez;Bourse de Casablanca;APSF;AMMC |
 | incubator_consolidated_deg3 | 7 | 4 | listed_private | listed_private:12;mixed_state_private:2;foreign_subsidiary:2;eep_public:1;mutual_or_cooperative:1 | PwC;EY;Deloitte;REIM Partners |
 | incubator_consolidated_deg3 | 8 | 2 | foreign_subsidiary | foreign_subsidiary:10 | Heidelberg Materials;Italcementi |
 | incubator_consolidated_deg3 | 9 | 1 | listed_private | listed_private:3 | Hikma |
@@ -446,16 +446,16 @@
 | quartile | n | rev_min_mad_m | rev_max_mad_m | school_cov_pct | neg_conf_pct | fr_ge_pct | ma_ge_pct | cons_ib_pct | intl_car_pct | female_pct | dissociated_pct |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Q1_plus_petit | 45 | 0,00 | 1535,0 | 77,8 | 20,0 | 48,6 | 22,9 | 13,2 | 70,0 | 4,40 | 33,3 |
-| Q2 | 45 | 1550,0 | 3050,0 | 62,2 | 35,6 | 39,3 | 14,3 | 12,5 | 68,2 | 6,70 | 51,1 |
-| Q3 | 46 | 3088,0 | 6200,0 | 71,7 | 28,3 | 39,4 | 21,2 | 15,4 | 65,5 | 8,70 | 50,0 |
-| Q4_plus_grand | 44 | 6353,0 | 382000,0 | 81,8 | 18,2 | 55,6 | 5,60 | 16,1 | 70,3 | 6,80 | 52,3 |
-| SPEARMAN_fr_ge | 132 | 0,07 | 0,45 | — | — | — | — | — | — | — | — |
-| SPEARMAN_ma_ge | 132 | -0,11 | 0,21 | — | — | — | — | — | — | — | — |
-| SPEARMAN_consulting_ib | 119 | 0,08 | 0,40 | — | — | — | — | — | — | — | — |
-| SPEARMAN_intl_career | 118 | -0,01 | 0,90 | — | — | — | — | — | — | — | — |
-| SPEARMAN_opacity_neg_conf | 180 | -0,08 | 0,29 | — | — | — | — | — | — | — | — |
-| SPEARMAN_female | 180 | 0,01 | 0,84 | — | — | — | — | — | — | — | — |
-| SPEARMAN_moniste_dissocie | 180 | 0,09 | 0,21 | — | — | — | — | — | — | — | — |
+| Q2 | 44 | 1550,0 | 2950,0 | 61,4 | 36,4 | 37,0 | 14,8 | 8,70 | 71,4 | 6,80 | 52,3 |
+| Q3 | 44 | 3050,0 | 6050,0 | 70,5 | 29,5 | 35,5 | 22,6 | 8,30 | 60,7 | 9,10 | 47,7 |
+| Q4_plus_grand | 44 | 6190,0 | 113940,0 | 81,8 | 18,2 | 58,3 | 5,60 | 16,1 | 75,0 | 6,80 | 56,8 |
+| SPEARMAN_fr_ge | 129 | 0,05 | 0,55 | — | — | — | — | — | — | — | — |
+| SPEARMAN_ma_ge | 129 | -0,10 | 0,28 | — | — | — | — | — | — | — | — |
+| SPEARMAN_consulting_ib | 116 | 0,03 | 0,72 | — | — | — | — | — | — | — | — |
+| SPEARMAN_intl_career | 115 | 0,02 | 0,80 | — | — | — | — | — | — | — | — |
+| SPEARMAN_opacity_neg_conf | 177 | -0,07 | 0,39 | — | — | — | — | — | — | — | — |
+| SPEARMAN_female | 177 | 0,02 | 0,76 | — | — | — | — | — | — | — | — |
+| SPEARMAN_moniste_dissocie | 177 | 0,12 | 0,10 | — | — | — | — | — | — | — | — |
 
 ### 5.2 Déterminants de l'opacité biographique (`[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO]`)
 | dimension | group | n | neg_conf_n | neg_conf_pct | school_known_pct |
@@ -465,7 +465,7 @@
 | ownership_regime | listed_private | 66 | 8 | 12,1 | 86,4 |
 | ownership_regime | mixed_state_private | 3 | 2 | 66,7 | 33,3 |
 | ownership_regime | mutual_or_cooperative | 4 | 2 | 50,0 | 50,0 |
-| ownership_regime | unlisted_family | 60 | 25 | 41,7 | 56,7 |
+| ownership_regime | unlisted_family | 59 | 25 | 42,4 | 55,9 |
 
 ### 5.3 Concentration scolaire (indice HHI 0–10 000 et parts Top 3 / Top 5 / Top 10)
 | segment | n_known_school | n_distinct_schools | hhi_0_10000 | top3_share_pct | top5_share_pct | top10_share_pct | top5_schools |
@@ -473,10 +473,10 @@
 | CEO_Top25_2026 | 25 | 21 | 720,0 | 28,0 | 36,0 | 56,0 | CentraleSupélec:5;Autodidacte:1;Faculté de Médecine et de Pharmacie de Casablanca:1;École Spéciale d'Architecture:1;ENSTA Paris:1 |
 | CEO_MASI_2026 | 70 | 51 | 278,0 | 18,6 | 25,7 | 40,0 | CentraleSupélec:5;EMI Rabat:5;ESCP Business School:3;HEC Paris:3;ESTP Paris:2 |
 | CEO_EEP_2026 | 34 | 23 | 761,0 | 35,3 | 47,1 | 61,8 | EMI Rabat:7;EHTP Casablanca:3;École Polytechnique:2;CentraleSupélec:2;ISCAE:2 |
-| CEO_Foreign_2026 | 39 | 30 | 414,0 | 20,5 | 30,8 | 48,7 | ESCP Business School:4;ESTP Paris:2;INSA Lyon:2;ENSMR (ex-ENIM):2;CentraleSupélec:2 |
-| CEO_Family_2026 | 35 | 29 | 433,0 | 22,9 | 31,4 | 45,7 | Autodidacte:4;EPFL:2;Université Paris-Sorbonne:2;Télécom Paris (ex-ENST Paris):2;ESIC ESSICA Bordeaux:1 |
+| CEO_Foreign_2026 | 39 | 30 | 388,0 | 17,9 | 28,2 | 48,7 | ESCP Business School:3;ESTP Paris:2;INSA Lyon:2;ENSMR (ex-ENIM):2;CentraleSupélec:2 |
+| CEO_Family_2026 | 33 | 27 | 468,0 | 24,2 | 33,3 | 48,5 | Autodidacte:4;EPFL:2;Université Paris-Sorbonne:2;Télécom Paris (ex-ENST Paris):2;ESIC ESSICA Bordeaux:1 |
 | COMEX_N1_2026 | 119 | 72 | 280,0 | 21,0 | 27,7 | 39,5 | EMI Rabat:12;ISCAE:8;EHTP Casablanca:5;INSEA Rabat:4;Université Hassan II de Casablanca:4 |
-| Panel_2000_2007 | 79 | 39 | 598,0 | 34,2 | 46,8 | 62,0 | École Polytechnique:12;École des Ponts ParisTech:8;Mines Paris:7;CentraleSupélec:6;ESTP Paris:4 |
+| Panel_2000_2007 | 78 | 38 | 611,0 | 34,6 | 47,4 | 62,8 | École Polytechnique:12;École des Ponts ParisTech:8;Mines Paris:7;CentraleSupélec:6;ESTP Paris:4 |
 | Panel_2021_2026 | 64 | 32 | 737,0 | 39,1 | 48,4 | 65,6 | EMI Rabat:11;CentraleSupélec:10;EHTP Casablanca:4;Université Paris-Dauphine:3;Télécom Paris (ex-ENST Paris):3 |
 
 ### 5.4 Femmes CEO en 2026 (tous régimes, `20` mandats) et anatomie par canal d'accession
@@ -506,10 +506,10 @@
 **Tests exacts de Fisher (`m5_women_ceos_anatomy.csv`) :**
 | masi_scope | ownership_regime | accession_channel | female_rate_pct | odds_ratio | fisher_p |
 |---|---|---|---|---|---|
-| all_active_non_masi_vs_masi | Hors_MASI vs MASI (tous CEO) | 16/146 vs 4/81 | 11,0 | 2,37 | 0,148 |
-| within_merit_non_masi_vs_masi | Hors_MASI vs MASI (managers méritocratiques seuls) | 6/59 vs 2/47 | 10,2 | 2,55 | 0,296 |
+| all_active_non_masi_vs_masi | Hors_MASI vs MASI (tous CEO) | 16/145 vs 4/81 | 11,0 | 2,39 | 0,147 |
+| within_merit_non_masi_vs_masi | Hors_MASI vs MASI (managers méritocratiques seuls) | 6/58 vs 2/47 | 10,3 | 2,60 | 0,292 |
 | within_women_state_fam_non_masi_vs_masi | Parmi 20 femmes : État/famille Hors_MASI vs MASI | 10/16 vs 2/4 | 62,5 | 1,67 | 1,000 |
-| all_active_state_fam_vs_merit | Tous CEO : État/famille vs méritocratiques | 12/104 vs 8/106 | 11,5 | 1,60 | 0,356 |
+| all_active_state_fam_vs_merit | Tous CEO : État/famille vs méritocratiques | 12/104 vs 8/105 | 11,5 | 1,58 | 0,358 |
 
 ### 5.5 Architecture de gouvernance (entreprises actives 2026) et signaux `signals.jsonl`
 | dimension | key | count | pct_of_active_masi |
@@ -520,7 +520,7 @@
 | signals_by_year | 2023 | 5 | — |
 | signals_by_year | 2024 | 12 | — |
 | signals_by_year | 2025 | 37 | — |
-| signals_by_year | 2026 | 105 | — |
+| signals_by_year | 2026 | 106 | — |
 
 ### 5.6 Âge à la prise de poste CEO (panel 2000–2026, `m5_age_at_appointment.csv`)
 *`obs` = `start_year - birth_year` strictement observé ; `imp` = proxy en mémoire uniquement (`implied_birth_year`, borné `[18, 95]`).*
@@ -530,14 +530,14 @@
 | ownership_regime | eep_public | 64,0 | 48,5 | 48,4 | 71 | 48,0 | 48,3 |  | — | — |
 | ownership_regime | foreign_subsidiary | 31,0 | 49,0 | 49,7 | 38 | 49,0 | 49,3 |  | — | — |
 | ownership_regime | TEST_KRUSKAL | 168,0 | — | — | 198 | — | — | Kruskal-Wallis | 10,1 | 0,006 |
-| accession_group | founder_or_family_heir | 23,0 | 39,0 | 39,0 | 27 | 39,0 | 38,5 |  | — | — |
-| accession_group | salaried_manager | 55,0 | 46,0 | 46,6 | 71 | 47,0 | 47,1 |  | — | — |
+| accession_group | founder_or_family_heir | 24,0 | 37,0 | 38,5 | 28 | 37,0 | 38,0 |  | — | — |
+| accession_group | salaried_manager | 54,0 | 46,0 | 47,0 | 70 | 47,0 | 47,4 |  | — | — |
 | accession_group | state_appointment | 68,0 | 49,0 | 48,5 | 75 | 49,0 | 48,4 |  | — | — |
 | accession_group | foreign_parent_transfer | 20,0 | 54,5 | 52,1 | 23 | 52,0 | 50,5 |  | — | — |
-| accession_group | TEST_KRUSKAL | 168,0 | — | — | 198 | — | — | Kruskal-Wallis | 22,5 | <0,001 |
+| accession_group | TEST_KRUSKAL | 168,0 | — | — | 198 | — | — | Kruskal-Wallis | 24,6 | <0,001 |
 | school_bucket | fr_grande_ecole | 101,0 | 46,0 | 46,7 | 110 | 46,0 | 46,8 |  | — | — |
 | school_bucket | ma_grande_ecole | 20,0 | 44,5 | 44,4 | 30 | 45,0 | 45,2 |  | — | — |
-| school_bucket | intl | 9,00 | 49,0 | 46,1 | 15 | 45,0 | 44,5 |  | — | — |
+| school_bucket | intl | 9,00 | 49,0 | 46,2 | 15 | 45,0 | 44,5 |  | — | — |
 | school_bucket | fr_university | 21,0 | 50,0 | 47,0 | 25 | 50,0 | 46,6 |  | — | — |
 | school_bucket | ma_university | 5,00 | 53,0 | 54,0 | 6 | 53,0 | 53,3 |  | — | — |
 | school_bucket | TEST_MW_fr_vs_ma_ge | — | — | — | 140 | — | -1,60 | Mann-Whitney (ma-fr) | 1817,5 | 0,396 |
@@ -547,6 +547,12 @@
 | cohort | 2016-2020 | 18,0 | 52,5 | 52,6 | 25 | 52,0 | 50,9 |  | — | — |
 | cohort | 2021-2026 | 17,0 | 55,0 | 55,2 | 34 | 52,5 | 51,5 |  | — | — |
 | cohort | TEST_SPEARMAN_start_year | 168,0 | — | — | 198 | — | — | Spearman rho | 0,35 | <0,001 |
+| cohort_2000_plus_non_founder | 2000-2007 | 49,0 | 47,0 | 47,6 | 50 | 46,5 | 47,3 |  | — | — |
+| cohort_2000_plus_non_founder | 2008-2015 | 41,0 | 47,0 | 46,9 | 44 | 47,0 | 47,1 |  | — | — |
+| cohort_2000_plus_non_founder | 2016-2020 | 16,0 | 52,5 | 52,8 | 22 | 52,0 | 51,1 |  | — | — |
+| cohort_2000_plus_non_founder | 2021-2026 | 16,0 | 54,0 | 54,7 | 32 | 52,5 | 51,5 |  | — | — |
+| cohort_2000_plus_non_founder | TEST_SPEARMAN_2000_plus_non_founder_imp | 122,0 | — | — | 148 | — | — | Spearman rho (imp) | 0,21 | 0,011 |
+| cohort_2000_plus_non_founder | TEST_SPEARMAN_2000_plus_non_founder_obs | 122,0 | — | — | 122 | — | — | Spearman rho (obs) | 0,26 | 0,004 |
 | gender | F | 8,00 | 50,5 | 51,5 | 11 | 49,0 | 50,5 |  | — | — |
 | gender | M | 160,0 | 46,5 | 46,7 | 187 | 46,0 | 46,6 |  | — | — |
 | gender | TEST_MW_F_vs_M | — | — | — | 198 | — | 3,90 | Mann-Whitney (F-M) | 1282,0 | 0,170 |

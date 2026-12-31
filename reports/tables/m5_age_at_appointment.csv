@@ -2,15 +2,15 @@ dimension,group,n_obs,median_obs,mean_obs,n_imp,median_imp,mean_imp,test_name,te
 ownership_regime,listed_private,67.0,45.0,44.0,83,45.0,44.1,,,
 ownership_regime,eep_public,64.0,48.5,48.4,71,48.0,48.3,,,
 ownership_regime,foreign_subsidiary,31.0,49.0,49.7,38,49.0,49.3,,,
-ownership_regime,TEST_KRUSKAL,168.0,,,198,,,Kruskal-Wallis,10.13,0.00633
-accession_group,founder_or_family_heir,23.0,39.0,39.0,27,39.0,38.5,,,
-accession_group,salaried_manager,55.0,46.0,46.6,71,47.0,47.1,,,
+ownership_regime,TEST_KRUSKAL,168.0,,,198,,,Kruskal-Wallis,10.14,0.0063
+accession_group,founder_or_family_heir,24.0,37.0,38.5,28,37.0,38.0,,,
+accession_group,salaried_manager,54.0,46.0,47.0,70,47.0,47.4,,,
 accession_group,state_appointment,68.0,49.0,48.5,75,49.0,48.4,,,
 accession_group,foreign_parent_transfer,20.0,54.5,52.1,23,52.0,50.5,,,
-accession_group,TEST_KRUSKAL,168.0,,,198,,,Kruskal-Wallis,22.48,5e-05
+accession_group,TEST_KRUSKAL,168.0,,,198,,,Kruskal-Wallis,24.56,2e-05
 school_bucket,fr_grande_ecole,101.0,46.0,46.7,110,46.0,46.8,,,
 school_bucket,ma_grande_ecole,20.0,44.5,44.4,30,45.0,45.2,,,
-school_bucket,intl,9.0,49.0,46.1,15,45.0,44.5,,,
+school_bucket,intl,9.0,49.0,46.2,15,45.0,44.5,,,
 school_bucket,fr_university,21.0,50.0,47.0,25,50.0,46.6,,,
 school_bucket,ma_university,5.0,53.0,54.0,6,53.0,53.3,,,
 school_bucket,TEST_MW_fr_vs_ma_ge,,,,140,,-1.6,Mann-Whitney (ma-fr),1817.5,0.39585
@@ -19,7 +19,13 @@ cohort,2000-2007,51.0,46.0,47.1,52,46.0,46.8,,,
 cohort,2008-2015,45.0,45.0,46.1,48,46.5,46.4,,,
 cohort,2016-2020,18.0,52.5,52.6,25,52.0,50.9,,,
 cohort,2021-2026,17.0,55.0,55.2,34,52.5,51.5,,,
-cohort,TEST_SPEARMAN_start_year,168.0,,,198,,,Spearman rho,0.349,0.0
+cohort,TEST_SPEARMAN_start_year,168.0,,,198,,,Spearman rho,0.348,0.0
+cohort_2000_plus_non_founder,2000-2007,49.0,47.0,47.6,50,46.5,47.3,,,
+cohort_2000_plus_non_founder,2008-2015,41.0,47.0,46.9,44,47.0,47.1,,,
+cohort_2000_plus_non_founder,2016-2020,16.0,52.5,52.8,22,52.0,51.1,,,
+cohort_2000_plus_non_founder,2021-2026,16.0,54.0,54.7,32,52.5,51.5,,,
+cohort_2000_plus_non_founder,TEST_SPEARMAN_2000_plus_non_founder_imp,122.0,,,148,,,Spearman rho (imp),0.207,0.0114
+cohort_2000_plus_non_founder,TEST_SPEARMAN_2000_plus_non_founder_obs,122.0,,,122,,,Spearman rho (obs),0.259,0.00393
 gender,F,8.0,50.5,51.5,11,49.0,50.5,,,
 gender,M,160.0,46.5,46.7,187,46.0,46.6,,,
 gender,TEST_MW_F_vs_M,,,,198,,3.9,Mann-Whitney (F-M),1282.0,0.17034

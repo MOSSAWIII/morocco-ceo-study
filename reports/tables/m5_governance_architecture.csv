@@ -5,8 +5,8 @@ regime_x_governance,eep_public|moniste_cumule,1,1.2
 regime_x_governance,eep_public|moniste_dissocie,1,1.2
 regime_x_governance,foreign_subsidiary|autre,1,0.0
 regime_x_governance,foreign_subsidiary|dualiste,2,2.5
-regime_x_governance,foreign_subsidiary|moniste_cumule,1,0.0
-regime_x_governance,foreign_subsidiary|moniste_dissocie,54,11.1
+regime_x_governance,foreign_subsidiary|moniste_cumule,2,0.0
+regime_x_governance,foreign_subsidiary|moniste_dissocie,53,11.1
 regime_x_governance,listed_private|autre,1,1.2
 regime_x_governance,listed_private|dualiste,5,6.2
 regime_x_governance,listed_private|moniste_cumule,41,50.6
@@ -17,7 +17,7 @@ regime_x_governance,mutual_or_cooperative|moniste_cumule,2,0.0
 regime_x_governance,mutual_or_cooperative|moniste_dissocie,2,0.0
 regime_x_governance,unlisted_family|autre,3,0.0
 regime_x_governance,unlisted_family|dualiste,2,0.0
-regime_x_governance,unlisted_family|moniste_cumule,34,0.0
+regime_x_governance,unlisted_family|moniste_cumule,33,0.0
 regime_x_governance,unlisted_family|moniste_dissocie,21,0.0
 signal_type_top15,governance_shift,9,
 signal_type_top15,leadership_transition,8,
@@ -40,4 +40,4 @@ signals_by_year,2022,4,
 signals_by_year,2023,5,
 signals_by_year,2024,12,
 signals_by_year,2025,37,
-signals_by_year,2026,105,
+signals_by_year,2026,106,

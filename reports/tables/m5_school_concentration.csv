@@ -2,8 +2,8 @@ segment,n_known_school,n_distinct_schools,hhi_0_10000,top3_share_pct,top5_share_
 CEO_Top25_2026,25,21,720.0,28.0,36.0,56.0,CentraleSupélec:5;Autodidacte:1;Faculté de Médecine et de Pharmacie de Casablanca:1;École Spéciale d'Architecture:1;ENSTA Paris:1
 CEO_MASI_2026,70,51,278.0,18.6,25.7,40.0,CentraleSupélec:5;EMI Rabat:5;ESCP Business School:3;HEC Paris:3;ESTP Paris:2
 CEO_EEP_2026,34,23,761.0,35.3,47.1,61.8,EMI Rabat:7;EHTP Casablanca:3;École Polytechnique:2;CentraleSupélec:2;ISCAE:2
-CEO_Foreign_2026,39,30,414.0,20.5,30.8,48.7,ESCP Business School:4;ESTP Paris:2;INSA Lyon:2;ENSMR (ex-ENIM):2;CentraleSupélec:2
-CEO_Family_2026,35,29,433.0,22.9,31.4,45.7,Autodidacte:4;EPFL:2;Université Paris-Sorbonne:2;Télécom Paris (ex-ENST Paris):2;ESIC ESSICA Bordeaux:1
+CEO_Foreign_2026,39,30,388.0,17.9,28.2,48.7,ESCP Business School:3;ESTP Paris:2;INSA Lyon:2;ENSMR (ex-ENIM):2;CentraleSupélec:2
+CEO_Family_2026,33,27,468.0,24.2,33.3,48.5,Autodidacte:4;EPFL:2;Université Paris-Sorbonne:2;Télécom Paris (ex-ENST Paris):2;ESIC ESSICA Bordeaux:1
 COMEX_N1_2026,119,72,280.0,21.0,27.7,39.5,EMI Rabat:12;ISCAE:8;EHTP Casablanca:5;INSEA Rabat:4;Université Hassan II de Casablanca:4
-Panel_2000_2007,79,39,598.0,34.2,46.8,62.0,École Polytechnique:12;École des Ponts ParisTech:8;Mines Paris:7;CentraleSupélec:6;ESTP Paris:4
+Panel_2000_2007,78,38,611.0,34.6,47.4,62.8,École Polytechnique:12;École des Ponts ParisTech:8;Mines Paris:7;CentraleSupélec:6;ESTP Paris:4
 Panel_2021_2026,64,32,737.0,39.1,48.4,65.6,EMI Rabat:11;CentraleSupélec:10;EHTP Casablanca:4;Université Paris-Dauphine:3;Télécom Paris (ex-ENST Paris):3

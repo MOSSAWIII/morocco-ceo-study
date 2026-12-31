@@ -4,8 +4,8 @@ ownership_regime,foreign_subsidiary,54,15,27.8,72.2
 ownership_regime,listed_private,66,8,12.1,86.4
 ownership_regime,mixed_state_private,3,2,66.7,33.3
 ownership_regime,mutual_or_cooperative,4,2,50.0,50.0
-ownership_regime,unlisted_family,60,25,41.7,56.7
-sector,Assurance,15,2,13.3,86.7
+ownership_regime,unlisted_family,59,25,42.4,55.9
+sector,Assurance,14,2,14.3,85.7
 sector,BTP & Immobilier,27,8,29.6,70.4
 sector,Banque,16,1,6.2,93.8
 sector,Distribution & Agroalimentaire,48,16,33.3,64.6
@@ -16,9 +16,9 @@ sector,Tech & Services,17,4,23.5,70.6
 sector,Transport & Logistique,12,1,8.3,91.7
 sector,Télécoms,5,0,0.0,100.0
 sector,Énergie & Mines,36,14,38.9,61.1
-logit_opacity_n174,const,174,43,2.003,0.19591
-logit_opacity_n174,eep_public,174,43,-46.424,1.0
-logit_opacity_n174,unlisted_family,174,43,1.423,0.26682
-logit_opacity_n174,foreign_subsidiary,174,43,0.502,0.67369
-logit_opacity_n174,log_rev,174,43,-0.887,0.02246
-logit_opacity_n174,is_masi_2026,174,43,-1.482,0.18113
+logit_opacity_n172,const,172,43,2.003,0.19591
+logit_opacity_n172,eep_public,172,43,-25.404,0.99984
+logit_opacity_n172,unlisted_family,172,43,1.423,0.26682
+logit_opacity_n172,foreign_subsidiary,172,43,0.502,0.67369
+logit_opacity_n172,log_rev,172,43,-0.887,0.02246
+logit_opacity_n172,is_masi_2026,172,43,-1.482,0.18113

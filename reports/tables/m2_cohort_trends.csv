@@ -1,17 +1,17 @@
 scope,variable,label,n_obs,ca_z,ca_p,logit_or_per_decade,logit_p_cluster
-full_panel,ma_ge_known,Grande École marocaine,318,3.83,0.00013,1.68,0.00273
-full_panel,fr_ge_known,Grande École française,318,-2.84,0.00448,0.8,0.0535
-full_panel,intl_known,Diplôme international,318,2.71,0.00672,1.8,0.00398
-full_panel,female_f,Femme (genre F),388,3.42,0.00062,2.21,0.04192
-full_panel,cons_known,Passage conseil / IB,343,2.2,0.02774,1.47,0.0027
-full_panel,is_salaried_acc,Accession manager salarié,382,2.9,0.00368,1.37,0.00121
-full_panel,is_state_acc,Accession nomination publique,382,0.0,0.99899,1.03,0.75697
-full_panel,is_fam_acc,Accession fondateur/héritier,382,-5.66,0.0,0.4,0.0
-constant_perimeter_pre2008,ma_ge_known,Grande École marocaine,268,2.99,0.00275,1.5,0.02382
-constant_perimeter_pre2008,fr_ge_known,Grande École française,268,-2.3,0.02164,0.85,0.17281
-constant_perimeter_pre2008,intl_known,Diplôme international,268,3.11,0.00188,1.97,0.00261
-constant_perimeter_pre2008,female_f,Femme (genre F),328,2.61,0.00897,1.78,0.1815
-constant_perimeter_pre2008,cons_known,Passage conseil / IB,293,1.92,0.05514,1.46,0.00515
-constant_perimeter_pre2008,is_salaried_acc,Accession manager salarié,324,3.82,0.00014,1.53,0.00013
-constant_perimeter_pre2008,is_state_acc,Accession nomination publique,324,-2.2,0.02753,0.85,0.08832
-constant_perimeter_pre2008,is_fam_acc,Accession fondateur/héritier,324,-5.36,0.0,0.37,1e-05
+full_panel,ma_ge_known,Grande École marocaine,318,3.83,0.00013,1.68,0.00275
+full_panel,fr_ge_known,Grande École française,318,-2.84,0.00448,0.8,0.05303
+full_panel,intl_known,Diplôme international,318,2.71,0.00672,1.81,0.00384
+full_panel,female_f,Femme (genre F),388,3.42,0.00062,2.21,0.042
+full_panel,cons_known,Passage conseil / IB,343,2.43,0.01503,1.53,0.001
+full_panel,is_salaried_acc,Accession manager salarié,382,2.98,0.00285,1.38,0.0011
+full_panel,is_state_acc,Accession nomination publique,382,0.0,0.99899,1.03,0.75921
+full_panel,is_fam_acc,Accession fondateur/héritier,382,-5.73,0.0,0.4,0.0
+constant_perimeter_pre2008,ma_ge_known,Grande École marocaine,268,2.99,0.00275,1.49,0.02397
+constant_perimeter_pre2008,fr_ge_known,Grande École française,268,-2.3,0.02164,0.85,0.17135
+constant_perimeter_pre2008,intl_known,Diplôme international,268,3.11,0.00188,1.98,0.00252
+constant_perimeter_pre2008,female_f,Femme (genre F),328,2.61,0.00897,1.78,0.18175
+constant_perimeter_pre2008,cons_known,Passage conseil / IB,293,2.16,0.03114,1.53,0.002
+constant_perimeter_pre2008,is_salaried_acc,Accession manager salarié,324,3.89,0.0001,1.54,0.00012
+constant_perimeter_pre2008,is_state_acc,Accession nomination publique,324,-2.2,0.02753,0.85,0.08782
+constant_perimeter_pre2008,is_fam_acc,Accession fondateur/héritier,324,-5.41,0.0,0.37,1e-05

@@ -44,9 +44,9 @@ def run() -> dict:
     df = build_merged(companies, individuals, mandates)
     cur = df[(df["role_type"] == "CEO") & (df["is_current_b"])].copy()
 
-    # --- 5A. Firm size effects (log revenue) on active CEOs ---
+    # --- 5A. Firm size effects (log revenue) on active CEOs (FLOWS ONLY: exclude Actifs) ---
     sized = cur.dropna(subset=["revenue_num"]).copy()
-    sized = sized[sized["revenue_num"] > 0].copy()
+    sized = sized[(sized["revenue_num"] > 0) & (sized["revenue_metric_type"] != "Actifs")].copy()
     sized["log_rev"] = np.log10(sized["revenue_num"])
     sized["rev_q"] = pd.qcut(sized["revenue_num"], 4, labels=["Q1_plus_petit", "Q2", "Q3", "Q4_plus_grand"])
     sized["is_dissoc"] = sized["governance_structure"] == "moniste_dissocie"
@@ -296,6 +296,35 @@ def run() -> dict:
             "median_obs": math.nan, "mean_obs": math.nan,
             "n_imp": len(sp_age), "median_imp": math.nan, "mean_imp": math.nan,
             "test_name": "Spearman rho", "test_stat": round(float(rho), 3), "test_p": round(float(pv), 5),
+        })
+    # Control for <2000 truncation (48.8% founders/heirs): >= 2000 non-founder/non-heir managers only
+    panel_2k_nf = panel_ceo[
+        (panel_ceo["start_year"] >= 2000)
+        & (~panel_ceo["accession_mode"].isin(["founder", "family_heir"]))
+    ].copy()
+    _add_age_block(
+        "cohort_2000_plus_non_founder", panel_2k_nf, "cohort",
+        ["2000-2007", "2008-2015", "2016-2020", "2021-2026"], test_mode="none",
+    )
+    sp_2k_imp = panel_2k_nf.dropna(subset=["start_year", "age_at_start_imp"])
+    if len(sp_2k_imp) >= 5:
+        rho, pv = stats.spearmanr(sp_2k_imp["start_year"], sp_2k_imp["age_at_start_imp"])
+        age_rows.append({
+            "dimension": "cohort_2000_plus_non_founder", "group": "TEST_SPEARMAN_2000_plus_non_founder_imp",
+            "n_obs": int(panel_2k_nf.dropna(subset=["start_year", "age_at_start_obs"]).shape[0]),
+            "median_obs": math.nan, "mean_obs": math.nan,
+            "n_imp": len(sp_2k_imp), "median_imp": math.nan, "mean_imp": math.nan,
+            "test_name": "Spearman rho (imp)", "test_stat": round(float(rho), 3), "test_p": round(float(pv), 5),
+        })
+    sp_2k_obs = panel_2k_nf.dropna(subset=["start_year", "age_at_start_obs"])
+    if len(sp_2k_obs) >= 5:
+        rho, pv = stats.spearmanr(sp_2k_obs["start_year"], sp_2k_obs["age_at_start_obs"])
+        age_rows.append({
+            "dimension": "cohort_2000_plus_non_founder", "group": "TEST_SPEARMAN_2000_plus_non_founder_obs",
+            "n_obs": len(sp_2k_obs),
+            "median_obs": math.nan, "mean_obs": math.nan,
+            "n_imp": len(sp_2k_obs), "median_imp": math.nan, "mean_imp": math.nan,
+            "test_name": "Spearman rho (obs)", "test_stat": round(float(rho), 3), "test_p": round(float(pv), 5),
         })
     _add_age_block("gender", panel_ceo, "gender", ["F", "M"], test_mode="none")
     fa = panel_ceo[panel_ceo["gender"] == "F"]["age_at_start_imp"].dropna()

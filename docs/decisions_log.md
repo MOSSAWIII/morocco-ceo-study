@@ -267,6 +267,20 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
   4. **Module 5 (`m5_age_at_appointment.csv`)** : mesurer l'âge à la prise de poste CEO (`obs` strictement observé et `imp` proxy en mémoire borné `[18, 95]`) par régime, mode d'accession, type d'école, cohorte et genre (tests de Kruskal-Wallis, Mann-Whitney et Spearman).
 - **Justification** : Tester formellement si les effets `ma_ge`, `legal_hr` et `cons_stint` survivent à génération égale, offrir la double lecture entité/groupe des incubateurs, et décomposer la surreprésentation féminine hors MASI avant le Task Packet 6 (figures et rédaction).
 
+---
+
+## 2026-12-31 — Suite de tests fondamentaux d'invariants multi-granularités (Task Packet 5F)
+
+### D-41 : Invariants à deux niveaux (`HARD`/`SOFT`), registre d'exceptions et correctifs structurels
+- **Décision** : Mettre en place une suite pérenne d'invariants à 5 granularités (`tests/test_data_invariants.py` compatible `pytest` et `scripts/run_invariants.py`) avec deux sévérités strictes : **`HARD`** (bloquant absolu) et **`SOFT`** (bloquant tant que non acquitté dans `data/invariant_exceptions.json` avec `{rule_id, entity_id, reason, source_url, verified_date}` ; toute exception orpheline fait également échouer la suite).
+- **Corrections primaires majeures** :
+  1. **Fusion-absorption `allianz_maroc` → `sanlam_maroc` (`2026-07-02`)** : AGEs du 2 juillet 2026 (effet rétroactif 01/01/2026, dissolution sans liquidation, marque `SanlamAllianz Maroc`) — `allianz_maroc` passe `status_2026 = merged`, `has_autonomous_ceo = false`, `parent_group_id = sanlam_maroc`, mandat `allianz_maroc_yahia_chraibi_ceo` clos au `2026-07-02`.
+  2. **`longometal_afrique`** : société sœur de `sonasid` sous contrôle commun NSI (`99,04 %`, distincte de `Longométal Armatures` consolidée à `97 %` par Sonasid) — reclassée `foreign_subsidiary` / `foreign_parent` / `is_joint_venture = true`.
+  3. **Écoles descriptives et doctorats tardifs** : `ayman_cheikh_lahlou` → `SKEMA Business School`, `sakher_el_materi` → `United Business Institute (Bruxelles)`, 4 libellés non précisés déplacés vers `notes` (`[ECOLE_NON_PRECISEE]`) ; `graduation_year` des doctorats tardifs (`ahmed_amin_benjelloun_touimi` 1991, `driss_mounji` 1999) déplacée vers `secondary_degree_or_mba`.
+  4. **Mandats et titres** : `ennakl_automobiles_sakher_el_materi_2005_ceo` corrigé (`founder`, `2006-09-06` per `NI_ENNAKL.pdf`), `tgcc_moulay_ahmed_iraqui_comex_n1` `start_date` vidée (1999 = embauche ingénieur), 3 titres féminins harmonisés en `Directrice Générale`, nettoyage de `(N/A)` dans `signals.jsonl` L175 et des flags binaires (`mostapha_miri`, `ali_bennis`, `badreddine_belghiti`, `abdeslam_alaoui_smaili`).
+- **Correctifs analytiques (`module5_free_exploration.py`)** : exclusion stricte de `revenue_metric_type == 'Actifs'` dans `m5_size_effects.csv` (`Q4 rev_max` `382 000` → `113 940` MDH, flux purs) et ajout de la stratification `cohort_2000_plus_non_founder` dans `m5_age_at_appointment.csv` (qui confirme le vieillissement managérial réel : `rho = +0,214`, `p = 0,0089` en proxy ; `rho = +0,263`, `p = 0,0033` en observé).
+- **Justification** : Verrouiller durablement la cohérence biologique, chronologique, sémantique, inter-tables et statistique avant le Task Packet 6 (figures et rédaction).
+
 
 
 
