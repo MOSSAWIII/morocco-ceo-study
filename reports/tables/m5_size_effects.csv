@@ -2,11 +2,11 @@ quartile,n,rev_min_mad_m,rev_max_mad_m,school_cov_pct,neg_conf_pct,fr_ge_pct,ma_
 Q1_plus_petit,45,0.0,1535.0,77.8,20.0,48.6,22.9,13.2,70.0,4.4,33.3
 Q2,44,1550.0,2950.0,61.4,36.4,37.0,14.8,8.7,71.4,6.8,52.3
 Q3,44,3050.0,6050.0,70.5,29.5,35.5,22.6,8.3,60.7,9.1,47.7
-Q4_plus_grand,44,6190.0,113940.0,81.8,18.2,58.3,5.6,16.1,75.0,6.8,56.8
+Q4_plus_grand,44,6190.0,113940.0,81.8,18.2,58.3,5.6,12.9,75.7,6.8,56.8
 SPEARMAN_fr_ge,129,0.053,0.54873,,,,,,,,
 SPEARMAN_ma_ge,129,-0.096,0.27701,,,,,,,,
-SPEARMAN_consulting_ib,116,0.034,0.7204,,,,,,,,
-SPEARMAN_intl_career,115,0.024,0.79511,,,,,,,,
+SPEARMAN_consulting_ib,116,-0.009,0.9238,,,,,,,,
+SPEARMAN_intl_career,116,0.029,0.75823,,,,,,,,
 SPEARMAN_opacity_neg_conf,177,-0.065,0.38969,,,,,,,,
 SPEARMAN_female,177,0.023,0.76031,,,,,,,,
 SPEARMAN_moniste_dissocie,177,0.124,0.10101,,,,,,,,

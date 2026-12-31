@@ -14,62 +14,6 @@
     "verified_date": "2026-12-31"
   },
   {
-    "rule_id": "L1_BINARY_FLAGS_EVIDENCE",
-    "entity_id": "ahmed_rahhou:consulting_or_ib_stint",
-    "reason": "Passage banque/direction financière et transformation (Crédit du Maroc, Lesieur Cristal, CIH Bank) documenté historiquement dans la notice biographique.",
-    "source_url": "https://fr.wikipedia.org/wiki/Ahmed_Rahhou",
-    "verified_date": "2026-12-31"
-  },
-  {
-    "rule_id": "L1_BINARY_FLAGS_EVIDENCE",
-    "entity_id": "ilyas_el_harti:international_career",
-    "reason": "Expérience antérieure chez A.R.D. Consultants et à l'international avant Akdital (DGD OST).",
-    "source_url": "https://ledesk.ma/enoff/ilyas-el-harti-nomme-dgd-operations-supports-et-transformation-du-groupe-akdital/",
-    "verified_date": "2026-12-31"
-  },
-  {
-    "rule_id": "L1_BINARY_FLAGS_EVIDENCE",
-    "entity_id": "jauad_el_kharraz:consulting_or_ib_stint",
-    "reason": "Fondateur du cabinet de conseil WECEN (énergie/eau) après MEDRC (Oman) et RCREEE (Le Caire).",
-    "source_url": "https://lobservateur.info/article/120817/economie/jauad-el-kharraz-un-parcours-entre-recherche-eau-et-transition-energetique-a-la-tete-de-lamee",
-    "verified_date": "2026-12-31"
-  },
-  {
-    "rule_id": "L1_BINARY_FLAGS_EVIDENCE",
-    "entity_id": "said_ibrahimi:consulting_or_ib_stint",
-    "reason": "Parcours bancaire/financier (BNP Paribas, BMCI, BMAO, CNCA, CFCA) documenté dans la biographie publique.",
-    "source_url": "https://fr.wikipedia.org/wiki/Sa%C3%AFd_Ibrahimi",
-    "verified_date": "2026-12-31"
-  },
-  {
-    "rule_id": "L1_BINARY_FLAGS_EVIDENCE",
-    "entity_id": "severin_weig:consulting_or_ib_stint",
-    "reason": "Parcours direction financière / M&A corporate chez Heidelberg Materials avant Ciments du Maroc.",
-    "source_url": "https://www.moroccoworldnews.com/2024/01/24742/who-is-severin-weig-new-ceo-of-ciments-du-maroc/",
-    "verified_date": "2026-12-31"
-  },
-  {
-    "rule_id": "L1_BINARY_FLAGS_EVIDENCE",
-    "entity_id": "tarik_senhaji:consulting_or_ib_stint",
-    "reason": "DG fondateur du fonds souverain Ithmar Capital (FMDT) puis DG de la Bourse de Casablanca et président de l'AMMC.",
-    "source_url": "https://www.finances.gov.ma/fr/pages/detail-actualite.aspx?fiche=2613",
-    "verified_date": "2026-12-31"
-  },
-  {
-    "rule_id": "L1_BINARY_FLAGS_EVIDENCE",
-    "entity_id": "tarik_sijilmassi:consulting_or_ib_stint",
-    "reason": "Carrière banque/capital-investissement (CNCA/CAM, fondateur Tessera Capital) documentée dans DR_CAM_003_2022.pdf.",
-    "source_url": "https://www.ammc.ma/sites/default/files/DR_CAM_003_2022.pdf",
-    "verified_date": "2026-12-31"
-  },
-  {
-    "rule_id": "L1_BINARY_FLAGS_EVIDENCE",
-    "entity_id": "younes_maamar:consulting_or_ib_stint",
-    "reason": "Expérience en structuration et financement de projets internationaux (Banque Mondiale / AES Corporation).",
-    "source_url": "https://ledesk.ma/enoff/younes-maamar-enrole-par-chariot-oil-gas-puis-heliporte-lixus/",
-    "verified_date": "2026-12-31"
-  },
-  {
     "rule_id": "L3_REGIME_ACCESSION_COMPAT",
     "entity_id": "attijariwafa_bank_abdelaziz_alami_1968_ceo",
     "reason": "Mandat historique débuté en 1968 sous influence publique/parapublique (BCM avant privatisation et fusion BCM-Wafabank 2003-2004).",
@@ -165,6 +109,20 @@
     "entity_id": "rebab_company",
     "reason": "Holding coté BVC quasi-inactif sans activité industrielle directe : CA FY2025 de 0,03 MDH vérifié.",
     "source_url": "https://www.casablanca-bourse.com/live-market/actions",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "rule_id": "L2_STALE_DEPARTURE_URL_CLUE",
+    "entity_id": "sopriam_yves_peyrot_des_gachons_ceo",
+    "reason": "Passation annoncée au 01/01/2027 : Yves Peyrot des Gachons reste en poste jusqu'au 31/12/2026 (au-delà du cutoff 30/12/2026) avant d'être remplacé par Matthieu Tenenbaum.",
+    "source_url": "https://lematin.ma/automobile/matthieu-tenenbaum-prend-les-renes-de-stellantis-maroc/383650",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "rule_id": "L2_STALE_DEPARTURE_URL_CLUE",
+    "entity_id": "stellantis_maroc_yves_peyrot_des_gachons_ceo",
+    "reason": "Passation annoncée au 01/01/2027 : Yves Peyrot des Gachons reste en poste jusqu'au 31/12/2026 (au-delà du cutoff 30/12/2026) avant d'être remplacé par Matthieu Tenenbaum.",
+    "source_url": "https://lematin.ma/automobile/matthieu-tenenbaum-prend-les-renes-de-stellantis-maroc/383650",
     "verified_date": "2026-12-31"
   }
 ]

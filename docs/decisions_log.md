@@ -281,6 +281,29 @@ Ce fichier trace chaque arbitrage méthodologique, cas limite ou ajustement de r
 - **Correctifs analytiques (`module5_free_exploration.py`)** : exclusion stricte de `revenue_metric_type == 'Actifs'` dans `m5_size_effects.csv` (`Q4 rev_max` `382 000` → `113 940` MDH, flux purs) et ajout de la stratification `cohort_2000_plus_non_founder` dans `m5_age_at_appointment.csv` (qui confirme le vieillissement managérial réel : `rho = +0,214`, `p = 0,0089` en proxy ; `rho = +0,263`, `p = 0,0033` en observé).
 - **Justification** : Verrouiller durablement la cohérence biologique, chronologique, sémantique, inter-tables et statistique avant le Task Packet 6 (figures et rédaction).
 
+---
+
+## 2026-12-31 — Symétrisation, assainissement non-MASI, mécanisme du vieillissement et invariants vivants (Task Packet 5G)
+
+### D-42 : Règle stricte et symétrique pour `consulting_or_ib_stint` et `international_career`
+- **Décision** : Appliquer exactement la même définition restrictive à tous les `CEO` (courants et historiques) et `COMEX_N1` :
+  - **`consulting_or_ib_stint = true`** uniquement en cas de passage **pré-mandat** vérifié dans : (1) un cabinet de conseil en stratégie/management (MBB, Tier-2 stratégie, Valyans, Southbridge, Finactu, Orga Consultants, etc.), (2) un Big Four / cabinet d'audit international Tier-1 (PwC, EY, Deloitte, KPMG, Arthur Andersen, Mazars, Grant Thornton, BDO, Fidaroc) ou (3) une banque d'affaires / M&A / CIB / marchés de capitaux (Lazard, Rothschild, Dresdner, Sal. Oppenheim, Calyon/Natixis CIB, CFG Bank IB, BMCE Capital, Attijari Finances Corp, Mediafinance, etc.).
+  - **`false`** pour la banque commerciale/détail, les fonds souverains/DFI (`FMDT`/`Ithmar`, `IFC`, `Banque Mondiale`), les directions financières/M&A internes, le PE/VC pur sans passage conseil/IB (`saad_bendidi`, `jean_francois_fourt`), les cabinets CPA locaux non affiliés, les SSII/IT (`IMEG`, `Sema Group`), le recrutement RH, le conseil eau/énergie (`WECEN`) ou gouvernance (`naziha_belkeziz`), et toute structure fondée **après** la fin du mandat (`tarik_sijilmassi` / Tessera Capital 2026).
+  - **`unknown`** si un passage conseil est attesté sans nom de cabinet public vérifiable (symétrie exacte `ahmed_rahhou` côté CEO et `zineb_baiz` côté `COMEX_N1`).
+  - **`international_career = true`** exige une **expérience professionnelle effective à l'étranger** (des études supérieures hors du Maroc ne suffisent pas : `abdelaziz_abarro` et `tarik_sijilmassi` basculés `false`).
+- **Impact** : 16 bascules `consulting_or_ib_stint` (12 `→ false`, 3 `→ unknown`, 1 `→ true` sur `aymane_taud`), retrait des 7 exceptions consulting obsolètes dans `data/invariant_exceptions.json`. Le paradoxe conseil/IB **se renforce** : `CEO Top 25` `12,0 % → 8,0 %` (`2/25`) vs `COMEX_N1` `26,4 %` (`32/121`), Firth `OR = 0,16` (`p PLRT = 0,00126`), LPM FE `b = -0,272` (`p = 0,038`).
+
+### D-43 : Audit exhaustif de la strate non-MASI (`n = 102`) et gouvernance des passations `01/01/2027`
+- **Décision** : Auditer individuellement les 43 `foreign_subsidiary` et 59 `unlisted_family` non cotées au MASI sur sources publiques Grade A/B (français et arabe).
+  - **Cutoff maintenu au `30/12/2026`** : les dirigeants dont le départ/transfert est annoncé au `01/01/2027` (`stellantis_maroc` & `sopriam` : Yves Peyrot des Gachons → Matthieu Tenenbaum ; `amendis` : fin Veolia → SRM-TTA ; `saham_bank` : Ahmed El Yacoubi → Moulay Mhamed Elalamy) restent `is_current_2026 = true` (`end_date = ""`) avec la passation tracée dans `notes` et `signals.jsonl`.
+  - **Corrections structurelles** : `alf_sahel` (décès du fondateur Haj Ahmed Mohemmane en avril 2019 corrigé, succession familiale `mohamed_mohemmane`), `safi_energy_company` (rachat de `15,66 %` d'Engie par Nareva/Al Mada le `21/01/2025` → reclassée `unlisted_family`, `parent_group_id=al_mada`, `is_joint_venture=true`), `stam` (acquisition à `60 %` par TGCC le `30/05/2025` → conservée `unlisted_family` car non cotée directement, avec `parent_group_id=tgcc` et `board_control_type=institutional_private`).
+  - **Rétrogradation des claims non vérifiés** : `thibault_rochette` (`newrest_maroc_services` : `SKEMA` et employeurs antérieurs rétrogradés en `unknown` ; le lien *ESCadrille* était un témoignage client) et `brahim_kahfy` (`totalenergies_marketing_maroc` : `ENCG Kénitra` et Big Four rétrogradés en `unknown`). `lorraine_laabi` (`alliances`) est authentifiée via `DR_ADI_034_2025.pdf` pp. 41–42.
+
+### D-44 : Décomposition du vieillissement managérial (`m5_aging_mechanism.csv`) et invariants vivants 5G
+- **Décision** : Ajouter la section 5.7 à `scripts/analysis/module5_free_exploration.py` (`m5_aging_mechanism.csv`, `26` tables CSV) décomposant l'allongement de l'âge à la prise de poste (`>= 2000`, hors fondateurs/héritiers) en 10 blocs (`obs_vs_grad`, `career_length_grad`, `by_regime`, `by_accession`, `by_sector`, `first_vs_serial`, `predecessor_links`, `cohort_birth_year`, `stock_vs_flow`, `ols_decomposition` avec SE HC3 et clusterisées entreprise).
+- **Invariants vivants ajoutés dans `tests/test_data_invariants.py`** : durcissement symétrique de `CONS_KW_RE`, `L1_INTL_WORK_VS_STUDY` (`SOFT`), `L1_NEG_CONF_CONTRADICTION` (`HARD`), `L2_STALE_DEPARTURE_URL_CLUE` (`SOFT`), et `L5_AGING_MECHANISM_TABLE` (`HARD`). Registre `data/invariant_exceptions.json` ramené de `24` à `18` exceptions.
+- **Justification** : Établir de manière causale/descriptive si le vieillissement est un artefact de mesure ou un vrai allongement des filières internes (`M3 OLS` : `+2,20` ans/décennie, `p = 0,011`, partiellement masqué par les Grandes Écoles marocaines à `-3,55` ans, `p = 0,029`) et pérenniser chaque nouvelle classe d'erreur détectée en 5G.
+
 
 
 

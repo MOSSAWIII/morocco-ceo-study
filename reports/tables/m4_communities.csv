@@ -1,7 +1,7 @@
 network,community_id,n_nodes,dominant_regime,regime_mix,sample_nodes
-revolving_door_ceo,1,10,listed_private,listed_private:4;eep_public:3;foreign_subsidiary:3,branoma;cih_bank;cosumar;credit_agricole_du_maroc;lesieur_cristal;managem;ocp_group;ona;sbm;smi
-revolving_door_ceo,2,5,foreign_subsidiary,foreign_subsidiary:2;eep_public:1;unlisted_family:1;listed_private:1,allianz_maroc;cnia_saada;cnss;saham_group;sanlam_maroc
-revolving_door_ceo,3,4,listed_private,listed_private:2;mixed_state_private:1;foreign_subsidiary:1,centrale_danone;cmt;maroc_leasing;wafa_assurance
+revolving_door_ceo,1,10,listed_private,listed_private:4;foreign_subsidiary:3;eep_public:3,branoma;cih_bank;cosumar;credit_agricole_du_maroc;lesieur_cristal;managem;ocp_group;ona;sbm;smi
+revolving_door_ceo,2,5,foreign_subsidiary,foreign_subsidiary:2;listed_private:1;eep_public:1;unlisted_family:1,allianz_maroc;cnia_saada;cnss;saham_group;sanlam_maroc
+revolving_door_ceo,3,4,listed_private,listed_private:2;foreign_subsidiary:1;mixed_state_private:1,centrale_danone;cmt;maroc_leasing;wafa_assurance
 revolving_door_ceo,4,4,eep_public,eep_public:4,one;onee;onep;royal_air_maroc
 revolving_door_ceo,5,4,eep_public,eep_public:3;foreign_subsidiary:1,barid_al_maghrib;cdg_group;masen;totalenergies_marketing_maroc
 revolving_door_ceo,6,3,eep_public,eep_public:1;mixed_state_private:1;foreign_subsidiary:1,bcp;fonds_mohammed_vi;maroc_telecom
@@ -19,27 +19,28 @@ revolving_door_ceo,17,2,unlisted_family,unlisted_family:1;listed_private:1,sanam
 revolving_door_ceo,18,2,unlisted_family,unlisted_family:2,safari_group;smeia
 revolving_door_ceo,19,2,foreign_subsidiary,foreign_subsidiary:2,sopriam;stellantis_maroc
 revolving_door_ceo,20,2,unlisted_family,unlisted_family:1;listed_private:1,best_financiere;label_vie
-incubator_projection_deg3,1,15,eep_public,eep_public:65;listed_private:23;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:4,CDG;ONA;Ministère des Finances;BCP;Royal Air Maroc;Ministère du Commerce et de l'Industrie;CIH Bank;Ministère de l'Habitat et de l'Urbanisme;SCR;ANRT
-incubator_projection_deg3,2,13,listed_private,listed_private:44;eep_public:32;foreign_subsidiary:8;unlisted_family:4;mixed_state_private:3,BMCI;BNP Paribas;Attijariwafa Bank;Société Générale;Crédit du Maroc;Bank of Africa;Société Générale Maroc;BMCE Capital;Suez;Bourse de Casablanca
-incubator_projection_deg3,3,9,foreign_subsidiary,foreign_subsidiary:19;listed_private:10;eep_public:7;unlisted_family:4;mixed_state_private:1,Procter & Gamble;Saham Group;Nestlé;FinanceCom;Danone;Alliances;Méditel;ONMT;Coca-Cola
-incubator_projection_deg3,4,8,listed_private,listed_private:23;foreign_subsidiary:5;eep_public:2;mixed_state_private:2;mutual_or_cooperative:1,PwC;CFG Bank;EY;Deloitte;SNI / Al Mada;BCM;Optorg;REIM Partners
-incubator_projection_deg3,5,8,listed_private,listed_private:19;eep_public:16;unlisted_family:4;foreign_subsidiary:3;mixed_state_private:3,OCP;Akwa Group;Cosumar;ONE;SAMIR;Gouvernement du Maroc;SOMED;CDER
-incubator_projection_deg3,6,6,eep_public,eep_public:25;listed_private:4;foreign_subsidiary:3;unlisted_family:3;mixed_state_private:1,Ministère de l'Intérieur;LafargeHolcim;ODEP;Arthur Andersen;Ministère de l'Équipement;Ministère de l'Équipement et du Transport
-incubator_projection_deg3,7,2,foreign_subsidiary,foreign_subsidiary:10,Heidelberg Materials;Italcementi
-incubator_projection_deg3,8,1,listed_private,listed_private:3,Hikma
-incubator_projection_deg3,9,1,listed_private,listed_private:2;foreign_subsidiary:1,Groupe Premium
-incubator_projection_deg3,10,1,listed_private,listed_private:3,Crédit Agricole
-incubator_projection_deg3,11,1,eep_public,eep_public:2;foreign_subsidiary:1,Redal
-incubator_projection_deg3,12,1,foreign_subsidiary,foreign_subsidiary:4,Groupe Castel
-incubator_projection_deg3,13,1,listed_private,listed_private:3,Ynna Holding
-incubator_projection_deg3,14,1,eep_public,eep_public:2;foreign_subsidiary:1,TotalEnergies
-incubator_consolidated_deg3,1,11,foreign_subsidiary,foreign_subsidiary:25;listed_private:24;eep_public:8;unlisted_family:7,ONA / SNI / Al Mada (groupe);LafargeHolcim (groupe);Danone (groupe);Nestlé;Cosumar;SAMIR;Gouvernement du Maroc;Alliances;AXA (groupe);Renault (groupe)
-incubator_consolidated_deg3,2,10,eep_public,eep_public:63;listed_private:18;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:2,CDG (groupe);OCP (groupe);Ministère des Finances;Ministère du Commerce et de l'Industrie;Akwa Group;ONEE / ONE / ONEP;Ministère de l'Habitat et de l'Urbanisme;SCR;CDER;CCG
-incubator_consolidated_deg3,3,8,listed_private,listed_private:15;foreign_subsidiary:13;eep_public:7;unlisted_family:3;mixed_state_private:1,Procter & Gamble;Saham (groupe);FinanceCom;Méditel;ONMT;Coca-Cola;PSA / Peugeot (groupe);RMA Watanya
-incubator_consolidated_deg3,4,8,listed_private,listed_private:30;eep_public:19;unlisted_family:5;foreign_subsidiary:4;mixed_state_private:4,Attijariwafa / Wafa (groupe);BCP (groupe);Crédit du Maroc;Royal Air Maroc;CIH Bank;Unilever (groupe);Sanam (groupe);ANRT
-incubator_consolidated_deg3,5,8,eep_public,eep_public:30;listed_private:13;foreign_subsidiary:2;unlisted_family:2;mixed_state_private:1,Ministère de l'Équipement et des Transports (consolidé);Ministère de l'Intérieur;CFG Bank (groupe);ODEP;Arthur Andersen;BCM;Optorg;Agence pour l'Aménagement de la Vallée du Bouregreg
-incubator_consolidated_deg3,6,7,listed_private,listed_private:36;eep_public:21;foreign_subsidiary:7;unlisted_family:3;mutual_or_cooperative:2,BNP Paribas / BMCI (groupe);Société Générale (groupe);Bank of Africa / BMCE (groupe);Suez;Bourse de Casablanca;APSF;AMMC
-incubator_consolidated_deg3,7,4,listed_private,listed_private:12;mixed_state_private:2;foreign_subsidiary:2;eep_public:1;mutual_or_cooperative:1,PwC;EY;Deloitte;REIM Partners
+incubator_projection_deg3,1,14,listed_private,listed_private:46;eep_public:35;foreign_subsidiary:8;unlisted_family:4;mixed_state_private:3,BMCI;Attijariwafa Bank;BNP Paribas;Société Générale;Crédit du Maroc;Bank of Africa;BMCE Capital;Société Générale Maroc;Suez;Bourse de Casablanca
+incubator_projection_deg3,2,13,eep_public,eep_public:33;listed_private:30;unlisted_family:5;foreign_subsidiary:5;mixed_state_private:3,OCP;ONA;Ministère du Commerce et de l'Industrie;Akwa Group;Cosumar;ONE;Ministère de l'Habitat et de l'Urbanisme;SAMIR;Wafasalaf;Gouvernement du Maroc
+incubator_projection_deg3,3,13,listed_private,listed_private:34;foreign_subsidiary:10;unlisted_family:7;eep_public:6;mixed_state_private:4,CFG Bank;LafargeHolcim;PwC;Arthur Andersen;Saham Group;EY;BCM;FinanceCom;SNI / Al Mada;Deloitte
+incubator_projection_deg3,4,9,eep_public,eep_public:47;foreign_subsidiary:10;listed_private:7;unlisted_family:1;mixed_state_private:1,CDG;Ministère des Finances;Procter & Gamble;CCG;ONMT;CDG Capital;Coca-Cola;CDG Développement;SCR
+incubator_projection_deg3,5,4,listed_private,listed_private:8;eep_public:7;unlisted_family:3;mixed_state_private:3;foreign_subsidiary:2,BCP;Royal Air Maroc;CIH Bank;ANRT
+incubator_projection_deg3,6,4,eep_public,eep_public:23;listed_private:1,Ministère de l'Intérieur;ODEP;Ministère de l'Équipement;Ministère de l'Équipement et du Transport
+incubator_projection_deg3,7,3,foreign_subsidiary,foreign_subsidiary:9;listed_private:1;unlisted_family:1,Danone;Nestlé;Alliances
+incubator_projection_deg3,8,2,foreign_subsidiary,foreign_subsidiary:10,Heidelberg Materials;Italcementi
+incubator_projection_deg3,9,1,listed_private,listed_private:3,Hikma
+incubator_projection_deg3,10,1,listed_private,listed_private:2;foreign_subsidiary:1,Groupe Premium
+incubator_projection_deg3,11,1,listed_private,listed_private:3,Crédit Agricole
+incubator_projection_deg3,12,1,eep_public,eep_public:2;foreign_subsidiary:1,Redal
+incubator_projection_deg3,13,1,foreign_subsidiary,foreign_subsidiary:4,Groupe Castel
+incubator_projection_deg3,14,1,listed_private,listed_private:3,Ynna Holding
+incubator_projection_deg3,15,1,eep_public,eep_public:2;foreign_subsidiary:1,TotalEnergies
+incubator_consolidated_deg3,1,10,eep_public,eep_public:63;listed_private:18;foreign_subsidiary:5;mixed_state_private:4;unlisted_family:2,CDG (groupe);OCP (groupe);Ministère des Finances;Ministère du Commerce et de l'Industrie;Akwa Group;ONEE / ONE / ONEP;Ministère de l'Habitat et de l'Urbanisme;CCG;CDER;SCR
+incubator_consolidated_deg3,2,9,listed_private,listed_private:22;foreign_subsidiary:17;eep_public:6;unlisted_family:5,ONA / SNI / Al Mada (groupe);Danone (groupe);Cosumar;SAMIR;Nestlé;Alliances;Gouvernement du Maroc;SOMED;AXA (groupe)
+incubator_consolidated_deg3,3,8,listed_private,listed_private:15;foreign_subsidiary:14;eep_public:7;unlisted_family:3;mixed_state_private:1,Procter & Gamble;Saham (groupe);FinanceCom;PSA / Peugeot (groupe);RMA Watanya;ONMT;Coca-Cola;Méditel
+incubator_consolidated_deg3,4,8,listed_private,listed_private:31;eep_public:20;unlisted_family:5;foreign_subsidiary:4;mixed_state_private:4,Attijariwafa / Wafa (groupe);Crédit du Maroc;BCP (groupe);Royal Air Maroc;Unilever (groupe);CIH Bank;Sanam (groupe);ANRT
+incubator_consolidated_deg3,5,7,listed_private,listed_private:37;eep_public:22;foreign_subsidiary:7;unlisted_family:3;mutual_or_cooperative:2,BNP Paribas / BMCI (groupe);Société Générale (groupe);Bank of Africa / BMCE (groupe);Suez;Bourse de Casablanca;AMMC;APSF
+incubator_consolidated_deg3,6,7,eep_public,eep_public:31;foreign_subsidiary:8;listed_private:5;unlisted_family:4;mixed_state_private:1,Ministère de l'Équipement et des Transports (consolidé);LafargeHolcim (groupe);Ministère de l'Intérieur;Arthur Andersen;ODEP;Renault (groupe);Agence pour l'Aménagement de la Vallée du Bouregreg
+incubator_consolidated_deg3,7,7,listed_private,listed_private:23;foreign_subsidiary:4;eep_public:3;mixed_state_private:2;mutual_or_cooperative:1,CFG Bank (groupe);PwC;EY;Deloitte;BCM;Optorg;REIM Partners
 incubator_consolidated_deg3,8,2,foreign_subsidiary,foreign_subsidiary:10,Heidelberg Materials;Italcementi
 incubator_consolidated_deg3,9,1,listed_private,listed_private:3,Hikma
 incubator_consolidated_deg3,10,1,listed_private,listed_private:2;foreign_subsidiary:1,Groupe Premium

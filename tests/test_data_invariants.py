@@ -47,6 +47,7 @@ EXPECTED_TABLES = {
     "m4_regime_transition_matrix.csv",
     "m4_revolving_door_centralities.csv",
     "m5_age_at_appointment.csv",
+    "m5_aging_mechanism.csv",
     "m5_governance_architecture.csv",
     "m5_opacity_determinants.csv",
     "m5_school_concentration.csv",
@@ -67,16 +68,23 @@ CONS_KW_RE = re.compile(
     r"capgemini|pwc|pricewaterhouse|\bey\b|ernst|deloitte|kpmg|arthur andersen|mazars|"
     r"wavestone|exton|bossard|gemini|lazard|rothschild|goldman|morgan stanley|jp morgan|"
     r"citi|merrill|lehman|oddo|bmce capital|attijari finances|cdg capital|\bcfg\b|upline|"
-    r"marfin|banque d.affaires|m&a|conseil en strat|audit|investment bank|\bcib\b|"
+    r"marfin|banque d.affaires|m&a|conseil en strat|investment bank|\bcib\b|"
     r"corporate finance|capital markets|fusions|acquisitions|valyans|southbridge|finactu|"
     r"grant thornton|\bbdo\b|fidaroc|coopers|salustro|bearingpoint|booz|kurt salmon|"
-    r"sia partners|mercer|alixpartners|monitor|capital consulting|indosuez|saaïdi & assoc|"
-    r"private equity|capital-investissement|fonds d.investissement|banque d.investissement|"
-    r"corporate value associates|\bcva\b|consulting group|banco inversi|bravo y garayalde|"
-    r"cabinet de conseil|conseil en management|conseil strat|dans le conseil|consultant|"
-    r"capital-risque|abn amro capital|truffle capital)",
+    r"sia partners|mercer|alixpartners|monitor|capital consulting|indosuez|"
+    r"banque d.investissement|corporate value associates|\bcva\b|banco inversi|"
+    r"bravo y garayalde|dresdner|sal\.?\s*oppenheim|calyon|natixis cib|exane|"
+    r"atlas capital|financia|orga consultants|mediafinance|big\s*4|big four|audit externe|commissariat aux comptes)",
     re.I,
 )
+NEG_CONF_TEXT_RE = re.compile(
+    r"(\[NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO\]|confirmation n[eé]gative)", re.I
+)
+STALE_DEPARTURE_RE = re.compile(
+    r"(?P<verb>quitte|demissionne|d[eé]missionne|limoge|remerci[eé]|cede-la-place|passe-le-relais|depart-de|limogeage-de|demission-de)",
+    re.I,
+)
+REPLACE_TARGET_RE = re.compile(r"(?:remplace|succede-a|succ[eè]de-[aà])[-_]+([a-z0-9-]+)", re.I)
 PUB_KW_RE = re.compile(
     r"(minist|gouvern|wali|gouverneur|ambassad|cabinet|public|\beep\b|\bcdg\b|\bocp\b|"
     r"\bonee\b|\bone\b|\bonep\b|oncf|onda|onhym|onmt|\bram\b|royal air|\banp\b|anrt|ammc|"
@@ -107,7 +115,8 @@ INTL_KW_RE = re.compile(
     r"jameel|bugshan|toyota|hyundai|samsung|huawei|nokia|ericsson|general electric|honeywell|"
     r"thales|alstom|saint-gobain|air liquide|bureau veritas|nexans|italcementi|cr[eé]dit lyonnais|"
     r"natixis|hsbc|citi|goldman|morgan stanley|lazard|rothschild|oddo|exane|paribas|canal\+|"
-    r"qu[eé]bec|hydro-qu[eé]bec|londres|archos|ing\b|innovatron|bossard|gemini|guin[eé]e)",
+    r"qu[eé]bec|hydro-qu[eé]bec|londres|archos|ing\b|innovatron|bossard|gemini|guin[eé]e|"
+    r"mauritanie|africa re)",
     re.I,
 )
 
@@ -224,6 +233,12 @@ def check_level1(comps: list[dict], inds: list[dict], mands: list[dict]) -> list
             out.append(Finding(1, "L1_BINARY_FLAGS_EVIDENCE", "SOFT", f"{iid}:public_sector_stint", "public_sector_stint=true sans indice textuel/employeur compatible"))
         if r["international_career"] == "true" and "foreign_subsidiary" not in co_regs and r["nationality"] == "MA" and cty in ("MA", "unknown") and not INTL_KW_RE.search(blob):
             out.append(Finding(1, "L1_BINARY_FLAGS_EVIDENCE", "SOFT", f"{iid}:international_career", "international_career=true sans indice textuel/employeur compatible"))
+        # Living invariant 5G: study abroad alone does NOT justify international_career=true without foreign work clue
+        if r["international_career"] == "true" and "foreign_subsidiary" not in co_regs and r["nationality"] == "MA" and cty not in ("MA", "unknown") and not INTL_KW_RE.search(blob):
+            out.append(Finding(1, "L1_INTL_WORK_VS_STUDY", "SOFT", f"{iid}:international_career", f"international_career=true avec études {cty} mais sans indice de travail à l'étranger"))
+        # Living invariant 5G: stale [NEGATIVE_CONFIRMATION_NO_PUBLIC_BIO] text contradicting filled school field
+        if NEG_CONF_TEXT_RE.search(r["notes"]) and sn:
+            out.append(Finding(1, "L1_NEG_CONF_CONTRADICTION", "HARD", iid, f"notes contient confirmation négative mais school='{sn}' renseigné"))
 
         for k, v in r.items():
             if SENTINEL_MOJIBAKE_RE.search(v):
@@ -296,6 +311,28 @@ def check_level2(inds: list[dict], mands: list[dict]) -> list[Finding]:
             out.append(Finding(2, "L2_ROLE_VS_TITLE", "SOFT", mid, f"CEO avec titre fonctionnel '{m['exact_title']}'"))
         if m["role_type"] == "COMEX_N1" and et_l in ("pdg", "président-directeur général", "président directeur général", "directeur général", "directrice générale"):
             out.append(Finding(2, "L2_ROLE_VS_TITLE", "SOFT", mid, f"COMEX_N1 avec titre nu de numéro 1 '{m['exact_title']}'"))
+
+        # Living invariant 5G: detect stale departure URLs referencing the active incumbent leaving
+        if m["is_current_2026"] == "true":
+            surname = m["individual_id"].split("_")[-1].lower()
+            if len(surname) >= 4:
+                urls_to_scan = [m["source_url"]] + [u.strip() for u in ind["source_urls"].split(";") if u.strip()]
+                for u in urls_to_scan:
+                    ul = urlparse(u).path.lower()
+                    hit = False
+                    if re.search(rf"{re.escape(surname)}[-_]+(quitte|demissionne|limoge|remerci|cede-la-place|passe-le-relais)", ul):
+                        # Ignore unrelated phrases like "quitte-les-etudes"
+                        if "quitte-les-etudes" not in ul:
+                            hit = True
+                    elif re.search(rf"(depart|limogeage|demission)[-_]+de[-_]+(?:[a-z]+[-_]+)?{re.escape(surname)}\b", ul):
+                        hit = True
+                    else:
+                        rm = REPLACE_TARGET_RE.search(ul)
+                        if rm and surname in rm.group(1):
+                            hit = True
+                    if hit:
+                        out.append(Finding(2, "L2_STALE_DEPARTURE_URL_CLUE", "SOFT", mid, f"URL suggère un départ de l'incumbent actif '{m['individual_id']}': {u[:110]}"))
+                        break
 
         for k, v in m.items():
             if SENTINEL_MOJIBAKE_RE.search(v):
@@ -484,6 +521,28 @@ def check_level5(comps: list[dict], inds: list[dict], mands: list[dict]) -> list
     df_age = pd.read_csv(TABLES_DIR / "m5_age_at_appointment.csv")
     if "cohort_2000_plus_non_founder" not in set(df_age["dimension"]):
         out.append(Finding(5, "L5_SAMPLE_COUNTS_MATCH", "HARD", "m5_age_at_appointment.csv", "strate cohort_2000_plus_non_founder manquante"))
+
+    # Living invariant 5G: verify managerial aging mechanism table & required blocks
+    df_ag = pd.read_csv(TABLES_DIR / "m5_aging_mechanism.csv")
+    req_blocks = {
+        "obs_vs_grad", "career_length_grad", "by_regime", "by_accession",
+        "by_sector", "first_vs_serial", "predecessor_links",
+        "cohort_birth_year", "stock_vs_flow", "ols_decomposition",
+    }
+    miss_blocks = sorted(req_blocks - set(df_ag["block"]))
+    if miss_blocks:
+        out.append(Finding(5, "L5_AGING_MECHANISM_TABLE", "HARD", "m5_aging_mechanism.csv", f"blocs manquants: {miss_blocks}"))
+    panel_2k_nf_n = sum(
+        1 for m in mands
+        if m["role_type"] == "CEO"
+        and re.match(r"^\d{4}", m["start_date"].strip())
+        and int(m["start_date"][:4]) >= 2000
+        and m["accession_mode"] not in ("founder", "family_heir")
+        and any(c["company_id"] == m["company_id"] and c["in_longitudinal_panel_2000_2026"] == "true" for c in comps)
+    )
+    ovg = df_ag[(df_ag["block"] == "obs_vs_grad") & (df_ag["metric"] == "ALL_2000_plus_non_founder")]
+    if len(ovg) == 1 and int(ovg.iloc[0]["n_total"]) != panel_2k_nf_n:
+        out.append(Finding(5, "L5_AGING_MECHANISM_TABLE", "HARD", "m5_aging_mechanism.csv", f"n_total={ovg.iloc[0]['n_total']} != attendu {panel_2k_nf_n}"))
 
     return out
 
